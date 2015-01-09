@@ -1,5 +1,3 @@
-### Miscellaneous reagent Information
-
 [[Creating Components 3 Ways]]
 
 
