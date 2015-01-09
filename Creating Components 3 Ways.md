@@ -1,15 +1,15 @@
 
 In reagent, the fundamental building block is a `component`.
 
-Your reagent app will typically have many `components` - say, more than 5, but less than 100. The overall UI of a reagent app is the stitched-together-output from many `components`, each contributing part of the overall HTML, typically in a hierarchical (parent/child) arrangement.
+Your reagent app will typically have many `components` - say, more than 5, but less than 100. The overall UI of a reagent app is the stitched-together-output from all of them, each contributing part of the overall HTML, typically in a hierarchical (parent/child) arrangement.
 
-This document describes how to create `components`.
+So they're important and this document describes how to create `components`.
 
 #### This Is Not An Intro
 
-Although basic ideas are discussed, this document isn't an introductory tutorial. You should read it *after* you have already digested [the intro course.](http://reagent-project.github.io/)
+Although I stay as basic as possible, this document isn't an introductory tutorial. You should read it *after* you have already digested [the intro course.](http://reagent-project.github.io/)
 
-This document is useful because it teases out some useful distinctions once you already (appear to) know the basics. It should save you from some annoying paper cuts (rookie mistakes).
+This document is useful only because it teases out some useful distinctions once you already (appear to) know the basics. It represents an extra bit of learning, which might save you from some annoying paper cuts. 
 
 #### Contains Lies And Distortions
 
@@ -23,7 +23,7 @@ A `render function` is the backbone, mandatory part of a `component`.  In fact, 
 
 A `render` function turns data into HTML.  The data is supplied via the function parameters, and the HTML is the function's return value.  Data in, HTML out. 
 
-Much of the time, a `render function` will be a `pure function`. If you pass the same data into a `render function`, then it should return the same HTML.
+Much of the time, a `render function` will be a `pure function`. If you pass the same data into a `render function`, then it should return the same HTML, and it won't side effect.
 
 **Note**: ultimately, the surrounding reagent/React framework will cause non-pure side-effects because the returned HTML will be spliced into the DOM (mutating global state!), but here, for the moment, all we care about is the pureness of the `render` function itself)
 
@@ -34,13 +34,13 @@ There's three ways to create a `component`. Ordered by increasing complexity, th
    2. **via a function which returns the renderer function** - the returned function is the render function.
    3. **via a map of functions, one of which is the renderer** one of the functions is the render functions and the rest are `React lifecycle` methods which allow for some more advanced interventions.
 
-In all three cases, a `render function` is provided -- that's the backbone. The three creation methods differ only in terms of what "surrounds" the `renderer`.
+In all three cases, a `render function` is provided -- that's the backbone. The three creation methods differ only in terms of what they do/supply over and above the `renderer`.
 
 #### 1. Form-1: Simple Function
 
-In the simplest case, a `component` collapses down to *only* be  a `render` function with nothing further "surrounding" it.
+In the simplest case, a `component` collapses down to *only* be a `render` function.  You supply nothing else. 
 
-Although a simple approach, in my experience, you'll probably use this `Form-1 component` about 40% of the time, perhaps more.  Simple and useful.
+Although a simple approach, in my experience, you'll probably use `Form-1` components about 40% of the time, perhaps more.  Simple and useful.
 
 You just write a regular clojurescript function which takes data as parameters and produces HTML.
 ```cljs
@@ -49,7 +49,7 @@ You just write a regular clojurescript function which takes data as parameters a
    [:div "Hello " name])     ;; the body of the function is hiccup (HTML)
 ```
 
-Until now, I've talked about `render functions` returning HTML.  That isn't strictly speaking true, of course, as you've seen in the intro tutorial.  Instead, renderers actually return clojurescript data structures which specify HTML via `hiccup` format.
+Until now, I've talked about `render functions` returning HTML.  That isn't strictly speaking true, of course, as you've seen in the Introduction Tutorial.  Instead, renderers always return clojurescript data structures which specify HTML via `hiccup` format.
 
 `hiccup` format uses vectors to represent HTML elements, and maps to represent an element's attributes.
 
@@ -61,7 +61,6 @@ is simply a clojurescript vector, containing a keyword, map and two strings. But
 ```
 <div style="background:blue;">hello there</div>
 ```
-
 To understand more about hiccup see [this Wiki.](https://github.com/weavejester/hiccup/wiki)
 
 **Rookie mistake**
@@ -71,9 +70,9 @@ At some point, you'll probably try to return sibling HTML elements in a normal c
 ```cljs
 (defn wrong-component
    [name]              
-   [[:div "Hello"] [:div name]])     ;; a vec of 2 [:div] is not not valid hiccup
+   [[:div "Hello"] [:div name]])     ;; a vec of 2 [:div] 
 ```
-You'll have to correct this mistake by wrapping the two siblings in a parent [:div]: 
+That isn't valid hiccup and you can get a slightly baffling error. You'll have to correct this mistake by wrapping the two siblings in a parent [:div]: 
 
 ```cljs
 (defn right-component
@@ -108,7 +107,7 @@ This example is taken from the tutorial:
 
 As before, the job of the render function is to turn data into HTML.  Its just that `From-2` allows your renderer to close over some state. 
 
-In my experience, you'll probably use this form of `component` about 60% of the time. 
+In my experience, you'll probably use this form of `component` creation at least 50% of the time. 
 
 Let's be really clear what is going on here:
   - `timer-component` is **called once** to create a component (and create its initial state).
@@ -116,7 +115,7 @@ Let's be really clear what is going on here:
 
 **Rookie mistake**
 
-When starting out, everyone makes this mistake with `Form-2 component` parameters: they forget to repeat the parameters in the inner, anonymous render function. 
+When starting out, everyone makes this mistake with the `Form-2` construct: they forget to repeat the parameters in the inner, anonymous render function. 
 
 In the example above, the component takes no parameters, but that is not typical. Normally, components take parameters and, when they do, *be sure to repeat* them at both levels of function: outer and inner-renderer.
 
@@ -131,21 +130,21 @@ In the example above, the component takes no parameters, but that is not typical
 
 So the rookie mistake is to forget to put in the `[a b c]` parameters on the inner render function. 
 
-Remember, that outer function is only called once.  So its parameters only hold the initial set of parameter values. The renderer on the other hand, is called by reagent many times, and unless you repeat the parameters it will close over those values in the outer function. As a result, the component stubbornly only ever renders original state which can be baffling.
+Remember, that outer function is only called once.  So its parameters only hold the initial set of parameter values. The renderer on the other hand, is called by reagent many times, and unless you repeat the parameters it will close over those values in the outer function. As a result, the component stubbornly only ever renders original state which can be baffling for a beginner.
 
 #### 3. Form-3: Component With Life Cycle Methods
 
 Now, we step up the compexity again, and look at `Form-3 components`.
 
-In my experience, you'll probably use Form-3 `components` less than 1% of the time, perhaps only when you want to use a js library like D3 or introduce some hand-crafted optimisations?  While you'll ignore Form-3 components most of the time, when you do need them, you need them bad. So don't dismiss them. 
+In my experience, you'll probably use Form-3 `components` less than 1% of the time, perhaps only when you want to use a js library like D3 or introduce some hand-crafted optimisations. Maybe.  While you'll ignore Form-3 components most of the time, when you do need them, you need them bad. So pay attention, because they'll save your bacon one day. 
 
 While the critical part of a component is its render function, sometimes we need to perform actions at various critical moments in a component's lifetime, like when it is first created, or when its about to be destroyed (removed from the DOM), etc.
 
 Form-2 components allowed us to do setup when a component is first created, but the Form-3 approach provides even more advanced control.
 
-With Form-3 components you can nominate `lifecycle methods`. reagent provides a very thin layer over React's own lifecycle methods. So, before going on, [read all about React's lifecycle methods.](http://facebook.github.io/react/docs/component-specs.html#lifecycle-methods)
+With Form-3 components, you can nominate `lifecycle methods`. reagent provides a very thin layer over React's own `lifecycle methods`. So, before going on, [read all about React's lifecycle methods.](http://facebook.github.io/react/docs/component-specs.html#lifecycle-methods)
 
-A Form-3 component looks like this:
+A Form-3 component definition looks like this:
 ```cljs
 (defn my-component
   [x y z]  
@@ -160,7 +159,7 @@ A Form-3 component looks like this:
       
       ;; other lifecycle funcs can go in here
       
-     :component-function    ;; the ':render' function -- odd name
+     :component-function    ;; aka ':render' function -- odd name
       (fn [x y z]           ;; remember to repeat parameters
          [:div (str x " " y " " z)]))}))
 
@@ -169,18 +168,18 @@ A Form-3 component looks like this:
     (.-body js/document))
 ```
 
-At the time of writing, the official reagent tutorial doesn't show how to do `Form-3 components` in the way described above, and instead suggests that you use `with-meta`, which seems to me clumsy and inferior.  So I don't show that method here. 
+At the time of writing, the official reagent tutorial doesn't show how to do `Form-3 components` in the way described above, and instead suggests that you use `with-meta`, which seems to clumsy and inferior.  So I don't show that method here. 
 
 **Rookie mistake**
 
 In the code sample above, notice that the renderer function is identified via an odd keyword in the map given to `reagent/create-class`. It's called `:component-function` rather than the more obvious `:render`. 
 
-Its a bit of a trap to mistakenly use `:render` because you won't get any errors, **except** the fucntion you supply will only ever be called with one parameter, and it won't be the one you expect. [Some details here](https://github.com/reagent-project/reagent/issues/47#issuecomment-61056999).
+Its a bit of a trap to mistakenly use `:render` because you won't get any errors, **except** the function you supply will only ever be called with one parameter, and it won't be the one you expect. [Some details here](https://github.com/reagent-project/reagent/issues/47#issuecomment-61056999).
 
 #### Final Note
 
-Above I used the terms `Form-1`, `Form-2` and `Form-3`, but there's only one kind of component. Its just that there's **3 different ways to create a component**. 
+Above I used the terms `Form-1`, `Form-2` and `Form-3`, but there's actually only one kind of component. Its just that there's **3 different ways to create a component**. 
 
-At the end of the day, no matter how it is created, a component will have a render function and some life-cycle methods.  A component created via `Form-1` has the same structure as one created via `Form-3` because they are all just React components.
+At the end of the day, no matter how it is created, a component will have a render function and some life-cycle methods.  A component created via `Form-1` has the same basic structure as one created via `Form-3` because they are all just React components.
 
 
