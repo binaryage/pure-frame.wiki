@@ -19,7 +19,7 @@ In this document, I care more about providing a useful mental model than bogging
 
 At the core of any `component` is a `render` function.  
 
-A `render function` is the backbone, mandatory part of a component.  In fact, as you'll soon see, `components` will often collapse down to be nothing more than just a `render` function.
+A `render function` is the backbone, mandatory part of a `component`.  In fact, as you'll soon see, `components` will often collapse down to be nothing more than just a `render` function.
 
 A `render` function turns data into HTML.  The data is supplied via the function parameters, and the HTML is the function's return value.  Data in, HTML out. 
 
