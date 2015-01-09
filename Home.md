@@ -1,6 +1,6 @@
 ### Miscellaneous reagent Information
 
-[[Three Kinds Of Components]]
+[[Creating Components 3 Ways]]
 
 
 ***
