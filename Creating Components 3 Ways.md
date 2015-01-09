@@ -135,7 +135,7 @@ Remember, that outer function is only called once.  So its parameters only hold 
 
 #### 3. Form-3: Component With Life Cycle Methods
 
-Now, we go up another step in complexity again, and look at `Form-3 components`.
+Now, we step up the compexity again, and look at `Form-3 components`.
 
 In my experience, you'll probably use Form-3 `components` less than 1% of the time, perhaps only when you want to use a js library like D3 or introduce some hand-crafted optimisations?  While you'll ignore Form-3 components most of the time, when you do need them, you need them bad. So don't dismiss them. 
 
@@ -149,7 +149,7 @@ A Form-3 component looks like this:
 ```cljs
 (defn my-component
   [x y z]  
-  (let [some (local but shared state)      ;;   <--- closed over by all lifecycle fns
+  (let [some (local but shared state)      ;;  <-- closed over by all lifecycle fns
         can  (go here)]   
      (reagent/create-class                 ;; <--- expects a map of functions 
        {:component-did-mount               ;; the name of a lifecycle function
@@ -160,8 +160,8 @@ A Form-3 component looks like this:
       
       ;; other lifecycle funcs can go in here
       
-     :component-function    ;; this is the ':render' function -- must use this odd name
-      (fn [x y z]           ;; remember to repeat parameters here just like Form-2 
+     :component-function    ;; the ':render' function -- odd name
+      (fn [x y z]           ;; remember to repeat parameters
          [:div (str x " " y " " z)]))}))
 
 (reagent/render-component 
@@ -171,8 +171,16 @@ A Form-3 component looks like this:
 
 At the time of writing, the official reagent tutorial doesn't show how to do `Form-3 components` in the way described above, and instead suggests that you use `with-meta`, which seems to me clumsy and inferior.  So I don't show that method here. 
 
+**Rookie mistake**
 
+In the code sample above, notice that the renderer function is identified via an odd keyword in the map given to `reagent/create-class`. It's called `:component-function` rather than the more obvious `:render`. 
 
+Its a bit of a trap to mistakenly use `:render` because you won't get any errors, **except** the fucntion you supply will only ever be called with one parameter, and it won't be the one you expect. [Some details here](https://github.com/reagent-project/reagent/issues/47#issuecomment-61056999).
 
+#### Final Note
+
+Above I used the terms `Form-1`, `Form-2` and `Form-3`, but there's only one kind of component. Its just that there's **3 different ways to create a component**. 
+
+At the end of the day, no matter how it is created, a component will have a render function and some life-cycle methods.  A component created via `Form-1` has the same structure as one created via `Form-3` because they are all just React components.
 
 
