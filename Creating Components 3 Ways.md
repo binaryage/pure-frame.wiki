@@ -3,7 +3,7 @@ In reagent, the fundamental building block is a `component`.
 
 Your reagent app will typically have many `components` - say, more than 5, but less than 100. The overall UI of a reagent app is the stitched-together-output from all of them, each contributing part of the overall HTML, typically in a hierarchical (parent/child) arrangement.
 
-So they're important and this document describes how to create `components`.
+So they're important and this document describes how to create them.
 
 #### This Is Not An Intro
 
@@ -21,7 +21,9 @@ At the core of any `component` is a `render` function.
 
 A `render function` is the backbone, mandatory part of a `component`.  In fact, as you'll soon see, `components` will often collapse down to be nothing more than just a `render` function.
 
-A `render` function turns data into HTML.  The data is supplied via the function parameters, and the HTML is the function's return value.  Data in, HTML out. 
+A `render` function turns data into HTML.  The data is supplied via the function parameters, and the HTML is the function's return value.  
+
+Data in, HTML out. 
 
 Much of the time, a `render function` will be a `pure function`. If you pass the same data into a `render function`, then it should return the same HTML, and it won't side effect.
 
@@ -34,7 +36,7 @@ There's three ways to create a `component`. Ordered by increasing complexity, th
    2. **via a function which returns the renderer function** - the returned function is the render function.
    3. **via a map of functions, one of which is the renderer** one of the functions is the render functions and the rest are `React lifecycle` methods which allow for some more advanced interventions.
 
-In all three cases, a `render function` is provided -- that's the backbone. The three creation methods differ only in terms of what they do/supply over and above the `renderer`.
+In all three cases, a `render function` is provided -- that's the backbone. The three creation methods differ only in terms of what they do/supply over and above this `renderer`.
 
 #### 1. Form-1: Simple Function
 
@@ -46,7 +48,7 @@ You just write a regular clojurescript function which takes data as parameters a
 ```cljs
 (defn greet
    [name]                    ;; data coming in is a string
-   [:div "Hello " name])     ;; the body of the function is hiccup (HTML)
+   [:div "Hello " name])     ;; returns hicccup (HTML)
 ```
 
 Until now, I've talked about `render functions` returning HTML.  That isn't strictly speaking true, of course, as you've seen in the Introduction Tutorial.  Instead, renderers always return clojurescript data structures which specify HTML via `hiccup` format.
@@ -96,11 +98,10 @@ In such cases, components are written as an `outer` function which returns an `i
 This example is taken from the tutorial:
 ```cljs
 (defn timer-component []
-  (let [seconds-elapsed (reagent/atom 0)]     ;; setup, and local storage
+  (let [seconds-elapsed (reagent/atom 0)]     ;; setup, and local state
     (fn []        ;; inner, render function is returned
       (js/setTimeout #(swap! seconds-elapsed inc) 1000)
-      [:div
-       "Seconds Elapsed: " @seconds-elapsed])))
+      [:div "Seconds Elapsed: " @seconds-elapsed])))
 ```
 
 `timer-component` is the outer function, and it returns an inner, anonymous render function which closes over the initialised, local state `seconds-elapsed`.
@@ -130,7 +131,7 @@ In the example above, the component takes no parameters, but that is not typical
 
 So the rookie mistake is to forget to put in the `[a b c]` parameters on the inner render function. 
 
-Remember, that outer function is only called once.  So its parameters only hold the initial set of parameter values. The renderer on the other hand, is called by reagent many times, and unless you repeat the parameters it will close over those values in the outer function. As a result, the component stubbornly only ever renders original state which can be baffling for a beginner.
+Remember, that outer function is only called once.  So its parameters hold the initial set of parameter values. The renderer on the other hand, is called by reagent many times potentially with alternative parmaeter values, but unless you repeat the parameters on the renderer it will close over those values in the outer function. As a result, the component will stubbornly only ever render the original state which can be baffling for a beginner.
 
 #### 3. Form-3: Component With Life Cycle Methods
 
@@ -140,7 +141,7 @@ In my experience, you'll probably use Form-3 `components` less than 1% of the ti
 
 While the critical part of a component is its render function, sometimes we need to perform actions at various critical moments in a component's lifetime, like when it is first created, or when its about to be destroyed (removed from the DOM), etc.
 
-Form-2 components allowed us to do setup when a component is first created, but the Form-3 approach provides even more advanced control.
+Form-2 components allow us to do setup when a component is first created, but the Form-3 approach provides even more advanced control.
 
 With Form-3 components, you can nominate `lifecycle methods`. reagent provides a very thin layer over React's own `lifecycle methods`. So, before going on, [read all about React's lifecycle methods.](http://facebook.github.io/react/docs/component-specs.html#lifecycle-methods)
 
@@ -175,6 +176,11 @@ At the time of writing, the official reagent tutorial doesn't show how to do `Fo
 In the code sample above, notice that the renderer function is identified via an odd keyword in the map given to `reagent/create-class`. It's called `:component-function` rather than the more obvious `:render`. 
 
 Its a bit of a trap to mistakenly use `:render` because you won't get any errors, **except** the function you supply will only ever be called with one parameter, and it won't be the one you expect. [Some details here](https://github.com/reagent-project/reagent/issues/47#issuecomment-61056999).
+
+
+**Rookie mistake**
+
+While you can override `component-should-update` to achieve some performance improvments, you probably shouldn't unless you really, really know what you are doing. Resist the urge. Your current performance is just fine. :-)
 
 #### Final Note
 
