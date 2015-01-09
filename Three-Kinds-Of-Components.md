@@ -1,10 +1,8 @@
-### Components
-
 In reagent, the fundamental building block is a `component`.
 
 Your reagent app will typically have many `components` - say, more than 5, but less than 100. The overall UI of a reagent app is the stitched-together-output from many `components`, each contributing part of the overall HTML, typically in a hierarchical (parent/child) arrangement.
 
-This document describes how to create `components`, and how to avoid a few rookie mistakes.
+This document describes three ways to create `components`, and how to avoid a few rookie mistakes as you do.
 
 ### This Is Not An Intro
 
