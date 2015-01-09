@@ -5,17 +5,17 @@ Your reagent app will typically have many `components` - say, more than 5, but l
 
 This document describes how to create `components`.
 
-### This Is Not An Intro
+#### This Is Not An Intro
 
 Although basic ideas are discussed, this document isn't an introductory tutorial. You should read it *after* you have already digested [the intro course.](http://reagent-project.github.io/)
 
 This document is useful because it teases out some useful distinctions once you already (appear to) know the basics. It should save you from some annoying paper cuts (rookie mistakes).
 
-### Contains Lies And Distortions
+#### Contains Lies And Distortions
 
 In this document, I care more about providing a useful mental model than bogging down with the full truth. Some white lies and distortions follow.
 
-### The Core Of A Component
+#### The Core Of A Component
 
 At the core of any `component` is a `render` function.  
 
@@ -27,7 +27,7 @@ Much of the time, a `render function` will be a `pure function`. If you pass the
 
 **Note**: ultimately, the surrounding reagent/React framework will cause non-pure side-effects because the returned HTML will be spliced into the DOM (mutating global state!), but here, for the moment, all we care about is the pureness of the `render` function itself)
 
-### The Three Ways
+#### The Three Ways
 
 There's three ways to create a `component`. Ordered by increasing complexity, they are:
    1. **via a simple renderer function** - data in as parameters, and it returns HTML.
@@ -36,7 +36,7 @@ There's three ways to create a `component`. Ordered by increasing complexity, th
 
 In all three cases, a `render function` is provided -- that's the backbone. The three creation methods differ only in terms of what "surrounds" the `renderer`.
 
-### 1. Form-1: Simple Function
+#### 1. Form-1: Simple Function
 
 In the simplest case, a `component` collapses down to *only* be  a `render` function with nothing further "surrounding" it.
 
@@ -83,7 +83,7 @@ You'll have to correct this mistake by wrapping the two siblings in a parent [:d
      [:div name]])     ;; [:div] containing two nested [:divs]
 ```
 
-### 2. Form-2:  Functions Returning A Function
+#### 2. Form-2:  Functions Returning A Function
 
 Now, let's take one step up in complexity.  Sometimes, a component requires:
   - some setup; or
@@ -133,7 +133,7 @@ So the rookie mistake is to forget to put in the `[a b c]` parameters on the inn
 
 Remember, that outer function is only called once.  So its parameters only hold the initial set of parameter values. The renderer on the other hand, is called by reagent many times, and unless you repeat the parameters it will close over those values in the outer function. As a result, the component stubbornly only ever renders original state which can be baffling.
 
-### 3. Form-3: Component With Life Cycle Methods
+#### 3. Form-3: Component With Life Cycle Methods
 
 Now, we go up another step in complexity again, and look at `Form-3 components`.
 
