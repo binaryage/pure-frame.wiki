@@ -5,8 +5,10 @@ Yet to write:
   - Using () instead of [ ]
 
 
-To build a re-frame app, you:
-  - design your app's data structure (data layer)
-  - write and register subscription functions (query layer)
-  - write Reagent component functions  (view layer)
-  - write and register event handler functions  (control layer and/or state transition layer)
+Either:
+
+1.  You need to develop an app in ClojureScript, and you are looking for a framework.
+2.  You don't program in ClojureScript, but you have heard something about how "reactive programming"
+    combined with "functional programming"
+    principals and "immutable data" **is going to change everything**,
+    and you are curious to get some insight into the claim.
