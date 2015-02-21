@@ -18,38 +18,37 @@ Luckily, re-frame has a solution.
 
 ## The Solution
 
-__First__, you must organise for your handler to break up the work
-into chunks.  
+__First__, you must organise for your handler to break up all that CPU work into chunks.  
 
 In a perfect world, each chunk would take something like
-16ms or 20ms (60 fps). If you go longer, 50ms, 100ms, its no train smash, but UI
+16ms (approx 60 fps). If you go longer, say 50ms or 100ms, it is no train smash, but UI
 responsiveness will suffer.
 
-__Second__, after each chunk of work is done, a handler should not continue on to the next, but instead re-dispatch to itself and include event data which:
+__Second__, after a handler completes a chunk of work, it should not continue on to the next. Instead it should re-dispatch to itself, including event data which:
 
 1. says the work is not finished; and
 2. supplies the work completed so far; and
 3. says what chunk to do next. 
 
-Remember this dispatch will be handled asynchronously. It is put on the conveyor belt, and not actioned straight away. 
+Remember this `dispatch` will be handled asynchronously. It is put on the conveyor belt, and not actioned straight away. 
 
-**In between handling each `dispatch`, re-frame hands back
-control to the GUI thread**, so it can render any pending updates,
+Why does this work?  **After handling each event, re-frame hands back
+control to the UI thread**, so it can render any pending updates,
 before then continuing on to handle
 the next dispatched event, which in our case would be the next chunk of work.
 
-When the next dispatch is handled, a next chunk will be done, and another
+When the next dispatch is handled, a next chunk will be done, and then another
 `dispatch` will happen. And so on. `dispatch` after `dispatch`. Chunk 
-after chunk.  
+after chunk. In 20ms increments.
 
 As we go, the handler might be updating some value in `app-db` which indicates 
-progress, and it would be this that was shown in the UI.
+progress, and it would be this state that was shown in the UI.
 
 At a certain point, when all the work is done, the handler will likely put the
 fruits of its computational labour into `app-db` and clear any flags which might, for example,
-cause a modal dialog to be displayed showing progress.  And the process would then be done.
+cause a modal dialog to be showing progress.  And the process would then be done.
 
-This arrangement is flexible.  
+This pattern is flexible.  
 
 If a cancel button is clicked, it might
 `(dispatch [:cancel-it])` and the handler for this event could tweak the `app-db`
@@ -63,16 +62,15 @@ to the user's click.
 
 ## Further Notes
 
-This trouble is completely unnecessary if the long running task involves I/O because the browser will handle I/O in another thread and give the UI plenty of look in. 
+This trouble is completely unnecessary if the long running task involves I/O (GET, POST ?) because the browser will handle I/O in another thread and give UI activities plenty of look in. 
 
 You only need to go to this trouble if it is your code which is hogging the CPU.  
-
 
 ## The Middle Ground 
 
 Sometimes, you have a process which takes, say, 5 seconds.  
 
-And chunking is just too much effort.  You lazily decide to leave the UI unresponsive for that period of time.  Except, you aren’t totally lazy.  You want the user to see action when they click the button, and you want the UI to respond by show “Doing X” in a modal popup thing. 
+And chunking is just too much effort.  You lazily decide to leave the UI unresponsive for that period of time.  Except, you aren’t totally lazy.  You want the user to see action when they click the button, and you want the UI to respond by show “Doing X for you” in a modal popup thing. 
 
 At this point you still have a small problem to solve. You want the GUI to show your modal message
 before you then hog the CPU for 5 seconds. 
@@ -84,20 +82,19 @@ You might be tempted to do this:
 ```
 (defn my-handler
    [db event-v]
-   (assoc  db  :processing-X true)    ;; update state, so the components render a modal 
+   (assoc  db  :processing-X  true)   ;; update state, so reagent components render a modal 
    (do-long-process-x)))              ;; hog the CPU
 ```
 
-But that is hopeless, right?  You update `db` but then continuing hogging the thread.  No chance for any UI updates. You own the thread.
+But that is hopeless, right?  You update `db` but then continuing hogging the thread.  No chance for any UI updates. You own the thread right through.
 
-Aggh, you think.  I know what to do! 
-
+Ahhh, you think.  I know what to do! 
 
 ```
 (defn my-handler
    [db event-v]
    (assoc  db  :processing-X true)     ;; update state, so the components render a modal 
-   (dispatch  [:do-process-x])))       ;; actually do the processing in another handler
+   (dispatch  [:do-process-x])))       ;; do processing slightly later, give thread to UI
 
 (register 
    :do-process-x
@@ -107,18 +104,29 @@ Aggh, you think.  I know what to do!
 
 So close.  But it still won’t work. 
 
-That dispatch won’t give the UI quite enough chance to update. You see, the `app-db` changes won't be handled for 16ms (in the next annimationFrame).  So any attempt to yield to the UI before starting to hog the thread won't actually cause a UI change. 
+That `(dispatch  [:do-process-x])` will indeed give back control to the UI. BUT because of the way reagent works that that prior `assoc` on `db` won't trigger DOm updates until the next animation frame which is 16ms away.  
 
-When you are only going to give the UI one chance to update (not a repeated chance every 20ms), then you had better be sure it has fully synced the UI. 
+So we might be yielding the thread, but for 16ms there won't appear to be anythign to so.  And by then your CPU hogging code will be in full swing for the next 5 seconds. 
 
-Put meta data on the event to force the UI update:
+When you are only going to give the UI **one chance to update** (not a repeated chances every Xms), then you had better be sure the DOM is fully synced. 
+
+To do this you put meta data on the event: 
 
 ```
 (defn my-handler
    [db event-v]
    (assoc  db  :processing-X true)     ;; update state, so the components render a modal 
-   (dispatch ^:flush-dom  [:do-process-x])))       ;; actually do the processing in another handler
+   (dispatch ^:flush-dom  [:do-process-x])))    ;; actually do the processing in another handler
 
 ```
 
 Notice the `^:flush-dom` on the dispatch.  Use that when you want the UI fully updated before the dispatch is handled. 
+
+You will only need to do this when you:
+
+1. Want the DOM to be fully updated
+2. Because you are going to hog the CPU for a while and not give it back.
+
+If you chunk you don't have to do this, because you are repeatedly handing back control to the UI. 
+
+
