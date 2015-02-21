@@ -1,5 +1,3 @@
-## The Problem
-
 When a handler hogs the CPU, it will freeze the UI - browsers
 only give us one thread of execution.
 
