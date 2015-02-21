@@ -1,6 +1,8 @@
 When a handler hogs the CPU, nothing else can happen. The UI will be frozen. There would be
-no processing of any on-success HTTP Post handlers. Nothing. Browsers only give us one thread of
-execution and that CPU-hogging handler has it all.
+no processing of any on-success HTTP POST handlers, etc, etc. Nothing. 
+
+Browsers only give us one thread of
+execution and that CPU-hogging handler has it all, and it isn't giving it up.
 
 And a frozen UI is a problem.  GUI repaints are not happening. And user interactions are not
 being processed.
