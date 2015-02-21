@@ -70,7 +70,7 @@ You only need to go to this trouble if it is your code which is hogging the CPU.
 
 ## Forcing A One Off Render 
 
-Sometimes, you have a process which takes, say, 5 seconds, and chunking is just too much effort.
+Imagine you have a process which takes, say, 5 seconds, and chunking is just too much effort.
 
 You lazily decide to leave the UI unresponsive for that short period.   Except, you aren't totally lazy.  If there was a button which kicked off this 5 second process, 
 and the user clicks it, you’d like the UI to show a response. Perhaps it could show  a modal popup thing saying “Doing X for you”. 
