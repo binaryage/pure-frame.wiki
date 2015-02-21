@@ -123,7 +123,7 @@ To do this, you put meta data on the event being dispatched:
 
 Notice the `^:flush-dom` metadata on the event being dispatched.  Use that when you want the UI to be fully updated before the dispatch is handled. 
 
-You only need with technique when you: 
+You only need this technique when you: 
 
 1. want the DOM to be fully updated
 2. because you are going to hog the CPU for a while and not give it back. One chunk of work.
