@@ -1,9 +1,9 @@
-When a handler hogs the CPU, nothing else can happen. The UI will be frozen. There'll be 
-no processing of any on-success HTTP Post events. Nothing. Browsers only give us one thread of 
-execution and that CPU-hogging handler has it all.  
+When a handler hogs the CPU, nothing else can happen. The UI will be frozen. There would be
+no processing of any on-success HTTP Post handlers. Nothing. Browsers only give us one thread of
+execution and that CPU-hogging handler has it all.
 
 And a frozen UI is a problem.  GUI repaints are not happening. And user interactions are not
-being processed.  
+being processed.
 
 How are we to show progress updates ("Hey, X% completed")?  Or how can we handle the
 user clicking on that "Cancel" button trying to stop this long running process?
@@ -126,5 +126,4 @@ You will only need to do this when you:
 2. Because you are going to hog the CPU for a while and not give it back.
 
 If you chunk you don't have to do this, because you are repeatedly handing back control to the UI. 
-
 
