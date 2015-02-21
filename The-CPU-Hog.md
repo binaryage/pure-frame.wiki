@@ -88,7 +88,7 @@ You might be tempted to do this:
    (do-long-process-x)))              ;; hog the CPU
 ```
 
-But that is hopeless, right?  You update `db` but then continuing hoggig the thread.  No chance for any UI updates. You own the thread.
+But that is hopeless, right?  You update `db` but then continuing hogging the thread.  No chance for any UI updates. You own the thread.
 
 Aggh, you think.  I know what to do! 
 
