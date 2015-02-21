@@ -1,4 +1,4 @@
-Sometime a handler has a lot of CPU intensive work to do, and it takes a while to get through.
+Sometimes a handler has a lot of CPU intensive work to do, and it takes a while to get through.
 
 When a handler hogs the CPU, nothing else can happen. Browsers only give us one thread of
 execution and that CPU-hogging handler owns it, and it isn't giving it up. The UI will be
