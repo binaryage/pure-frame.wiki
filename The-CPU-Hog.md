@@ -11,7 +11,7 @@ Either way, we must have GUI repaints
 appearing, and be handling events like "Cancel" pressed. 
 
 So, long running handlers must somehow hand control
-back to the GUI every so often, while still continuing on with their
+back for UI processing every so often, while still continuing on with their
 computation.
 
 Luckily, re-frame has a solution.
