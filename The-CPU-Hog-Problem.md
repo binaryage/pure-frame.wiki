@@ -82,7 +82,7 @@ Updating the UI means altering `app-db`.  Remember, the UI is a function of the 
 So, to show that Modal, you’ll need to `assoc` some value into `app-db` and have that new value change what is rendered in your reagent components.
 
 You might be tempted to do this: 
-```
+```clojure
 (defn my-handler
    [db event-v]
    (assoc  db  :processing-X  true)   ;; update state, so reagent components render a modal 
@@ -93,7 +93,7 @@ But that is hopeless, right?  You update `db` but then continuing hogging the th
 
 Ahhh, you think.  I know what to do!  We'll use that `dispatch` within the handler technique.
 
-```
+```clojure
 (defn my-handler
    [db event-v]
    (assoc  db  :processing-X true)     ;; update state, so the components render a modal 
@@ -114,7 +114,7 @@ So, you will be yielding control to the browser, but for next 16ms there won't a
 In these kinds of cases, where you are only going to give the UI **one chance to update** (not a repeated chances every few milli seconds), then you had better be sure the DOM is fully synced. 
 
 To do this, you put meta data on the event being dispatched: 
-```
+```clojure
 (defn my-handler
    [db event-v]
    (assoc  db  :processing-X true)     ;; update state, so the components render a modal 
