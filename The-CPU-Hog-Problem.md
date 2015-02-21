@@ -1,15 +1,15 @@
-When a handler hogs the CPU, it will freeze the UI - browsers
-only give us one thread of execution.
+When a handler hogs the CPU, nothing else can happen. The UI will be frozen. There'll be 
+no processing of any on-success HTTP Post events. Nothing. Browsers only give us one thread of 
+execution and that CPU-hogging handler has it all.  
 
-But we can't have a frozen UI. We might need to:
-  - be showing progress updates (done x%), or
-  - handle the user's clicked on the "Cancel' button, and stop the long running process. 
+And a frozen UI is a problem.  GUI repaints are not happening. And user interactions are not
+being processed.  
 
-Either way, we must have GUI repaints
-appearing, and be handling events like "Cancel" pressed. 
+How are we to show progress updates ("Hey, X% completed")?  Or how can we handle the
+user clicking on that "Cancel" button trying to stop this long running process?
 
-So, long running handlers must somehow hand control
-back for UI processing every so often, while still continuing on with their
+We need a means by which long running handlers can hand control
+back for "other" processing every so often, while still continuing on with their
 computation.
 
 Luckily, re-frame has a solution.
