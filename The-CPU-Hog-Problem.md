@@ -1,8 +1,9 @@
-Sometime a handler has a lot of CPU intensive work to do, and it takes a while to get done.  
+Sometime a handler has a lot of CPU intensive work to do, and it takes a while to get through.
 
 When a handler hogs the CPU, nothing else can happen. Browsers only give us one thread of
-execution and that CPU-hogging handler has it all, and it isn't giving it up. The UI will be frozen. There would be
-no processing of any handlers (eg: on-success of POSTs), etc, etc. Nothing. 
+execution and that CPU-hogging handler owns it, and it isn't giving it up. The UI will be
+frozen and there will be
+no processing of any other handlers (eg: on-success of POSTs), etc, etc. Nothing.
 
 And a frozen UI is a problem.  GUI repaints are not happening. And user interactions are not being processed.
 
