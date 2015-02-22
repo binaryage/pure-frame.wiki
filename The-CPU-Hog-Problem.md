@@ -18,37 +18,42 @@ Luckily, re-frame has a solution.
 
 ## The Solution
 
-__First__, you must organise for your handler to break up all that CPU work into chunks.  
+__First__, all long running, CPU-hogging processes are put in handlers.  Not in subscriptions.  Not in components. This is not hard to do, but worth highlighting. 
+
+__Second__, you organise for your handler to break up that CPU work into chunks. You need a way to do part of the work, pause, then resume from where you left off. (More in min). 
 
 In a perfect world, each chunk would take something like
 16ms (60 fps). If you go longer, say 50ms or 100ms, it is no train smash, but UI
-responsiveness will degrade and animations, like busy throbbers,  will get jerky.
+responsiveness will degrade and animations, like busy throbbers,  will get jerky. Shorter is better, but less than 16ms delivers no added smoothness. 
 
-__Second__, after a handler completes a chunk of work, it should not continue on with the next.  Instead, it should dispatch again to itself and include in the event vector the following: 
+__Third__, after a handler completes a chunk of work, it should not continue straight on with the next.  Instead, it should do a dispatch to itself and, in the event vector, include something like the following: 
 
 1. a flag to say the work is not finished
 2. the working state so far; and 
 3. what chunk to do next. 
 
-Remember any  `dispatch` will be handled asynchronously. It is put on the conveyor belt, and not actioned straight away. 
+## Why Does A Redispatch Work?
 
-Why does this re-dispatching work?  **After handling each event, re-frame yields control
-to the browser**, allowing it to render any pending DOM changes, etc, and handle any other dispatched events 
-before then continuing on to handle
-the event re-dispatched which, in our case, would be the next chunk of work.
+`dispatched` events are handled asynchronously. It is put on the conveyor belt, and not actioned straight away. 
+
+And here's the key: **After handling each event, re-frame yields control
+to the browser**, allowing it to render any pending DOM changes, etc. After it is finished, the browser will hand control back to the router loop, and it will handle any other dispatched events 
+which, in our case, would include the event we just sent to perform the next chunk of work. 
 
 When the next dispatch is handled, a next chunk of work will be done, and then another
 `dispatch` will happen. And so on. `dispatch` after `dispatch`. Chunk 
-after chunk. In 16ms increment if we are very careful (or some small amount of time less than 100ms).
+after chunk. In 16ms increments if we are very careful (or some small amount of time less than 100ms). But with the browser getting a look-in after each iteration.
+
+## Patterns
 
 As we go, the handler might be updating some value in `app-db` which indicates 
-progress, and it is this state might well be rendered into the UI.
+progress, and this state might well be rendered into the UI.
 
 At a certain point, when all the work is done, the handler will likely put the
 fruits of its computational labour into `app-db` and clear any flags which might, for example,
 cause a modal dialog to be showing progress.  And the process would then be done.
 
-It is a flexible pattern.
+It is a flexible pattern.  For example, it can be tweaked to handle a "Cancel' button ...
 
 If there was a “Cancel” button to be clicked, we might 
 `(dispatch [:cancel-it])` and then have this event’s handler tweak the `app-db`
