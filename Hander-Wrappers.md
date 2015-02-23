@@ -4,7 +4,7 @@ Sketch #1:
 (def-hander 
    wrappers: [ (make-pure)  (db-as [:some :path]) undoable  (post-validate validate-fn)]
    [db v]
-   (forms-for-the-handler-here))
+   (handler-body))
 ```
 
 Sketch #2:
@@ -15,7 +15,7 @@ Sketch #2:
    :db-root   [:some :path :into :app-db]
    :after     (pure-validation my-validation-fn)
    [db v]
-   (body)
+   (handler-body)
 ```
 
 Goals/Thoughts:
