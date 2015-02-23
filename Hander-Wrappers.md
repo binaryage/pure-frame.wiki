@@ -19,6 +19,7 @@ Sketch #2:
 ```
 
 Goals/Thoughts:
+
 1.  For the common use cases (pure, undoable) we want a minimum of ceremony
 1.  Make wrappers composable. Use the middleware model. 
 1.  Wrappers will need to be ordered. Does ring enforce middleware ordering?
