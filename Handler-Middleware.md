@@ -92,6 +92,14 @@ Do you remember back in the day, when you thought OO was cool? So young and fool
 
 But not all Middleware are adaptors.
 
+Before we move on, be aware that there is a 4-arity version of `register-handler`:
+```
+(register-handler
+   :delete-item
+    pure             ;; <== middleware here
+   delete-handler-2) ;; <== pure handler here
+```
+
 #### 3.Grasp Composition
 
 The nice thing about `Middleweare` is that multiple of them can composed into a multi-step pipeline. 
