@@ -1,5 +1,6 @@
 re-frame allows you to wrap `handlers` in Middleware.
 
+
 Middleware can "do stuff" at two times:
  - prior to your handler being called. They can either side effect in some way, or modify the parameters eventually given to your handler.
  - after your handler is called. They can either side effect in some way, or modify the return value from your handler. 
