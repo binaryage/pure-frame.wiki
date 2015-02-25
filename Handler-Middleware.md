@@ -6,15 +6,15 @@ Fascinating!! But what is Middleware?  And why would I use it?
 
 We want lovely simple event handlers, right?  As simple as humanly possible.  Middleware is the means by which we achieve this.  
 
-Middleware allows us to factor out common tasks, hide complexity and introduce further steps into the "Derived Data Flowing" story. 
+Middleware allows us to factor out common tasks, hide complexity and introduce further steps into the "Derived Data, Flowing" story. 
 
 ## What's Middleware?
 
 Ahh, so this one is harder to answer. In fact, I'll spend the rest of this document trying. 
 
-> The term middleware refers to a set of conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
+> The term Middleware refers to a set of conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
 
-Beautifully terse, and wonderfully accurate, but completely useless unless you __already__ know what middleware is.
+Beautifully terse, and wonderfully accurate, and completely useless ... unless you __already__ know what Middleware is.
 
 ## Unpacking "Middleware"
 
