@@ -95,7 +95,7 @@ Middleware to the rescue. We do this:
 
 `pure` is the bread.  `delete-handler-2` is the ham. 
 
-Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter.  Luckily, those days weren't a complete loss. 
+Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter, but in functional clothing.  Luckily, those old days weren't a complete loss. 
 
 But not all Middleware are adaptors.
 
