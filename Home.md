@@ -1,4 +1,4 @@
-[[Middleware]]
+[[Handler Middleware]]
 
 [[The CPU Hog Problem]]
 
