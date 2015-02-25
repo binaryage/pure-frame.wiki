@@ -178,6 +178,9 @@ Wait what?  `path` appears AFTER `pure` in the version you said was correct. Tru
 
 Okay, so at this point, we understand how to __use them__! 
 
-## How They Work
+That's about 90% of battle. 
 
-I've run out of time ... look at teh code :-)
+## How They Work And How To Write Your Own
+
+I've run out of time ... [look at the code](https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs)  :-)
+
