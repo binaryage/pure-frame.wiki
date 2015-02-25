@@ -2,7 +2,7 @@ re-frame allows you to wrap `handlers` in `Middleware`.
 
 In response, we might wonder "What is Middleware?" and "Why do I need it"? 
 
-## Why Middleware?
+### Why Middleware?
 
 We want simple event handlers, right?  As simple as possible.  Middleware is one means by which we can increase handler simplicity. 
 
