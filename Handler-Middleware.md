@@ -24,7 +24,7 @@ __The__ single biggest impediment to learning `Middleware` is its name - so damn
 
 Think about it this way:  your `handler` is like a piece of ham. And `Middleware` will be like the bread either side, which makes the sandwich.  
 
-Follow the following N point plan to `Middleware` enlightenment: 
+Follow the following N point plan to achieve Sandwich enlightenment: 
 
 #### 1. Notice The Standard Middleware
 
