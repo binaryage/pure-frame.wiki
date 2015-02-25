@@ -36,6 +36,13 @@ re-frame supplies you with some middleware out of the box:
  - path:  a convenience. Simplifies our handlers.
  - apply-event:  a convenience. More readable handlers.
 
+To use them:
+```
+(ns my.core
+  (:require
+    [re-frame.core :refer [pure undoable]])
+```
+
 #### 2. Realise Middleware Are Functions
 
 They are functions which turn handlers, into handlers.
