@@ -39,18 +39,18 @@ My attempt to explain middleware, by skirting around the hard bits, is as follow
 5. because `my-handler*` is just a handler, I can register it:
 
   ```Clojure
-    (register
-      :some-id
-      my-handler*)
+  (register
+    :some-id
+    my-handler*)
   ```
 
 6. you are more likely to use this form where you supply the two separately.
 
   ```Clojure
-    (register
-      :some-id
-      midware        ;; the middleware
-      my-handler)    ;; the handler
+  (register
+    :some-id
+    midware        ;; the middleware
+    my-handler)    ;; the handler
   ```
 
 ## Deeper Understanding
