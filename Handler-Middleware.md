@@ -1,6 +1,6 @@
 re-frame allows you to wrap `handlers` in `Middleware`.
 
-Hmmm. Very interesting, but - what's Middleware?  And why would I use it?
+Fascinating!! But what is Middleware?  And why would I use it?
 
 ## Why Middleware?
 
