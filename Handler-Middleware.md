@@ -8,7 +8,7 @@ We want simple event handlers, right?  As simple as possible.  Middleware is one
 
 Middleware allows us to factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story. 
 
-## What's Middleware?
+### What's Middleware?
 
 So this question is harder to answer.
 
@@ -16,7 +16,7 @@ So this question is harder to answer.
 
 Terse, accurate - and completely useless ... unless you __already__ know what Middleware is.
 
-## Unpacking "Middleware"
+### Unpacking "Middleware"
 
 The name `Middleware` is misleading. It is the exact opposite of what it should be.
 
