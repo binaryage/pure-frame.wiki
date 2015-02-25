@@ -14,20 +14,20 @@ My attempt to explain middleware, by skirting around the hard bits, is as follow
 2.  notice that you can use "comp" to compose middelware (make a pipeline), like this:
 
   ```Clojure
-  (def midware  (comp undoable pure (validate some-fn)))   ;; midware is a function
+(def midware  (comp undoable pure (validate some-fn)))   ;; midware is a function
   ```
 3. Imagine that you have a pure handler:
 
   ```Clojure
-  (defn my-handler
-    [db v]
-    (assoc db :some-key 42))
+(defn my-handler
+  [db v]
+  (assoc db :some-key 42))
   ```
 
 4. Apply the composed middleware to my-handler:
 
   ```Clojure
-      (def my-handler* (midware my-handler))    ;;  "my-handler"  wrapped in middleware
+  (def my-handler* (midware my-handler))    ;;  "my-handler"  wrapped in middleware
   ```
 
   I could call `my-handler*` just like I can call the original `my-handler` (except `my-handler` expects a value as the first parameter, not an atom): 
