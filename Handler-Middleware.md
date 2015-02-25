@@ -133,7 +133,7 @@ Sometimes you need to parameterise the actions of a MiddleWare.
 
 Usable like this:
 ```
-(def middle-w   (comp  (path [:some :path]) pure undoable))    ;; three step pipeline
+(def middle-w   (comp  (path [:some :path]) pure undoable))  ;; 3 step pipeline
 ```
 
 
@@ -154,10 +154,10 @@ But this is the wrong way around:
 (comp  pure (path [:some :path]))       ;; path first, then pure.  No!
 ```
 
-Wait what?  `path` appears AFTER `pure` in the correct version.  Yes, but `comp` applies its parameters right to left. 
+Wait what?  `path` appears AFTER `pure` in the version you said was correct. True. But `comp` applies its parameters right to left. 
 
 ```
-((comp count str inc) 99)      ;; inc, then str, then count
+((comp count str inc) 99)      ;; right-to-left:  first inc, then str, then count
 ;; => 3
 ```
 
@@ -165,22 +165,4 @@ Okay, so at this point, we understand how to __use them__!
 
 ## How They Work
 
- 
-
-Middleware factories do your head in initially, because they can involve a function,
-returning a function, returning a function.
-
-So I'd strongly suggest NOT trying to understand how they work, and instead just
-learn how you can compose and use them.
-
-But, sooner or later you might need to write your own, at which point, I'd suggest you
-start by reading this explanation (go to "Handlers and Middleware"):
-   http://www.flyingmachinestudios.com/programming/boot-clj/
-
-## Example: Pure
-
-Of particular interest, is that `pure` (a middleware) allows you to write your handlers as pure functions.
-
-By default, re-frame handlers are given the  `app-db` `ratom` which is powerful, of course, because it means a handler can side effect all over the place if it wants to.
-
-But we generally don't want that power.  We prefer simplicity.  We want to write our handlers as pure functions which take two values (db and event), and return a value (the new db).  It makes testing and understanding so much easier if we can write in that way. 
+I've run out of time ... look at teh code :-)
