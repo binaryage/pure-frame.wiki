@@ -36,17 +36,15 @@ re-frame supplies you with some middleware out of the box:
  - path:  a convenience. Simplifies our handlers.
  - apply-event:  a convenience. More readable handlers.
 
-#### 2. Middleware Are Functions
+#### 2. Realise Middleware Are Functions
 
 They are functions which turn handlers, into handlers.
 
-You pass in a handler as a parameter, and they return another handler, which is a new version of the handler you passed in. 
+You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
 
-You can `register-handler` this returned handler if you want to. Its just a handler.
+You could `register-handler` this returned handler if you wanted to. Its just a handler.
 
-That's it.  My work here is done.  Honestly, the rest is just commentary. 
-
-#### 3. An Example
+#### 3. See An Example
 
 Imagine you start by writing a NON-PURE handler:
 
@@ -61,9 +59,9 @@ Imagine you start by writing a NON-PURE handler:
    delete-handler-1
 ``` 
 
-Hmm. It works, but that handler sucks. All that side-effecty-ness -- I feel dizzy and nauseous.
+Hmm. It works, but dear oh dear, the side-effecty-ness!!  I feel dizzy and nauseous.
 
-Let's write a pure version:
+Let's quickly make the world right, and pen a pure version:
 
 ```Clojure
 (defn delete-handler-2
@@ -71,27 +69,26 @@ Let's write a pure version:
   (dissoc db key-to-delete))    ;; presumably the return value is put back in the atom. Shrug.
 ``` 
 
-So much better. Because it is self contained, it is easy to understand and test. 
+So much better. Easy to understand and test. But, now we have another problem.  We can't supply this piece of pure perfection to `register-handler` because it has the wrong calling convention. 
 
-But I can't give it directly to `register-handler`.  I need to use some middleware:
-
+Middleware to the rescue:
 ```
 (register-handler
    :delete-item
-   (pure delete-handler-2))    ;; <== pure used here
+   (pure delete-handler-2))    ;; <== pure used here !!
 ```
 
 Notice how we used `pure` in `register-handler`. `pure` is middleware, right?  And remember that middleware:
   - is a function
-  - you give it a handler and it returns a handler
+  - you pass in a handler and it returns a handler
 
 ```
 (pure delete-handler-2) ;; returns a new handler (which wraps delete-handler-2)
 ```
 
+Do you remember back in the day, when you thought OO was cool. You were young and foolish and your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  `pure` is an adapter.
 
 #### 3. It Gets Better
-
 
 The nice thing about `Middleweare` is that is can be composed into a multi-step pipeline. 
 
