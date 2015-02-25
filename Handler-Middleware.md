@@ -86,9 +86,9 @@ Notice how we used `pure` in `register-handler`. `pure` is middleware, right?  A
 (pure delete-handler-2) ;; returns a new handler (which wraps delete-handler-2)
 ```
 
-Do you remember back in the day, when you thought OO was cool. You were young and foolish and your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter.  
+Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter.  Luckily, those days weren't a complete loss. 
 
-Not all middleware are adaptors.
+But not all middleware are adaptors.
 
 #### 3. It Gets Better
 
@@ -96,14 +96,14 @@ The nice thing about `Middleweare` is that multiple of them can composed into a 
 
 Each individual piece of `Middleweare`  can do one simple job, but multiple of them can be easily combined in flexible ways.
 
-In fact, shortly, by following a couple of rules, you'll be writting your own `Middleweare` and adding it to pipelines. Some Logging Middleware, maybe.
+In fact, shortly, by following a couple of rules, you'll be writing your own `Middleweare` and adding it to pipelines. Some Logging Middleware, maybe.
 
 Middleweare composes via `comp`
 ```
 (def undo-pure   (comp pure undoable))    ;; or   (comp undoable pure)
 ```
 
-`undo-pure` is plain old MiddleWare.  Forget that it is a pipeline of two middleware for the moment. We can use it like we just used `pure`. We could do this:
+`undo-pure` is plain old MiddleWare.  Forget that it is a pipeline of two Middleweare for the moment. We can use it like we just used `pure`. We could do this:
 
 ```
 (register-handler
@@ -111,10 +111,37 @@ Middleweare composes via `comp`
    (undo-pure delete-handler-2))    ;; <== undo-puree, same usage as pure.
 ```
 
-What does `undoable` do?  It side effects. Prior to the handler being called, it will store the satet in `app-db` in such a way that it can later be restored (undo). 
+What does `undoable` do?  It side effects. Prior to the handler being called, it will store the store `app-db` in such a way that it can later be restored (via an undo). 
 
-`pure` was an adptor. `undoable` sideeffects. Both are middleware. And they combine via `comp`. 
-## The Hard Bits 
+`pure` was an adptor. `undoable` side-effects. Both are middleware. And they compose via `comp`. 
+
+## Middleware Factories 
+
+Sometimes you need to parameterise the actions of MiddleWare. 
+
+`pure` and `undo-able` are MiddleWare, and so is `(path [:some :path])`
+
+`path` is known as a Middleware factory.  A function which returns MiddleWare.  
+
+Usable like this:
+
+```
+(def middle-w   (comp  (path [:some :path]) pure undoable))    ;; three step pipeline
+```
+
+
+## Ordering 
+
+It turns out `pure` and `undoable` are independent of each other. These two are the same:
+```
+(comp  pure undoable)   <=>   (comp  undoable pure)
+```
+
+Okay, so at this point, we understand how to __use them__! 
+
+## How They Work
+
+ 
 
 Middleware factories do your head in initially, because they can involve a function,
 returning a function, returning a function.
