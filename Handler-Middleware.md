@@ -141,7 +141,7 @@ Usable like this:
 
 It turns out `pure` and `undoable` are independent of each other. Put them in any order. 
 ```
-(comp  pure undoable)   <=>   (comp  undoable pure)
+(comp  pure undoable)   <= same =>   (comp  undoable pure)
 ```
 
 But `path` is dependent on `pure` being "before" it in the pipeline. This is okay:
