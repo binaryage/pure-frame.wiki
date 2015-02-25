@@ -1,0 +1,162 @@
+re-frame allows you to wrap `handlers` in `Middleware`.
+
+Hmmm. Very interesting, but - what's Middleware?  And why would I use it?
+
+## Why Middleware?
+
+We want lovely simple event handlers, right?  As simple as humanly possible.  Middleware is the means by which we achieve this.  
+
+Middleware allows us to factor out common tasks, hide complexity and introduce further steps into the "Derived Data Flowing" story. 
+
+## What's Middleware?
+
+Ahh, so this one is harder to answer. In fact, I'll spend the rest of this document trying. 
+
+> The term middleware refers to a set of conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
+
+Beautifully terse, and wonderfully accurate, but completely useless unless you __already__ know what middleware is.
+
+## Unpacking "Middleware"
+
+__The__ single biggest impediment to learning `Middleware` is its name - so damn misleading. It is the exact opposite of what it should be.
+
+`Middleware` has nothing to do with the middle, and everything to do with the outside. Seriously, it should be called `Outsideware`.  Unfortunately I don't have enough seniority to change the entire computer industry (yet!), so we'll stick with their annoying name for the moment. 
+
+Think about it this way:  your `handler` is like a piece of ham. And `Middleware` will be like the bread either side, which makes the sandwich.  
+
+Follow the following N point plan to `Middleware` enlightenment: 
+
+#### 1. Notice The Standard Middleware
+
+re-frame supplies you with some middleware out of the box: 
+
+ - pure:  allows you to write pure handlers. important! 
+ - undoable:  allows you to store the current value in `app-db`, so you can later undo!
+ - validate:  this one gives us more derived data flowing.
+ - path:  a convenience. Simplifies our handlers.
+ - apply-event:  a convenience. More readable handlers.
+
+#### 2. Middleware Are Functions
+
+They are functions which turn handlers, into handlers.
+
+You pass in a handler as a parameter, and they return another handler, which is a new version of the handler you passed in. 
+
+You can `register-handler` this returned handler if you want to. Its just a handler.
+
+That's it.  My work here is done.  Honestly, the rest is just commentary. 
+
+#### 3. An Example
+
+Imagine you start by writing a NON-PURE handler:
+
+```Clojure
+(defn delete-handler-1
+  [app-db [_  key-to-delete]
+  (swap! @app-db dissoc key-to-delete))   ;; get rid of that key from `app-db`
+
+;; register it
+(register-handler
+   :delete-item
+   delete-handler-1
+``` 
+
+Hmm. It works, but that handler sucks. All that side-effecty-ness -- I feel dizzy and nauseous.
+
+Let's write a pure version:
+
+```Clojure
+(defn delete-handler-2
+  [db [_  key-to-delete]        ;; db is not an atom, it is a value (the map in the atom)
+  (dissoc db key-to-delete))    ;; presumably the return value is put back in the atom. Shrug.
+``` 
+
+So much better. Because it is self contained, it is easy to understand and test. 
+
+But I can't give it directly to `register-handler`.  I need to use some middleware:
+
+```
+(register-handler
+   :delete-item
+   (pure delete-handler-2))    ;; <== pure used here
+```
+
+Notice how we used `pure` in `register-handler`. `pure` is middleware, right?  And remember that middleware:
+  - is a function
+  - you give it a handler and it returns a handler
+
+```
+(pure delete-handler-2) ;; returns a new handler (which wraps delete-handler-2)
+```
+
+
+#### 3. It Gets Better
+
+
+The nice thing about `Middleweare` is that is can be composed into a multi-step pipeline. 
+
+Each individual piece of `Middleweare`  can do one simple job, but multiple of them can be easily combined in flexible ways.
+
+If you stick with a couple of simple rules, you can write your own `Middleweare` and introduce it to a pipeline. Logging maybe.
+
+Middleweare composes via `comp`
+```
+(def undo-pure   (comp pure undoable))
+```
+
+`undo-pure` is plain old MiddleWare.  Forget that it is a pipeline of two middleware for the moment. We can use it like we used `pure`. We could do this:
+
+```
+(register-handler
+   :delete-item
+   (undo-pure delete-handler-2))    ;; <== undo-puree, same usage as pure.
+```
+
+4. Apply the composed middleware to my-handler:
+
+  ```Clojure
+  (def my-handler* (midware my-handler))    ;;  "my-handler"  wrapped in middleware
+  ```
+
+  I could call `my-handler*` just like I can call the original `my-handler` (except `my-handler` expects a value as the first parameter, not an atom): 
+
+  ```Clojure
+  (my-handler* app-db [:some-key 23])    ;;   
+  ```
+
+5. because `my-handler*` is just a handler, I can register it:
+
+  ```Clojure
+  (register
+    :some-id
+    my-handler*)
+  ```
+
+6. you are more likely to use this form where you supply the two separately.
+
+  ```Clojure
+  (register
+    :some-id
+    midware        ;; the middleware
+    my-handler)    ;; the handler
+  ```
+
+## The Hard Bits 
+
+Middleware factories do your head in initially, because they can involve a function,
+returning a function, returning a function.
+
+So I'd strongly suggest NOT trying to understand how they work, and instead just
+learn how you can compose and use them.
+
+But, sooner or later you might need to write your own, at which point, I'd suggest you
+start by reading this explanation (go to "Handlers and Middleware"):
+   http://www.flyingmachinestudios.com/programming/boot-clj/
+
+## Example: Pure
+
+Of particular interest, is that `pure` (a middleware) allows you to write your handlers as pure functions.
+
+By default, re-frame handlers are given the  `app-db` `ratom` which is powerful, of course, because it means a handler can side effect all over the place if it wants to.
+
+But we generally don't want that power.  We prefer simplicity.  We want to write our handlers as pure functions which take two values (db and event), and return a value (the new db).  It makes testing and understanding so much easier if we can write in that way. 
