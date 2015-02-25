@@ -1,30 +1,32 @@
 re-frame allows you to wrap `handlers` in `Middleware`.
 
-Fascinating!! But what is Middleware?  And why would I use it?
+In response, we might wonder "What is Middleware?" and "Why do I need it"? 
 
 ## Why Middleware?
 
-We want lovely simple event handlers, right?  As simple as humanly possible.  Middleware is the means by which we achieve this.  
+We want simple event handlers, right?  As simple as possible.  Middleware is one means by which we can increase handler simplicity. 
 
-Middleware allows us to factor out common tasks, hide complexity and introduce further steps into the "Derived Data, Flowing" story. 
+Middleware allows us to factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story. 
 
 ## What's Middleware?
 
-Ahh, so this one is harder to answer. In fact, I'll spend the rest of this document trying. 
+So this question is harder to answer.
 
 > The term Middleware refers to a set of conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
 
-Beautifully terse, and wonderfully accurate, and completely useless ... unless you __already__ know what Middleware is.
+Terse, accurate - and completely useless ... unless you __already__ know what Middleware is.
 
 ## Unpacking "Middleware"
 
-__The__ single biggest impediment to learning `Middleware` is its name - so damn misleading. It is the exact opposite of what it should be.
+The name `Middleware` is so misleading. It is the exact opposite of what it should be.
 
-`Middleware` has nothing to do with the middle, and everything to do with the outside. Seriously, it should be called `Outsideware`.  Unfortunately I don't have enough seniority to change the entire computer industry (yet!), so we'll stick with their annoying name for the moment. 
+`Middleware` has nothing to do with the middle, and everything to do with the outside. Seriously, it should be called `Outsideware`.  Unfortunately I don't have enough seniority to change the entire software industry (yet!), so we'll stick with this annoying name for the moment. 
 
-Think about it this way:  your `handler` is like a piece of ham. And `Middleware` will be like the bread either side, which makes the sandwich.  
+Think about it this way:  you have written a `handler`, which is like a piece of ham. And if you use a `Middleware`, it will be like bread either side of your ham, which makes the sandwich.  
 
-Follow the following N point plan to achieve Sandwich enlightenment: 
+And if you have two pieces of Middleware, it is like you put another pair of bread slices around the sandwich. Middleware wraps around the outside. 
+
+Here is a N point plan to achieve Sandwich enlightenment: 
 
 #### 1. Notice The Standard Middleware
 
@@ -107,7 +109,7 @@ Before we move on, be aware that there is a 3-arity version of `register-handler
    delete-handler-2) ;; <== handler here
 ```
 
-#### 3.Grasp Composition
+#### 4. Grasp Composition
 
 The nice thing about `Middleweare` is that multiple of them can composed into a multi-step pipeline. 
 
@@ -138,7 +140,7 @@ What does `undoable` do?  Well, it side effects. Prior to your handler being cal
 
 `pure` was an adaptor. `undoable` side-effects. Both are middleware. And they compose via `comp`. 
 
-## Middleware Factories 
+#### 5. Middleware Factories 
 
 Sometimes you need to parameterise the actions of a MiddleWare. 
 
@@ -152,7 +154,7 @@ Usable like this:
 ```
 
 
-## Ordering 
+#### 6. Ordering 
 
 It turns out `pure` and `undoable` are independent of each other. Put them in any order. 
 ```
@@ -183,4 +185,3 @@ That's about 90% of battle.
 ## How They Work And How To Write Your Own
 
 I've run out of time ... [look at the code](https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs)  :-)
-
