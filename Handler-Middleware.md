@@ -71,30 +71,32 @@ Let's quickly make the world right, and pen a pure version:
 
 So much better. Easy to understand and test. But, now we have another problem.  We can't supply this piece of pure perfection to `register-handler` because it has the wrong calling convention. 
 
-Middleware to the rescue:
+Middleware to the rescue. We do this:
 ```
 (register-handler
    :delete-item
    (pure delete-handler-2))    ;; <== pure used here !!
 ```
 
-Notice how we used `pure` in `register-handler`. `pure` is middleware, right?  And remember that middleware:
+`pure` is Middleware, right?  And remember that Middleware:
   - is a function
   - you pass in a handler and it returns a handler
 
 ```
-(pure delete-handler-2) ;; returns a new handler (which wraps delete-handler-2)
+(pure delete-handler-2)  ;; returns a new handler (which wraps delete-handler-2)
 ```
+
+`pure` is the bread.  `delete-handler-2` is the ham. 
 
 Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter.  Luckily, those days weren't a complete loss. 
 
-But not all middleware are adaptors.
+But not all Middleware are adaptors.
 
 #### 3.Grasp Composition
 
 The nice thing about `Middleweare` is that multiple of them can composed into a multi-step pipeline. 
 
-Each individual piece of `Middleweare`  can do one simple job, but multiple of them can be easily combined in flexible ways.
+Each individual piece of `Middleweare`  can do one simple job, but multiple of them can be easily combined in myriad ways.
 
 In fact, shortly, by following a couple of rules, you'll be writing your own `Middleweare` and adding it to pipelines. Some Logging Middleware, maybe.
 
@@ -108,7 +110,13 @@ Middleweare composes via `comp`
 ```
 (register-handler
    :delete-item
-   (undo-pure delete-handler-2))    ;; <== undo-puree, same usage as pure.
+   (undo-pure delete-handler-2))    ;; <== used the same way we used pure
+
+
+(register-handler
+   :delete-item
+   undo-pure             ;; you are allowed to supply using 4-arity
+   delete-handler-))   
 ```
 
 What does `undoable` do?  Well, it side effects. Prior to your handler being called, `undoable` will store the current value in `app-db` so that it can later be restored (via an undo). 
@@ -121,10 +129,9 @@ Sometimes you need to parameterise the actions of a MiddleWare.
 
 `pure` and `undo-able` are MiddleWare, and so is `(path [:some :path])`. Look parameters.
 
-`path` is known as a Middleware factory.  A function which returns MiddleWare, once you give it some parameters.  
+`path` is known as a Middleware factory.  A function which returns MiddleWare, once you give it some parameters. It doesn't matter what it does for the moment.  
 
 Usable like this:
-
 ```
 (def middle-w   (comp  (path [:some :path]) pure undoable))    ;; three step pipeline
 ```
@@ -132,7 +139,7 @@ Usable like this:
 
 ## Ordering 
 
-It turns out `pure` and `undoable` are independent of each other. These two are the same:
+It turns out `pure` and `undoable` are independent of each other. Put them in any order. 
 ```
 (comp  pure undoable)   <=>   (comp  undoable pure)
 ```
@@ -140,14 +147,19 @@ It turns out `pure` and `undoable` are independent of each other. These two are 
 But `path` is dependent on `pure` being "before" it in the pipeline. This is okay:
 
 ```
-(comp  (path [:some :path]) pure )      ;; pure first, then path
+(comp  (path [:some :path]) pure)      ;; pure first, then path
 ```
 But this is the wrong way around:
 ```
 (comp  pure (path [:some :path]))       ;; path first, then pure.  No!
 ```
 
+Wait what?  `path` appears AFTER `pure` in the correct version.  Yes, but `comp` applies its parameters right to left. 
 
+```
+((comp count str inc) 99)      ;; inc, then str, then count
+;; => 3
+```
 
 Okay, so at this point, we understand how to __use them__! 
 
