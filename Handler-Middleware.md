@@ -104,7 +104,7 @@ Before we move on, be aware that there is a 4-arity version of `register-handler
 (register-handler
    :delete-item
     pure             ;; <== middleware here
-   delete-handler-2) ;; <== pure handler here
+   delete-handler-2) ;; <== handler here
 ```
 
 #### 3.Grasp Composition
