@@ -86,22 +86,24 @@ Notice how we used `pure` in `register-handler`. `pure` is middleware, right?  A
 (pure delete-handler-2) ;; returns a new handler (which wraps delete-handler-2)
 ```
 
-Do you remember back in the day, when you thought OO was cool. You were young and foolish and your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  `pure` is an adapter.
+Do you remember back in the day, when you thought OO was cool. You were young and foolish and your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter.  
+
+Not all middleware are adaptors.
 
 #### 3. It Gets Better
 
-The nice thing about `Middleweare` is that is can be composed into a multi-step pipeline. 
+The nice thing about `Middleweare` is that multiple of them can composed into a multi-step pipeline. 
 
 Each individual piece of `Middleweare`  can do one simple job, but multiple of them can be easily combined in flexible ways.
 
-If you stick with a couple of simple rules, you can write your own `Middleweare` and introduce it to a pipeline. Logging maybe.
+In fact, shortly, by following a couple of rules, you'll be writting your own `Middleweare` and adding it to pipelines. Some Logging Middleware, maybe.
 
 Middleweare composes via `comp`
 ```
-(def undo-pure   (comp pure undoable))
+(def undo-pure   (comp pure undoable))    ;; or   (comp undoable pure)
 ```
 
-`undo-pure` is plain old MiddleWare.  Forget that it is a pipeline of two middleware for the moment. We can use it like we used `pure`. We could do this:
+`undo-pure` is plain old MiddleWare.  Forget that it is a pipeline of two middleware for the moment. We can use it like we just used `pure`. We could do this:
 
 ```
 (register-handler
@@ -109,35 +111,9 @@ Middleweare composes via `comp`
    (undo-pure delete-handler-2))    ;; <== undo-puree, same usage as pure.
 ```
 
-4. Apply the composed middleware to my-handler:
+What does `undoable` do?  It side effects. Prior to the handler being called, it will store the satet in `app-db` in such a way that it can later be restored (undo). 
 
-  ```Clojure
-  (def my-handler* (midware my-handler))    ;;  "my-handler"  wrapped in middleware
-  ```
-
-  I could call `my-handler*` just like I can call the original `my-handler` (except `my-handler` expects a value as the first parameter, not an atom): 
-
-  ```Clojure
-  (my-handler* app-db [:some-key 23])    ;;   
-  ```
-
-5. because `my-handler*` is just a handler, I can register it:
-
-  ```Clojure
-  (register
-    :some-id
-    my-handler*)
-  ```
-
-6. you are more likely to use this form where you supply the two separately.
-
-  ```Clojure
-  (register
-    :some-id
-    midware        ;; the middleware
-    my-handler)    ;; the handler
-  ```
-
+`pure` was an adptor. `undoable` sideeffects. Both are middleware. And they combine via `comp`. 
 ## The Hard Bits 
 
 Middleware factories do your head in initially, because they can involve a function,
