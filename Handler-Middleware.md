@@ -50,7 +50,7 @@ Imagine you start by writing a NON-PURE handler:
 
 ```Clojure
 (defn delete-handler-1
-  [app-db [_  key-to-delete]
+  [app-db [_  key-to-delete]]
   (swap! @app-db dissoc key-to-delete))   ;; get rid of that key from `app-db`
 
 ;; register it
