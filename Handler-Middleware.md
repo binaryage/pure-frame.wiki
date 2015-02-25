@@ -18,7 +18,7 @@ Terse, accurate - and completely useless ... unless you __already__ know what Mi
 
 ## Unpacking "Middleware"
 
-The name `Middleware` is so misleading. It is the exact opposite of what it should be.
+The name `Middleware` is misleading. It is the exact opposite of what it should be.
 
 `Middleware` has nothing to do with the middle, and everything to do with the outside. Seriously, it should be called `Outsideware`.  Unfortunately I don't have enough seniority to change the entire software industry (yet!), so we'll stick with this annoying name for the moment. 
 
@@ -55,7 +55,7 @@ You could `register-handler` this returned handler if you wanted to. Its just a 
 
 #### 3. See An Example
 
-Imagine you start by writing a NON-PURE handler:
+Imagine you start by writing a non-pure handler:
 
 ```Clojure
 (defn delete-handler-1
@@ -70,13 +70,13 @@ Imagine you start by writing a NON-PURE handler:
 
 Hmm. It works, but dear oh dear, the side-effecty-ness!!  I feel dizzy and nauseous.
 
-Let's quickly make the world right, and pen a pure version:
+Let's make the world right, and write a pure version:
 
 ```Clojure
 (defn delete-handler-2
-  [db [_  key-to-delete]        ;; db is not an atom, it is a value (the map in the atom)
-  (dissoc db key-to-delete))    ;; presumably the return value is put back in the atom. Shrug.
-``` 
+  [db [_  key-to-delete]      ;; db is not an atom, it is a value (the map in the atom)
+  (dissoc db key-to-delete))  ;; presumably the return value is put back in the atom. Shrug.
+```
 
 So much better. Easy to understand and test. But, now we have another problem.  We can't supply this piece of pure perfection to `register-handler` because it has the wrong calling convention. 
 
@@ -87,9 +87,9 @@ Middleware to the rescue. We do this:
    (pure delete-handler-2))    ;; <== pure used here !!
 ```
 
-`pure` is Middleware, right?  And remember that Middleware:
-  - is a function
-  - you pass in a handler and it returns a handler
+`pure` is Middleware, right?  Which means:
+  - it is a function
+  - you pass in a handler, and it returns a handler
 
 ```
 (pure delete-handler-2)  ;; returns a new handler (which wraps delete-handler-2)
@@ -97,7 +97,7 @@ Middleware to the rescue. We do this:
 
 `pure` is the bread.  `delete-handler-2` is the ham. 
 
-Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter, but in functional clothing.  Luckily, those old days weren't a complete loss. 
+Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
 
 But not all Middleware are adaptors.
 
@@ -113,26 +113,26 @@ Before we move on, be aware that there is a 3-arity version of `register-handler
 
 The nice thing about `Middleweare` is that multiple of them can composed into a multi-step pipeline. 
 
-Each individual piece of `Middleweare`  can do one simple job, but multiple of them can be easily combined in myriad ways.
+Each individual piece of `Middleweare` can do one simple job, but multiple of them can be combined in myriad ways.
 
 In fact, shortly, by following a couple of rules, you'll be writing your own `Middleweare` and adding it to pipelines. Some Logging Middleware, maybe.
 
 Middleweare composes via `comp`
 ```
-(def undo-pure   (comp pure undoable))    ;; or   (comp undoable pure)
+(def undo-pure   (comp pure undoable))
 ```
 
-`undo-pure` is plain old MiddleWare.  For the moment, forget that it is a pipeline of two Middleweare. See if just as you saw `pure` by itself.  We could do this:
+`undo-pure` is MiddleWare.  For the moment, forget that it is a pipeline of two Middleweare. See if just as you saw `pure` by itself.  We can do this:
 
 ```
 (register-handler
    :delete-item
-   (undo-pure delete-handler-2))    ;; <== used the same way we used pure
+   (undo-pure delete-handler-2))    ;; <== used the same way we used "pure"
 
 
 (register-handler
    :delete-item
-   undo-pure             ;; you are allowed to supply using 3-arity
+   undo-pure             ;;  3-arity allows middleware to be supplied 
    delete-handler-))   
 ```
 
@@ -142,11 +142,11 @@ What does `undoable` do?  Well, it side effects. Prior to your handler being cal
 
 #### 5. Middleware Factories 
 
-Sometimes you need to parameterise the actions of a MiddleWare. 
+Sometimes you need to parameterise the actions of a Middleware. 
 
 `pure` and `undo-able` are MiddleWare, and so is `(path [:some :path])`. Look parameters.
 
-`path` is known as a Middleware factory.  A function which returns MiddleWare, once you give it some parameters. It doesn't matter what it does for the moment.  
+`path` is known as a `Middleware Factory`.  A function which returns MiddleWare, once you give it some parameters. It doesn't matter what it does for the moment.  
 
 Usable like this:
 ```
@@ -164,14 +164,14 @@ It turns out `pure` and `undoable` are independent of each other. Put them in an
 But `path` is dependent on `pure` being "before" it in the pipeline. This is okay:
 
 ```
-(comp  (path [:some :path]) pure)      ;; pure first, then path
+(comp  (path [:some :path]) pure)      ;; correct: pure first, then path
 ```
 But this is the wrong way around:
 ```
-(comp  pure (path [:some :path]))       ;; path first, then pure.  No!
+(comp  pure (path [:some :path]))       ;; fail: path first, then pure
 ```
 
-Wait what?  `path` appears AFTER `pure` in the version you said was correct. True. But `comp` applies its parameters right to left. 
+Wait what?  `path` appears AFTER (to the right of) `pure` in the version marked correct. Yes, true. But remember, `comp` applies its parameters right to left.
 
 ```
 ((comp count str inc) 99)      ;; right-to-left:  first inc, then str, then count
@@ -184,4 +184,4 @@ That's about 90% of battle.
 
 ## How They Work And How To Write Your Own
 
-I've run out of time ... [look at the code](https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs)  :-)
+I've run out of time ... you now know enough to [look at the code](https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs)  :-)
