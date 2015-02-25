@@ -90,7 +90,7 @@ Do you remember back in the day, when you thought OO was cool? So young and fool
 
 But not all middleware are adaptors.
 
-#### 3. It Gets Better
+#### 3.Grasp Composition
 
 The nice thing about `Middleweare` is that multiple of them can composed into a multi-step pipeline. 
 
@@ -103,7 +103,7 @@ Middleweare composes via `comp`
 (def undo-pure   (comp pure undoable))    ;; or   (comp undoable pure)
 ```
 
-`undo-pure` is plain old MiddleWare.  Forget that it is a pipeline of two Middleweare for the moment. We can use it like we just used `pure`. We could do this:
+`undo-pure` is plain old MiddleWare.  For the moment, forget that it is a pipeline of two Middleweare. See if just as you saw `pure` by itself.  We could do this:
 
 ```
 (register-handler
@@ -111,17 +111,17 @@ Middleweare composes via `comp`
    (undo-pure delete-handler-2))    ;; <== undo-puree, same usage as pure.
 ```
 
-What does `undoable` do?  It side effects. Prior to the handler being called, it will store the store `app-db` in such a way that it can later be restored (via an undo). 
+What does `undoable` do?  Well, it side effects. Prior to your handler being called, `undoable` will store the current value in `app-db` so that it can later be restored (via an undo). 
 
-`pure` was an adptor. `undoable` side-effects. Both are middleware. And they compose via `comp`. 
+`pure` was an adaptor. `undoable` side-effects. Both are middleware. And they compose via `comp`. 
 
 ## Middleware Factories 
 
-Sometimes you need to parameterise the actions of MiddleWare. 
+Sometimes you need to parameterise the actions of a MiddleWare. 
 
-`pure` and `undo-able` are MiddleWare, and so is `(path [:some :path])`
+`pure` and `undo-able` are MiddleWare, and so is `(path [:some :path])`. Look parameters.
 
-`path` is known as a Middleware factory.  A function which returns MiddleWare.  
+`path` is known as a Middleware factory.  A function which returns MiddleWare, once you give it some parameters.  
 
 Usable like this:
 
@@ -136,6 +136,18 @@ It turns out `pure` and `undoable` are independent of each other. These two are 
 ```
 (comp  pure undoable)   <=>   (comp  undoable pure)
 ```
+
+But `path` is dependent on `pure` being "before" it in the pipeline. This is okay:
+
+```
+(comp  (path [:some :path]) pure )      ;; pure first, then path
+```
+But this is the wrong way around:
+```
+(comp  pure (path [:some :path]))       ;; path first, then pure.  No!
+```
+
+
 
 Okay, so at this point, we understand how to __use them__! 
 
