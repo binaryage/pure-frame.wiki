@@ -99,7 +99,7 @@ Do you remember back in the day, when you thought OO was cool? So young and fool
 
 But not all Middleware are adaptors.
 
-Before we move on, be aware that there is a 4-arity version of `register-handler`:
+Before we move on, be aware that there is a 3-arity version of `register-handler`:
 ```
 (register-handler
    :delete-item
@@ -130,7 +130,7 @@ Middleweare composes via `comp`
 
 (register-handler
    :delete-item
-   undo-pure             ;; you are allowed to supply using 4-arity
+   undo-pure             ;; you are allowed to supply using 3-arity
    delete-handler-))   
 ```
 
