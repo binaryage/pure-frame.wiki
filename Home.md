@@ -7,7 +7,7 @@
 
 #### How To:
 
-  - [[The CPU Hog Problem]]
+  - [[Solve the CPU hog problem]]
 
 
 #### To Be Written
