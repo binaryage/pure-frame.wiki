@@ -1,4 +1,5 @@
 ### Ignore This page
+
 [This Page is Under Construction - Ignore]
 
 
@@ -13,7 +14,17 @@
 
 ## Handler Imposters
 
-A Middleware is a handler imposter. 
+Middleware is a function. 
+
+They take one parameter, a handler. And they return a handler.  An imposter handler which "wraps" the original one. 
+
+## Normal Form
+
+Here's the template for writing a middleware:
+
+```Clojure
+
+```
 
 An event handler is:
  - a function which takes two parameters:  current state, event
