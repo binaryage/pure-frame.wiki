@@ -1,10 +1,10 @@
-### Handler Middleware:
+#### Handler Middleware:
 
-[[Using Handler Middleware]]
-[[Writing Middleware]]
+- [[Using Handler Middleware]]
+- [[Writing Middleware]]
 
 
-### How To
+#### How To
 
 [[The CPU Hog Problem]]
 
