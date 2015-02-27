@@ -99,7 +99,8 @@ But how do we `register` such a handler?  The answer is that we have to wrap the
 
 So let's write `pure`. 
 
-XXX look at pure in the 
+Look at `pure` in:
+https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
 
 
 ## Middleware Factories
@@ -120,5 +121,6 @@ Every middleware factory fits this template:
        ... something in here)))  ;; <--- what happens in here ??
 ```
 
-Look at path in the 
+Look at `path` in:
+https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
 
