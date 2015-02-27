@@ -77,23 +77,42 @@ Simple, but slightly risky.  `v` comes in as a `vector`, but is passed on as a `
 
 ### A Pure Handler
 
-By default, re-frame assumes that handlers expect an atom as the first parameter.
+Okay, now we get interesting. 
 
-```Clojure
-(defn trim-v
-   [handler]
-   (fn imposter-handler
-     [db v]
-     (handler db (rest v))))    ;; get rid of the pesky first element of v
+By default, the re-frame router will pass `app-db` as the first handler parameter. But that's an atom.  If, in our handler, we we start using `reset!` and `swap!` on this atom, we'll be writing functions which side-effect. That's ugly. We want to write pure functions. 
+
+We'd like to write pure functions which take a `map` (the value **in** the atom) and then return a modified `map`. 
+
+```
+(defn my-handler
+  [m v]
+  (assoc m :driven :snow))
 ```
 
-So we can see that middleware can do things to `db` and `v` BEFORE they are passed in the the handler. 
-Middleware is:
-  - a function which takes two parameters:   current state, event
-  - and which returns a value
+But how do we `register` such a handler?  The answer is that we have to wrap the handler in the right middleware called `pure`. 
+```
+(register-handler 
+   :white-event
+   (pure my-handler)   ;; <--- pure is middleware which 'adapts' my-handler
+```
 
-See the similarity.  
+So let's write `pure`. 
 
 
 
-[Under Construction]
+### Middleware Factories
+
+A middleware factory is a function which return middleware. 
+
+Template
+
+```Clojure
+(defn a-factory 
+  [params]
+  (fn middleware              ;;  <-- returns a middleware
+    [handler]                 ;;  <--- middleware takes a handler argument
+    (fn imposter-handler      ;;  <--- returns what looks like a handler to me
+       [db v]                 ;;  <--- yep takes the right parameters
+       ... something in here)))  ;; <--- what happens in here ??
+```
+
