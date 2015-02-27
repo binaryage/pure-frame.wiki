@@ -10,22 +10,22 @@ It takes one parameter, an event handler. And it will return an event handler.
 
 But here's the thing:  it won't return a real handler - it will return something that pretends to be a handler. 
 
-This imposter handler will often modify the behaviour of the original handler, or side-effect in some useful way. 
+This imposter handler will often modify the behavior of the original handler, or side-effect in some useful way. 
 
 ## Template
 
-Every middleware function fits this template: 
+Every Middleware function fits this template: 
 
 ```Clojure
 (defn my-middleware
   [handler]                 ;;  <--- middleware takes a handler argument
   ... in here we return a handler)
 ```
-Almost 100% of middleware fit the following more specialised template: 
+Almost 100% of Middleware fit the following more specialized template: 
 
 ```Clojure
 (defn my-middleware
-  [handler]                 ;;  <--- middleware takes a handler argument
+  [handler]                 ;;  <--- Middleware takes a handler argument
   (fn imposter-handler      ;;  <--- returns what looks like a handler to me
      [db v]                 ;;  <--- yep takes the right parameters
      ... something in here)))  ;; <--- what happens in here ??
@@ -33,7 +33,7 @@ Almost 100% of middleware fit the following more specialised template:
 
 ### Null Middleware
 
-This is the simplest possible middleware. But it isn't much of an imposter. It actually returns the original handler untouched. Duh!  It was thrown out of middleware school.
+This is the simplest possible Middleware. But it isn't much of an imposter. It actually returns the original handler untouched. Duh!  It was thrown out of middleware school.
 
 ```Clojure
 (defn does-nothing-middleware
@@ -41,25 +41,25 @@ This is the simplest possible middleware. But it isn't much of an imposter. It a
   handler))   ;; give back the same handler
 ```
 
-Here's a slightly more complicated version of the do nothing middleware
+Here's a slightly more complicated version of the do nothing Middleware:
 ```
 (defn almost-does-nothing-middleware
   [handler]
   (fn imposter-handler
     [db v]
-    (handler db v)))    ;; when called, this handler just calls the original handler
+    (handler db v)))    ;; when called, just on-calls the original handler
 ```
 
 ### Horrible Mistake Middleware
 
-Due to someone else's mistake (probably the guys in marketing), the following middleware has a bug. It always forwards the wrong event. 
+Due to someone else's mistake (probably the guys in marketing), the following Middleware has a bug. It always forwards the wrong event. 
 
 ```Clojure
 (defn buggy-middleware
    [handler]
    (fn imposter-handler
      [db v]
-     (handler db [:send-spam true])))    ;; yikkes. Does not pass through 'v' 
+     (handler db [:send-spam true])))    ;; yikes. Does not pass through 'v' 
 ```
 
 ### Trim V Middleware
@@ -93,11 +93,11 @@ Here is an even more sophisticated template:
      ... return val ?)))
 ```
 
-When middleware does something in the BEFORE position it is often altering `db` or `v`, ahead of passing them into `handler`.  
+When Middleware does something in the BEFORE position, it is often altering `db` or `v`, ahead of passing them into `handler`.  `trim-v` was this kind of Middleware - it altered `v` before on-calling. 
 
-When middleware does something in the AFTER position it is often modifying the value returned. 
+When Middleware does something in the AFTER position it is often modifying the value returned. 
 
-But not always. A great many middlewares are about side-effects like logging -- they don't change `db` or `v` at all.
+But not always. A great many Middleware don't change `db` or `v` at all, and instead they just need to be in the pipeline to produce a side effect, like logging. 
 
 ### A Pure Handler
 
@@ -109,18 +109,16 @@ We'd like to write pure functions which take a `map` (the value **in** the atom)
 
 ```
 (defn my-handler
-  [m v]
+  [m v]               ;;   <-- not an atom, a map
   (assoc m :driven :snow))
 ```
 
-But how do we `register` such a handler?  The answer is that we have to wrap the handler in the right middleware called `pure`. 
+But how do we `register` such a handler?  The answer is that we have to wrap the handler in the right Middleware called `pure`. 
 ```
 (register-handler 
    :white-event
    (pure my-handler)   ;; <--- pure is middleware which 'adapts' my-handler
 ```
-
-So let's write `pure`. 
 
 Look at `pure` in:
 https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
@@ -128,11 +126,11 @@ https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
 
 ## Middleware Factories
 
-A middleware factory is a function which return middleware. It provides a way of parameterizing the behaviour of a middleware. 
+A `Middleware Factory` is a function which returns Middleware. It provides a way of parameterizing the behavior of a Middleware. 
 
 ## Template
 
-Every middleware factory fits this template: 
+Every `Middleware Factory` fits this template: 
 
 ```Clojure
 (defn a-factory 
@@ -144,6 +142,7 @@ Every middleware factory fits this template:
        ... something in here)))  ;; <--- what happens in here ??
 ```
 
+Notice that our `imposter-handler` closes over `params`.  
+
 Look at `path` in:
 https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
-
