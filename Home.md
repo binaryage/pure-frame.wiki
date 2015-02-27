@@ -1,7 +1,15 @@
-[[Handler Middleware]]
+### Handler Middleware:
+
+[[Using Handler Middleware]]
+[[Writing Middleware]]
+
+
+### How To
 
 [[The CPU Hog Problem]]
 
-Yet to write:
+
+### To Be Written
+
   - when and why do components update ?
   - Using () instead of [ ]
