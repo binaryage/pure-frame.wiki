@@ -4,12 +4,12 @@
 - [[Writing Middleware]]
 
 
-#### How To
+#### How To:
 
 [[The CPU Hog Problem]]
 
 
 #### To Be Written
-
+   how to: debug
   - when and why do components update ?
   - Using () instead of [ ]
