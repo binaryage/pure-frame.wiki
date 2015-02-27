@@ -2,6 +2,8 @@
 
 > -- That which Middleware returns, having existential doubt 
 
+<span font-size="small"><a href="https://twitter.com/peterseibel/status/570974451409383424" _target="blank">credit</a></span>
+
 ## Handler Imposters
 
 A Middleware is a function. 
