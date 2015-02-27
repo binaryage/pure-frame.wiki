@@ -63,10 +63,10 @@ Due to someone else's mistake (probably the guys in marketing), the following Mi
    [handler]
    (fn imposter-handler
      [db v]
-     (handler db [:send-spam true])))    ;; yikes. Does not pass through 'v' 
+     (handler db [:send-spam true])))    ;; yikes. on-calls with the wrong 'v'
 ```
 
-### Trim V Middleware
+### Trim-V Middleware
 
 Events (`v`) always have the form:  `[:some-id some other parameters]`.  Good if we could trim off that annoying first element `:some-id`.  How about this ...
 
@@ -80,11 +80,12 @@ Events (`v`) always have the form:  `[:some-id some other parameters]`.  Good if
 
 Simple, but slightly risky.  `v` comes in as a `vector`, but is passed on as a `list`. Perhaps we should put a `vec` around the `rest`. 
 
+
 ### Outsideware
 
-I earlier claimed that Middleware should really be called `Outsideware` because it normally does something either before or after the call to the real handler.  Either side. Like the bread either side of the ham. 
+I earlier claimed that Middleware should really be called `Outsideware` because it normally does something either before or after the call to the real handler.  Either side. Like the bread either side of ham in a sandwich. 
 
-Here is an even more sophisticated template:
+Here is an more sophisticated template:
  
 ```Clojure
 (defn my-middleware
@@ -113,7 +114,7 @@ We'd like to write pure functions which take a `map` (the value **in** the atom)
 
 ```
 (defn my-handler
-  [m v]               ;;   <-- not an atom, a map
+  [m v]               ;;   <-- if first position, not an atom, a map
   (assoc m :driven :snow))
 ```
 
