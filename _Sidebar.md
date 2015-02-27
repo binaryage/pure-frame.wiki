@@ -5,4 +5,4 @@ Middleware:
   - [[Writing Middleware]]
 
 How To:
- - [[The CPU Hog Problem]]
+ - [[Solve the CPU hog problem]]
