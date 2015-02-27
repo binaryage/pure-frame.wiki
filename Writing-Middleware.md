@@ -45,7 +45,7 @@ This is the simplest possible Middleware. But it isn't much of an imposter. It a
   handler))   ;; give back the same handler
 ```
 
-Here's a slightly more complicated version of the do nothing Middleware:
+Here's a slightly more complicated version of the do-nothing Middleware:
 ```
 (defn almost-does-nothing-middleware
   [handler]
