@@ -76,6 +76,29 @@ Events (`v`) always have the form:  `[:some-id some other parameters]`.  Good if
 
 Simple, but slightly risky.  `v` comes in as a `vector`, but is passed on as a `list`. Perhaps we should put a `vec` around the `rest`. 
 
+### Outsideware
+
+I earlier claimed that Middleware should really be called `Outsideware` because it normally does something either before or after the call to the real handler.  Either side. Like the bread either side of the ham. 
+
+Here is an even more sophisticated template:
+ 
+```Clojure
+(defn my-middleware
+  [handler]                 
+  (fn imposter-handler     
+     [db v]                 
+     (let [ ......  do something BEFORE the handler is called
+            val   (handler db v)   ;;   <---- handler called here
+            ......  do something AFTER the handler is called]
+     ... return val ?)))
+```
+
+When middleware does something in the BEFORE position it is often altering `db` or `v`, ahead of passing them into `handler`.  
+
+When middleware does something in the AFTER position it is often modifying the value returned. 
+
+But not always. A great many middlewares are about side-effects like logging -- they don't change `db` or `v` at all.
+
 ### A Pure Handler
 
 Okay, now we get interesting. 
