@@ -14,13 +14,15 @@
 
 ## Handler Imposters
 
-Middleware is a function. 
+A Middleware is a function. 
 
-They take one parameter, a handler. And they return a handler.  An imposter handler which "wraps" the original one. 
+It takes one parameter, a handler. And it will return a handler.  
 
-## Normal Form
+Think about the handler returned as an imposter for the one given.  Normally, the handler returned warps the one given in some way, altering the behaviour of the one given, or side-effecting in some useful way. 
 
-Here's the template for writing a middleware:
+## Template
+
+Every middleware function fits this template: 
 
 ```Clojure
 (defn my-middleware
@@ -30,16 +32,38 @@ Here's the template for writing a middleware:
      ... something in here)))
 ```
 
-An event handler is:
- - a function which takes two parameters:  current state, event
- - and which returns a value
+### Null Middleware
+
+This is the simplest possible middleware.
 
 ```Clojure
-(defn my-handler
-   [db event]
-   ... do something )
+(defn does-nothing-middleware
+  [handler]
+  handler))
 ```
 
+Here's a slightly more complicated version that still does nothing
+```
+(defn almost-does-nothing-middleware
+  [handler]
+  (fn new-handler
+    [db v]
+    (handler db v)))    ;; do nothing but pass on the call
+```
+
+### Horrible Mistake Middleware
+
+Due to someone else's mistake (probably the guys in marketing), this middleware has a bug. It always reinterprets the event. 
+
+```Clojure
+(defn mistaken-middleware
+   [handler]
+   (fn new-handler
+     [db v]
+     (handler db [:send-spam true])))    ;; does not pass through the right event !!!!
+```
+
+So we can see that middleware can do things to `db` and `v` BEFORE they are passed in the the handler. 
 Middleware is:
   - a function which takes two parameters:   current state, event
   - and which returns a value
