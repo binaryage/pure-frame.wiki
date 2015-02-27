@@ -1,4 +1,4 @@
-re-frame allows you to wrap `handlers` in `Middleware`.
+re-frame allows you to wrap `event handlers` in `Middleware`.
 
 In response, we might wonder "What is Middleware?" and "Why do I need it"? 
 
@@ -10,11 +10,13 @@ Middleware allows us to factor out commonality, hide complexity and introduce fu
 
 ### What's Middleware?
 
-So this question is harder to answer.
+I could tell you this:
 
 > The term Middleware refers to a set of conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
 
 Terse, accurate - and completely useless ... unless you __already__ know what Middleware is.
+
+I think the best way to understand Middleware is to first see it __used__. Only then look at how it is written.
 
 ### Unpacking "Middleware"
 
@@ -36,7 +38,7 @@ re-frame supplies you with some middleware out of the box:
  - undoable:  allows you to store the current value in `app-db`, so you can later undo!
  - validate:  this one gives us more derived data flowing.
  - path:  a convenience. Simplifies our handlers.
- - apply-event:  a convenience. More readable handlers.
+ - trim-v:  a convenience. More readable handlers.
 
 To use them:
 ```Clojure
@@ -72,8 +74,8 @@ Hmm. It works, but dear oh dear, the side-effecty-ness!!  I feel dizzy and nause
 Let's make the world right, and write a pure version:
 ```Clojure
 (defn delete-handler-2
-  [db [_  key-to-delete]      ;; db is not an atom, it is a value (the map in the atom)
-  (dissoc db key-to-delete))  ;; presumably the return value is put back in the atom. Shrug.
+  [db [_  key-to-delete]     ;; db is not an atom, it is a value (the map inside the atom)
+  (dissoc db key-to-delete)) ;; presumably the return value is put back in the atom. Shrug.
 ```
 
 So much better. Easy to understand and test. But, now we have another problem.  We can't supply this piece of pure perfection to `register-handler` because it has the wrong calling convention. 
@@ -117,10 +119,10 @@ In fact, shortly, by following a couple of rules, you'll be writing your own `Mi
 
 Middleware composes via `comp`
 ```Clojure
-(def undo-pure   (comp pure undoable))
+(def undo-pure   (comp pure undoable)) 
 ```
 
-`undo-pure` is Middleware.  For the moment, forget that it is a pipeline of two Middleware. See it just as you saw `pure` by itself.  We can do this:
+`undo-pure` is Middleware.  For the moment, forget that it is a pipeline of two Middleware. See it just as you saw `pure` by itself above.  We can do this:
 
 ```Clojure
 (register-handler
@@ -142,15 +144,14 @@ What does `undoable` do?  Well, it side effects. Prior to your handler being cal
 
 Sometimes you need to parameterise the actions of a Middleware. 
 
-`pure` and `undo-able` are Middleware, and so is `(path [:some :path])`. Look parameters.
+`pure` and `undo-able` are Middleware, and so is `(path [:some :path])`. Ohh, look parameters.
 
 `path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. It doesn't matter what it does for the moment.  
 
 Usable like this:
 ```Clojure
-(def middle-w   (comp  (path [:some :path]) pure undoable))  ;; 3 step pipeline
+(def middle-w   (comp  (path [:some :path]) pure undoable))   ;; 3 step pipeline
 ```
-
 
 #### 6. Ordering 
 
@@ -159,7 +160,7 @@ It turns out `pure` and `undoable` are independent of each other. Put them in an
 (comp  pure undoable)   <= same =>   (comp  undoable pure)
 ```
 
-But `path` is dependent on `pure` being "before" it in the pipeline. This is okay:
+But `path` is dependent on `pure` being "applied before" it in the pipeline. This is okay:
 
 ```Clojure
 (comp  (path [:some :path]) pure)      ;; correct: pure first, then path
@@ -180,6 +181,4 @@ Okay, so at this point, we understand how to __use them__!
 
 That's about 90% of battle. 
 
-## How They Work And How To Write Your Own
-
-I've run out of time ... you now know enough to [look at the code](https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs)  :-)
+Next you can look into how to write them yourself. 
