@@ -32,13 +32,42 @@ __Third__, after a handler completes a chunk of work, it should not continue str
 2. the working state so far; and 
 3. what chunk to do next. 
 
+As a sketch, here's a handler which counts up to some number:
+```
+
+(defn count-to         ;; assume this is the handler for :count-to
+  [db [_ first-time so-far finish-at]]
+  (if first-time
+    ;; We are at the beginning, so:
+    ;;     - modify db, to cause the popup of that Modal saying "Working ..."   
+    ;;     - begin the iterative dispatch. Give initial version of so-far                         
+    (do                                              ;; do any setup
+      (dispatch [:count-to false {:counter 0} finish-at]))  ;; dispatch to self
+      (assoc db :we-are-working true))
+
+    (if (> (:counter so-far) finish-at)              ;; have we finished?
+
+      ;; We are done:
+      ;;     - take away the state which causes the modal to be up
+      ;;     - store the result of the calculation
+      (-> db
+          (assoc :fruits-of-labour 100)      ;; remember the fruits of our computation
+          (assoc :we-are-working false))     ;; no more modal
+
+      ;; still more work to do
+      ;; run the calculation, then redispatch, passing in new running state
+      (let [new-so-far   (update-in so-far [:counter] inc)]    ;; perform next step of computation
+        (dispatch [:count-to false new-so-far finish-at])      ;; re-dispatch to self
+        db)))                                 
+```
+
 ## Why Does A Redispatch Work?
 
-`dispatched` events are handled asynchronously. It is put on the conveyor belt, and not actioned straight away. 
+A `dispatched` event is handled asynchronously. It is put on the conveyor belt, and not actioned straight away. 
 
 And here's the key: **After handling each event, re-frame yields control
-to the browser**, allowing it to render any pending DOM changes, etc. After it is finished, the browser will hand control back to the router loop, and it will handle any other dispatched events 
-which, in our case, would include the event we just sent to perform the next chunk of work. 
+to the browser**, allowing it to render any pending DOM changes, etc. After it is finished, the browser will hand control back to the re-frame router loop, which will then handle any other queued events 
+which, in our case, would include the event we just dispatched to perform the next chunk of work. 
 
 When the next dispatch is handled, a next chunk of work will be done, and then another
 `dispatch` will happen. And so on. `dispatch` after `dispatch`. Chunk 
