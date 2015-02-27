@@ -8,7 +8,9 @@ A Middleware is a function.
 
 It takes one parameter, an event handler. And it will return an event handler.  
 
-But here's the thing:  it won't return a real handler - it will return something that pretends to be a handler. This imposter handler will often modify the behaviour of the original handler, or side-effect in some useful way. 
+But here's the thing:  it won't return a real handler - it will return something that pretends to be a handler. 
+
+This imposter handler will often modify the behaviour of the original handler, or side-effect in some useful way. 
 
 ## Template
 
@@ -74,7 +76,6 @@ Events (`v`) always have the form:  `[:some-id some other parameters]`.  Good if
 
 Simple, but slightly risky.  `v` comes in as a `vector`, but is passed on as a `list`. Perhaps we should put a `vec` around the `rest`. 
 
-
 ### A Pure Handler
 
 Okay, now we get interesting. 
@@ -98,13 +99,16 @@ But how do we `register` such a handler?  The answer is that we have to wrap the
 
 So let's write `pure`. 
 
+XXX look at pure in the 
 
 
-### Middleware Factories
+## Middleware Factories
 
-A middleware factory is a function which return middleware. 
+A middleware factory is a function which return middleware. It provides a way of parameterizing the behaviour of a middleware. 
 
-Template
+## Template
+
+Every middleware factory fits this template: 
 
 ```Clojure
 (defn a-factory 
@@ -115,4 +119,6 @@ Template
        [db v]                 ;;  <--- yep takes the right parameters
        ... something in here)))  ;; <--- what happens in here ??
 ```
+
+Look at path in the 
 
