@@ -6,9 +6,9 @@
 
 A Middleware is a function. 
 
-It takes one parameter, a handler. And it will return a handler.  
+It takes one parameter, an event handler. And it will return an event handler.  
 
-Think about the handler returned as an imposter for the one given.  Normally, the handler returned warps the one given in some way, altering the behaviour of the one given, or side-effecting in some useful way. 
+But here's the thing:  it won't return a real handler - it will return something that pretends to be a handler. This imposter handler will often modify the behaviour of the original handler, or side-effect in some useful way. 
 
 ## Template
 
@@ -17,41 +17,57 @@ Every middleware function fits this template:
 ```Clojure
 (defn my-middleware
   [handler]
-  (fn new-handler
-     [db v]
+  (fn imposter-handler      ;;  <--- looks like  a handler to me
+     [db v]                 ;;  <--- yep takes the right parameters
      ... something in here)))
 ```
 
 ### Null Middleware
 
-This is the simplest possible middleware.
+This is the simplest possible middleware. But it isn't much of an imposter. It actually returns the original handler untouched. Duh!  It was thrown out of middleware school.
 
 ```Clojure
 (defn does-nothing-middleware
   [handler]
-  handler))
+  handler))   ;; give back the same handler
 ```
 
-Here's a slightly more complicated version that still does nothing
+Here's a slightly more complicated version of the do nothing middleware
 ```
 (defn almost-does-nothing-middleware
   [handler]
-  (fn new-handler
+  (fn imposter-handler
     [db v]
-    (handler db v)))    ;; do nothing but pass on the call
+    (handler db v)))    ;; just calls the original handler
 ```
 
 ### Horrible Mistake Middleware
 
-Due to someone else's mistake (probably the guys in marketing), this middleware has a bug. It always reinterprets the event. 
+Due to someone else's mistake (probably the guys in marketing), the following middleware has a bug. It always reinterprets the event. 
 
 ```Clojure
-(defn mistaken-middleware
+(defn buggy-middleware
    [handler]
-   (fn new-handler
+   (fn imposter-handler
      [db v]
-     (handler db [:send-spam true])))    ;; does not pass through the right event !!!!
+     (handler db [:send-spam true])))    ;; yikkes. Does not pass through 'v' 
 ```
+
+### Prune V
+
+Events always have the form:  `[:event-id some other parameters]`.  Good if we could trim off that annoying first event element `:event-d`.  The handler doesn't need to know it. We have to write our event handlers like this
+
+```Clojure
+(defn trim-v
+   [handler]
+   (fn imposter-handler
+     [db v]
+     (handler db (rest v))))    ;; get rid of the pesky first element of v
+```
+
+### Change db
+
+
 
 So we can see that middleware can do things to `db` and `v` BEFORE they are passed in the the handler. 
 Middleware is:
