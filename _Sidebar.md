@@ -1,5 +1,8 @@
 [[Home]]
 
-[[Handler Middleware]]
+Middleware:
+  - [[Using Handler Middleware]]
+  - [[Writing Middleware]]
 
-[[The CPU Hog Problem]]
+How To:
+ - [[The CPU Hog Problem]]
