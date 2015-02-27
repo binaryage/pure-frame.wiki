@@ -1,6 +1,6 @@
 #### Handler Middleware:
 
-- Note: this middleware has nothing to do with ring
+- Note: this middleware has nothing to do with ring or anything server-side
 - [[Using Handler Middleware]]
 - [[Writing Middleware]]
 
