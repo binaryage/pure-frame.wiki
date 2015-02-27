@@ -23,7 +23,11 @@ They take one parameter, a handler. And they return a handler.  An imposter hand
 Here's the template for writing a middleware:
 
 ```Clojure
-
+(defn my-middleware
+  [handler]
+  (fn new-handler
+     [db v]
+     ... something in here)))
 ```
 
 An event handler is:
