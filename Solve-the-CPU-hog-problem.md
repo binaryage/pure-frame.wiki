@@ -36,29 +36,28 @@ As a sketch, here's a handler which counts up to some number:
 ```
 
 (defn count-to         ;; assume this is the handler for :count-to
-  [db [_ first-time so-far finish-at]]
-  (if first-time
-    ;; We are at the beginning, so:
-    ;;     - modify db, to cause the popup of that Modal saying "Working ..."   
-    ;;     - begin the iterative dispatch. Give initial version of so-far                         
-    (do                                              ;; do any setup
-      (dispatch [:count-to false {:counter 0} finish-at]))  ;; dispatch to self
-      (assoc db :we-are-working true))
+ [db [_ first-time so-far finish-at]]
+ (if first-time
+  ;; We are at the beginning, so:
+  ;;     - modify db, to cause the popup of that Modal saying "Working ..."   
+  ;;     - begin the iterative dispatch. Give initial version of so-far                         
+  (do                                              ;; do any setup
+   (dispatch [:count-to false {:counter 0} finish-at]))  ;; dispatch to self
+   (assoc db :we-are-working true))
 
-    (if (> (:counter so-far) finish-at)              ;; have we finished?
+ (if (> (:counter so-far) finish-at)              ;; have we finished?
+  ;; We are done:
+  ;;     - take away the state which causes the modal to be up
+  ;;     - store the result of the calculation
+  (-> db
+   (assoc :fruits-of-labour 100)      ;; remember the fruits of our computation
+   (assoc :we-are-working false))     ;; no more modal
 
-      ;; We are done:
-      ;;     - take away the state which causes the modal to be up
-      ;;     - store the result of the calculation
-      (-> db
-          (assoc :fruits-of-labour 100)      ;; remember the fruits of our computation
-          (assoc :we-are-working false))     ;; no more modal
-
-      ;; still more work to do
-      ;; run the calculation, then redispatch, passing in new running state
-      (let [new-so-far   (update-in so-far [:counter] inc)]    ;; perform next step of computation
-        (dispatch [:count-to false new-so-far finish-at])      ;; re-dispatch to self
-        db)))                                 
+  ;; still more work to do
+  ;; run the calculation, then redispatch, passing in new running state
+  (let [new-so-far   (update-in so-far [:counter] inc)]    ;; perform next step of computation
+   (dispatch [:count-to false new-so-far finish-at])      ;; re-dispatch to self
+   db)))                                 
 ```
 
 ## Why Does A Redispatch Work?
