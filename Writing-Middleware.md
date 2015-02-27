@@ -16,10 +16,17 @@ Every middleware function fits this template:
 
 ```Clojure
 (defn my-middleware
-  [handler]
-  (fn imposter-handler      ;;  <--- looks like  a handler to me
+  [handler]                 ;;  <--- middleware takes a handler argument
+  ... in here we return a handler)
+```
+Almost 100% of middleware fit the following more specialised template: 
+
+```Clojure
+(defn my-middleware
+  [handler]                 ;;  <--- middleware takes a handler argument
+  (fn imposter-handler      ;;  <--- returns what looks like a handler to me
      [db v]                 ;;  <--- yep takes the right parameters
-     ... something in here)))
+     ... something in here)))  ;; <--- what happens in here ??
 ```
 
 ### Null Middleware
@@ -38,12 +45,12 @@ Here's a slightly more complicated version of the do nothing middleware
   [handler]
   (fn imposter-handler
     [db v]
-    (handler db v)))    ;; just calls the original handler
+    (handler db v)))    ;; when called, this handler just calls the original handler
 ```
 
 ### Horrible Mistake Middleware
 
-Due to someone else's mistake (probably the guys in marketing), the following middleware has a bug. It always reinterprets the event. 
+Due to someone else's mistake (probably the guys in marketing), the following middleware has a bug. It always forwards the wrong event. 
 
 ```Clojure
 (defn buggy-middleware
@@ -53,9 +60,9 @@ Due to someone else's mistake (probably the guys in marketing), the following mi
      (handler db [:send-spam true])))    ;; yikkes. Does not pass through 'v' 
 ```
 
-### Prune V
+### Trim V Middleware
 
-Events always have the form:  `[:event-id some other parameters]`.  Good if we could trim off that annoying first event element `:event-d`.  The handler doesn't need to know it. We have to write our event handlers like this
+Events (`v`) always have the form:  `[:some-id some other parameters]`.  Good if we could trim off that annoying first element `:some-id`.  How about this ...
 
 ```Clojure
 (defn trim-v
@@ -65,9 +72,20 @@ Events always have the form:  `[:event-id some other parameters]`.  Good if we c
      (handler db (rest v))))    ;; get rid of the pesky first element of v
 ```
 
-### Change db
+Simple, but slightly risky.  `v` comes in as a `vector`, but is passed on as a `list`. Perhaps we should put a `vec` around the `rest`. 
 
 
+### A Pure Handler
+
+By default, re-frame assumes that handlers expect an atom as the first parameter.
+
+```Clojure
+(defn trim-v
+   [handler]
+   (fn imposter-handler
+     [db v]
+     (handler db (rest v))))    ;; get rid of the pesky first element of v
+```
 
 So we can see that middleware can do things to `db` and `v` BEFORE they are passed in the the handler. 
 Middleware is:
