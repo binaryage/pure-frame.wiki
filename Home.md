@@ -10,6 +10,8 @@
 
 
 #### To Be Written
-   how to: debug
+  
+  - how to: debug
+  - how to: initilaise
   - when and why do components update ?
   - Using () instead of [ ]
