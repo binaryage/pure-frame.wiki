@@ -1,5 +1,6 @@
-<blockquote class="twitter-tweet" lang="en"><p>Sometimes I feel like I’m just pretending to have imposter syndrome.</p>&mdash; Peter Seibel (@peterseibel) <a href="https://twitter.com/peterseibel/status/570974451409383424">February 26, 2015</a></blockquote>
-<script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+> Sometimes I feel like I’m just pretending to have imposter syndrome.
+
+> -- That which Middleware returns, having existential doubt 
 
 ## Handler Imposters
 
