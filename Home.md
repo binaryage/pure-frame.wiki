@@ -1,5 +1,7 @@
 #### Handler Middleware:
 
+(Note: this is **not** ring middleware)
+
 - [[Using Handler Middleware]]
 - [[Writing Middleware]]
 
