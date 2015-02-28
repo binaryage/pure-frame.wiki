@@ -102,16 +102,21 @@ Okay, so that's enough of teasing-out the issues. Let's see a quick micro sketch
    (fn  [db]
      (reaction (:name @db)))
 
+(register-sub
+   :initialised?          ;; usage (subscribe [:initialised?])
+   (fn  [db]
+     (reaction (empty? @db)))   ;; do we have dat
+
 (defn main-panel                  ;; real content for the user to see 
   []
-  (let [name  (subscript :name)]  ;; <--- use the subscription  <---
+  (let [name  (subscript :name)]  
     (fn []
-      [:div "Hello " @name]))))   ;; <--- use the result of the subscription
+      [:div "Hello " @name]))))   
 
 
-(defn main-panel 
+(defn top-panel 
   []
-  (let [name  (subscript :initialised)]  ;; <--- use the subscription  <---
+  (let [name  (subscribe :initialised?)]  ;; <--- use the subscription  <---
     (fn []
       [:div "Hello " @name]))))   ;; <--- use the result of the subscription
 ```
