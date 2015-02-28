@@ -38,8 +38,8 @@ As a sketch, here's a handler which counts up to some number:
   [db [_ first-time so-far finish-at]]
   (if first-time
     ;; We are at the beginning, so:
-    ;;     - modify db, causing popup of Modal saying "Working ..."   
-    ;;     - begin iterative dispatch. Give initial version of "so-far"                         
+    ;;     - modify db, causing popup of Modal saying "Working ..."
+    ;;     - begin iterative dispatch. Give initial version of "so-far"
     (do
       (dispatch [:count-to false {:counter 0} finish-at])  ;; dispatch to self
       (assoc db :we-are-working true))
@@ -55,9 +55,9 @@ As a sketch, here's a handler which counts up to some number:
       ;; Still more work to do
       ;;   - run the calculation
       ;;   - redispatch, passing in new running state
-      (let [new-so-far   (update-in so-far [:counter] inc)]   
+      (let [new-so-far   (update-in so-far [:counter] inc)]
         (dispatch [:count-to false new-so-far finish-at])
-        db))))                                                     
+        db))))                         
 ```
 
 ## Why Does A Redispatch Work?
