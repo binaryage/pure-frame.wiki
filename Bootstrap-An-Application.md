@@ -109,7 +109,7 @@ Okay, so that's enough of teasing-out the issues. Let's see a quick sketch of th
 
 (defn main-panel    ;; the top level of our app 
   []
-  (let [name  (subscript :name)]   ;; we need there to be good data
+  (let [name  (subscribe :name)]   ;; we need there to be good data
     (fn []
       [:div "Hello " @name]))))
 
