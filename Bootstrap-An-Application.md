@@ -176,7 +176,8 @@ And what would a sketch of a service request look like:
     (ajax.core/GET
       "/some/url"
       {:handler       #(dispatch [:process-service-1-response %1])
-       :error-handler #(dispatch [:bad-response %1])}))) 
+       :error-handler #(dispatch [:bad-response %1])})
+     db))    ;; return db unchanged. 
 ```
 
 Remember;  the handlers for the ajax call must dispatch.  
