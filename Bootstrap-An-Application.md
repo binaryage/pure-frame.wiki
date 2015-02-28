@@ -161,13 +161,13 @@ This assumes boolean flags are set in `app-db` when data was loaded from these s
 
 And what would a sketch of a service request look like:
 ```
-(register-pure-handler
-  :process-service-1-response
+(register-pure-handler            ;; when the GET succeeds 
+  :process-service-1-response    
   (fn
     [db [_ response]]
     (-> db
-        (assoc :service1-answered? true)
-        (assoc :service1-data response))))    ;; fairly lame processing of the response
+        (assoc :service1-answered? true)      ;; set flag saying we got it
+        (assoc :service1-data response))))    ;; fairly lame processing
 
 (register-pure-handler
   :load-from-service-1
@@ -178,3 +178,5 @@ And what would a sketch of a service request look like:
       {:handler       #(dispatch [:process-service-1-response %1])
        :error-handler #(dispatch [:bad-response %1])}))) 
 ```
+
+Remember;  the handlers for the ajax call must dispatch.  
