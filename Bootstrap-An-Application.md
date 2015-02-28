@@ -1,5 +1,5 @@
 To bootstrap a reframe application, you need to:
-  1. register handlers (subscription and event handers)
+  1. register handlers (subscription and event handlers)
   2. kickstart reagent (views)
   3. get the right data into `app-db` which might be a `merge` of:
      3a. Some default values
@@ -97,26 +97,63 @@ Okay, so that's enough of teasing-out the issues. Let's see a quick micro sketch
 
 
 ```Clojure
-(register-sub
-   :name             ;; usage (subscribe [:name])
-   (fn  [db]
-     (reaction (:name @db)))
 
+(register-sub
+  :name             ;; usage (subscribe [:name])
+  (fn  [db]
+    (reaction (:name @db))))
+
+(register-sub
+  :initialised?          ;; usage (subscribe [:initialised?])
+  (fn  [db]
+    (reaction (not (empty? @db))))   ;; do we have data
+
+  (defn main-panel                  ;; real content for the user to see 
+    []
+    (let [name  (subscript :name)]
+      (fn []
+        [:div "Hello " @name]))))
+
+
+(defn top-panel
+  []
+  (let [ready?  (subscribe :initialised?)]
+    (fn []
+      (if-not @ready?           ;; don't even render main-panel until we have data
+        [:div "Initialising ..."]
+        [main-panel]))))
+
+
+(defn ^:export main     ;; call this to bootstrap your app
+  []
+  (dispatch [:initialise-db])
+  (reagent/render [top-panel]
+                  (js/document.getElementById "app")))
+```
+
+## Scales Up
+
+This pattern scales up.  
+
+Imagine a more complicated scenario in which your app is not properly initialised until 2 backend services supply data. 
+
+Your `main` might look like this:
+
+```
+(defn ^:export main     ;; call this to bootstrap your app
+  []
+  (dispatch [:initialise-db])  
+  (dispatch [:load-from-service-1])  
+  (dispatch [:load-from-service-2]) 
+  (reagent/render [top-panel]
+                  (js/document.getElementById "app")))
+```
+
+You test for 
+
+```
 (register-sub
    :initialised?          ;; usage (subscribe [:initialised?])
    (fn  [db]
-     (reaction (empty? @db)))   ;; do we have dat
-
-(defn main-panel                  ;; real content for the user to see 
-  []
-  (let [name  (subscript :name)]  
-    (fn []
-      [:div "Hello " @name]))))   
-
-
-(defn top-panel 
-  []
-  (let [name  (subscribe :initialised?)]  ;; <--- use the subscription  <---
-    (fn []
-      [:div "Hello " @name]))))   ;; <--- use the result of the subscription
+     (reaction (or (empty? @db)))   ;; do we have dat
 ```
