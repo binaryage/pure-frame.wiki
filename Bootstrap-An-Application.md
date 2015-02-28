@@ -1,6 +1,6 @@
 To bootstrap a reframe application, you need to:
-  1. register handlers (subscription and event)
-  2. kickstart reagent   (views)
+  1. register handlers (subscription and event handers)
+  2. kickstart reagent (views)
   3. get the right data into `app-db` which might be a `merge` of:
      3a. Some default values
      3b. Values stored in LocalStorage
@@ -19,17 +19,16 @@ Generally, there's nothing to do because this happens automatically at (js) scri
          .. do some state change based on db and v)
 ```
 
-
 ## Kick Start Reagent 
 
-This is also easy. You create a function `main` which does a `reagent/render` of your root component `main-panel`. Something like this:
+Create a function `main` which does a `reagent/render` of your root reagent component `main-panel`:
 
 ```Clojure
 (defn main-panel
   []
   [:div "Hello DDATWD"])
 
-(defn ^:export main
+(defn ^:export main     ;; call this to bootstrap your app
   []
   (reagent/render [main-panel]
                   (js/document.getElementById "app")))
@@ -37,9 +36,7 @@ This is also easy. You create a function `main` which does a `reagent/render` of
 
 ## The Right Data 
 
-The state of any re-frame app is defined by the contents of `app-db`.
-
-Imagine we create a subscription, and use it in our `main-panel`: 
+Imagine our component `main-panel` uses a subscription:
 
 ```Clojure
 (register-sub
@@ -49,31 +46,31 @@ Imagine we create a subscription, and use it in our `main-panel`:
      
 (defn main-panel 
   []
-  (let [name  (subscript :name)]  ;; <--- use the subscription  <---
+  (let [name  (subscript :name)]  ;; <--- a subscription  <---
     (fn []
       [:div "Hello " @name]))))   ;; <--- use the result of the subscription
 ```
 
 The user will see funny things 
-if that `(subscribe [:name])` doesn't deliver good data. So we need there to be good data in `app-db`.
+if that `(subscribe [:name])` doesn't deliver good data. We have to ensure there is good data in `app-db`.
 
-So, we need to work out: 
-  1. how do we get that data into `app-db`; and
-  2. how do we not get into trouble if that data isn't yet in `app-db`?  For example, the data may have to come from a server and there's latency.
+That will require: 
+  1. getting data into `app-db`; and
+  2. not get into trouble if that data isn't yet in `app-db`?  For example, the data may have to come from a server and there's latency.
 
 Note: `app-db` initially contains `{}`
 
 ### Getting Data Into `app-db`
 
-Only event handlers can change `app-db`. Those are the rules! Even if we want to put in initial values, it has to be by via an event handler. 
+Only event handlers can change `app-db`. Those are the rules!! Even if we want to put in initial values, it has to be by via an event handler. 
 
-An event handler for that purpose:
+Here's an event handler for that purpose:
 ```
 (register-pure-handler
    :initialise-db             ;; usage: (dispatch [:initialise-db])
    (fn 
-     [db v]
-     {:initialised true       ;; return the new state (a map) of `app-db`
+     [_ _]    ;; Ignore both params (db and v). return a new value for app-db
+     {:initialised true       
       :display-name "DDATWD"
       :items [1 2 3 4]}))
 ```
@@ -88,15 +85,16 @@ We'll need a `dispatch` `:initialise-db` to get that event handler executed. `ma
                   (js/document.getElementById "app")))
 ```
 
-But remember, event handlers execute async. So although there's a `dispatch` within `main`, the handler for `:initialise-db` will not be main until sometime after `main` has finished.
+But remember, event handlers execute async. So although there's a `dispatch` within `main`, the handler for `:initialise-db` will not be run until sometime after `main` has finished.
 
-But how long after?  Is there a race condition?  The component `main-panel`(which needs good data) might be rendered by reagent before the `:initialise-db` event handler has main and put the default data into `app-db`. 
+But how long after?  And is there a race condition?  The component `main-panel` (which needs good data) might be rendered by reagent before the `:initialise-db` event handler has put the default data into `app-db`. 
 
-We need to not do any rendering until `app-db` is initialised.  
+We want to stop any rendering until after `app-db` is initialised.  
+
+Okay, so that's enough of teasing-out the issues. Let's see a quick micro sketch of the entire pattern. Its quite straight-forward:
 
 ## The Pattern
 
-Okay, that's enough of teasing-out the issues. Let's see a quick micro sketch of the entire pattern. Its quite straight-forward:
 
 ```Clojure
 (register-sub
