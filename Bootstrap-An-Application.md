@@ -2,9 +2,9 @@ To bootstrap a reframe application, you need to:
   1. register handlers (subscription and event handlers)
   2. kickstart reagent (views)
   3. get the right data into `app-db` which might be a `merge` of:
-     3a. Some default values
-     3b. Values stored in LocalStorage
-     3c. Values obtained via service calls to server
+   - Some default values
+   - Values stored in LocalStorage
+   - Values obtained via service calls to server
 
 Point 3 is the interesting bit and will be the main focus of this page, but let's work our way through them ...
 
@@ -160,6 +160,24 @@ Your `:initialised?` test then becomes more like this sketch:
 
 This assumes boolean flags are set in `app-db` when data was loaded from these services.
 
-## Scales Up
+## Services 
 
+And what would a sketch of a service request look like:
+```
+(register-pure-handler
+  :process-service-1-response
+  (fn
+    [db [_ response]]
+    (-> db
+        (assoc :service1-answered? true)
+        (assoc :service1-data response))))    ;; fairly lame processing of the response
 
+(register-pure-handler
+  :load-from-service-1
+  (fn
+    [db _]
+    (ajax.core/GET
+      "/some/url"
+      {:handler       #(dispatch [:process-service-1-response %1])
+       :error-handler #(dispatch [:bad-response %1])}))) 
+```
