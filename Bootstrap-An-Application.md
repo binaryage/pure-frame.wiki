@@ -133,27 +133,33 @@ Okay, so that's enough of teasing-out the issues. Let's see a quick micro sketch
 
 ## Scales Up
 
-This pattern scales up.  
+This pattern scales up easily.
 
-Imagine a more complicated scenario in which your app is not properly initialised until 2 backend services supply data. 
+For example, imagine a more complicated scenario in which your app is not fully initialised until 2 backend services supply data.
 
 Your `main` might look like this:
-
 ```
 (defn ^:export main     ;; call this to bootstrap your app
   []
-  (dispatch [:initialise-db])  
-  (dispatch [:load-from-service-1])  
-  (dispatch [:load-from-service-2]) 
+  (dispatch [:initialise-db])           ;; basics
+  (dispatch [:load-from-service-1])     ;; ask for data from service-1
+  (dispatch [:load-from-service-2])     ;; ask for data from service-2
   (reagent/render [top-panel]
                   (js/document.getElementById "app")))
 ```
 
-You test for 
-
+Your `:initialised?` test then becomes more like this sketch: 
 ```
 (register-sub
-   :initialised?          ;; usage (subscribe [:initialised?])
-   (fn  [db]
-     (reaction (or (empty? @db)))   ;; do we have dat
+  :initialised?          ;; usage (subscribe [:initialised?])
+  (fn  [db]
+    (reaction (and  (not (empty? @db))
+                    (:service1-answered? @db)
+                    (:service2-answered? @db)))))
 ```
+
+This assumes boolean flags are set in `app-db` when data was loaded from these services.
+
+## Scales Up
+
+
