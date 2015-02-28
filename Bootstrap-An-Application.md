@@ -36,13 +36,13 @@ Create a function `main` which does a `reagent/render` of your root reagent comp
 
 ## The Right Data 
 
-Imagine our component `main-panel` uses a subscription:
+Let's rewrite our `main-panel` component to use a subscription:
 
 ```Clojure
-(register-sub
+(register-sub        ;; a new subscription handler
    :name             ;; usage (subscribe [:name])
    (fn  [db]
-     (reaction (:name @db)))
+     (reaction (:name @db)))   ;; pulls out :name
      
 (defn main-panel 
   []
@@ -51,26 +51,26 @@ Imagine our component `main-panel` uses a subscription:
       [:div "Hello " @name]))))   ;; <--- use the result of the subscription
 ```
 
-The user will see funny things 
-if that `(subscribe [:name])` doesn't deliver good data. We have to ensure there is good data in `app-db`.
+The user of our app will see funny things 
+if that `(subscribe [:name])` doesn't deliver good data. We must ensure there's good data in `app-db`.
 
 That will require: 
   1. getting data into `app-db`; and
-  2. not get into trouble if that data isn't yet in `app-db`?  For example, the data may have to come from a server and there's latency.
+  2. not get into trouble if that data isn't yet in `app-db`.  For example, the data may have to come from a server and there's latency.
 
-Note: `app-db` initially contains `{}`
+**Note: `app-db` initially contains `{}`**
 
 ### Getting Data Into `app-db`
 
-Only event handlers can change `app-db`. Those are the rules!! Even if we want to put in initial values, it has to be by via an event handler. 
+Only event handlers can change `app-db`. Those are the rules!! Even initial values must be put in via an event handler. 
 
 Here's an event handler for that purpose:
 ```
 (register-pure-handler
    :initialise-db             ;; usage: (dispatch [:initialise-db])
    (fn 
-     [_ _]    ;; Ignore both params (db and v). return a new value for app-db
-     {:initialised true       
+     [_ _]                 ;; Ignore both params (db and v). 
+     {:initialised true    ;; return a new value for app-db
       :display-name "DDATWD"
       :items [1 2 3 4]}))
 ```
@@ -87,41 +87,39 @@ We'll need a `dispatch` `:initialise-db` to get that event handler executed. `ma
 
 But remember, event handlers execute async. So although there's a `dispatch` within `main`, the handler for `:initialise-db` will not be run until sometime after `main` has finished.
 
-But how long after?  And is there a race condition?  The component `main-panel` (which needs good data) might be rendered by reagent before the `:initialise-db` event handler has put the default data into `app-db`. 
+But how long after?  And is there a race condition?  The component `main-panel` (which needs good data) might be rendered before the `:initialise-db` event handler has put good data into `app-db`. 
 
-We want to stop any rendering until after `app-db` is initialised.  
+We don't want any rendering (of `main-panel`) until after `app-db` is right. 
 
-Okay, so that's enough of teasing-out the issues. Let's see a quick micro sketch of the entire pattern. Its quite straight-forward:
+Okay, so that's enough of teasing-out the issues. Let's see a quick sketch of the entire pattern. It is very straight-forward:
 
 ## The Pattern
 
 
 ```Clojure
-(register-sub
+(register-sub       ;; the means by which main-panel gets data
   :name             ;; usage (subscribe [:name])
   (fn  [db]
     (reaction (:name @db))))
 
-(register-sub
-  :initialised?          ;; usage (subscribe [:initialised?])
+(register-sub       ;; we can check if there is data
+  :initialised?     ;; usage (subscribe [:initialised?])
   (fn  [db]
     (reaction (not (empty? @db))))   ;; do we have data
 
-  (defn main-panel                  ;; real content for the user to see 
-    []
-    (let [name  (subscript :name)]
-      (fn []
-        [:div "Hello " @name]))))
+(defn main-panel    ;; the top level of our app 
+  []
+  (let [name  (subscript :name)]   ;; we need there to be good data
+    (fn []
+      [:div "Hello " @name]))))
 
-
-(defn top-panel
+(defn top-panel    ;; this is new
   []
   (let [ready?  (subscribe :initialised?)]
     (fn []
-      (if-not @ready?         ;; don't even render main-panel until we have data
-        [:div "Initialising ..."]
-        [main-panel]))))
-
+      (if-not @ready?         ;; do we have good data?
+        [:div "Initialising ..."]   ;; tell them we are working on it
+        [main-panel]))))      ;; all good, render this component
 
 (defn ^:export main     ;; call this to bootstrap your app
   []
