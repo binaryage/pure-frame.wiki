@@ -97,7 +97,6 @@ Okay, so that's enough of teasing-out the issues. Let's see a quick micro sketch
 
 
 ```Clojure
-
 (register-sub
   :name             ;; usage (subscribe [:name])
   (fn  [db]
@@ -119,7 +118,7 @@ Okay, so that's enough of teasing-out the issues. Let's see a quick micro sketch
   []
   (let [ready?  (subscribe :initialised?)]
     (fn []
-      (if-not @ready?           ;; don't even render main-panel until we have data
+      (if-not @ready?         ;; don't even render main-panel until we have data
         [:div "Initialising ..."]
         [main-panel]))))
 
