@@ -5,14 +5,15 @@
 - [[Writing Middleware]]
 
 
-#### How To:
+#### Patterns:
 
   - [[Solve the CPU hog problem]]
   - [[Bootstrap An Application]]
+  - Service Calls - GET, POST
+  - Debugging
 
 
-#### To Be Written
+#### Reagent Tutorials
   
-  - how to: debug
   - when and why do components update ?
   - Using () instead of [ ]
