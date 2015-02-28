@@ -26,7 +26,7 @@ Every Middleware function fits this template:
   [handler]                 ;;  <--- middleware takes a handler argument
   ... in here we return a handler)
 ```
-Almost 100% of Middleware fits the following, more specialized template: 
+And almost 100% of Middleware matches this more fleshed-out template: 
 
 ```Clojure
 (defn my-middleware
