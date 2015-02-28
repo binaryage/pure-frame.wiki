@@ -5,9 +5,9 @@ In response, we might wonder "What is Middleware?" and "Why do I need it"?
 
 ### Why Middleware?
 
-We want simple event handlers, right?  As simple as possible.  Middleware is one means by which we can increase handler simplicity. 
+We want simple event handlers, right?  As simple as possible.  Middleware helps this goal.
 
-Middleware allows us to factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story. 
+Middleware can factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story pushed by re-frame.
 
 ### What's Middleware?
 
