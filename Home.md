@@ -8,11 +8,11 @@
 #### How To:
 
   - [[Solve the CPU hog problem]]
+  - [[Bootstrap An Application]]
 
 
 #### To Be Written
   
   - how to: debug
-  - how to: initilaise
   - when and why do components update ?
   - Using () instead of [ ]
