@@ -1,5 +1,4 @@
-(Before we start, please note that this is nothing to do with ring middleware. We're in the client here.)
-
+(Before we start, note we are not talking about [ring middleware](https://github.com/ring-clojure) here. We're talking about re-frame middleware used in the client. Nothing to do with servers.)
 re-frame allows you to wrap `event handlers` in `Middleware`.
 
 In response, we might wonder "What is Middleware?" and "Why do I need it"? 
