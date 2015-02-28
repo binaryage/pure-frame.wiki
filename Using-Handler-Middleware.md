@@ -17,7 +17,7 @@ I could tell you this:
 
 Terse, accurate - and completely useless ... unless you __already__ know what Middleware is.
 
-I think the best way to understand Middleware is to first see it __used__. Only then look at how it is written.
+I think the best way to understand Middleware is to first see it __used__. Only then, look at how it is written. This page deals with usage, and there's another page on writing them.
 
 ### Unpacking "Middleware"
 
