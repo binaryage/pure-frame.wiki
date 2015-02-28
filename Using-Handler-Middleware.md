@@ -1,3 +1,5 @@
+(Before we start, please note that this is nothing to do with ring middleware. We're in the client here.)
+
 re-frame allows you to wrap `event handlers` in `Middleware`.
 
 In response, we might wonder "What is Middleware?" and "Why do I need it"? 
