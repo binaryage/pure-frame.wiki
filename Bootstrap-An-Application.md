@@ -46,7 +46,7 @@ Imagine our component `main-panel` uses a subscription:
      
 (defn main-panel 
   []
-  (let [name  (subscript :name)]  ;; <--- a subscription  <---
+  (let [name  (subscribe :name)]  ;; <--- a subscription  <---
     (fn []
       [:div "Hello " @name]))))   ;; <--- use the result of the subscription
 ```
