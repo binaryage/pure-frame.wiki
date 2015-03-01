@@ -7,3 +7,7 @@ Middleware:
 Patterns:
  - [[Solve the CPU hog problem]]
  - [[Bootstrap An Application]]
+
+Reagent:
+  - [[Creating Reagent Components]]
+  - 
