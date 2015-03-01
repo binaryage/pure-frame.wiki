@@ -53,7 +53,7 @@ https://github.com/facebook/react/blob/0.12-stable/src/browser/eventPlugins/Simp
 
 ## Dispatch Is Already Safe
 
-Re-frame's `dispatch` function returns nil, making it safe to use unwrapped by `handler-fn`. 
+Re-frame's `dispatch` returns nil, making it safe to use unwrapped by `handler-fn`. 
 
 This is okay:
 ```
