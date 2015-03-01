@@ -1,6 +1,6 @@
 ##  Beware Of DOM Event Handlers Returning False
 
-There is a trap when writing DOM event handlers. Notice we are talking here about DOM event handlers, not re-frame event handlers.
+There is a trap when writing DOM event handlers. Notice we are talking here about DOM event handlers, not re-frame event handlers. So this page is about reagent, not really about re-frame (except for the bit at the end).
 
 This code looks innocent enough:
 ```
