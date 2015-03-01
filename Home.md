@@ -8,8 +8,8 @@
 #### Patterns:
 
   - [[Solve the CPU hog problem]]
+  - [[Talking-To-Servers]]
   - [[Bootstrap An Application]]
-  - Service Calls - GET, POST
   - Debugging
 
 
