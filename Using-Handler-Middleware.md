@@ -8,7 +8,7 @@ In response, we might wonder "What is Middleware?" and "Why do I need it"?
 
 We want simple event handlers, right?  As simple as possible.  Middleware helps this goal.
 
-Middleware can factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story pushed by re-frame.
+Middleware can factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story promoted by re-frame.
 
 ### What's Middleware?
 
