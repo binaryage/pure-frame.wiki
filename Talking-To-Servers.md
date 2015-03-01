@@ -51,13 +51,13 @@ Such callbacks should not attempt to close over `db` themselves, or make any cha
 
 Let's sketch out the handler for success:
 ```
-(register-pure-handler            ;; when the GET succeeds 
-  :process-response               ;; the GET callback dispatched this event  
+(register-pure-handler          ;; when the GET succeeds 
+  :process-response             ;; the GET callback dispatched this event  
   (fn
-    [db [_ response]]             ;; extract the response from the dispatch event vector
+    [db [_ response]]           ;; extract the response from the dispatch event vector
     (-> db
-        (assoc :loading? false)   ;; take away that modal 
-        (assoc :data (js->cljs response))))    ;; fairly lame processing
+        (assoc :loading? false) ;; take away that modal 
+        (assoc :data (js->cljs response))))  ;; fairly lame processing
 ```
 
 A normal handler would have more complex processing of the response. But we're just sketching here, so we've left is easy.
