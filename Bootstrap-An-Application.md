@@ -177,7 +177,7 @@ And what would a sketch of a service request look like:
       "/some/url"
       {:handler       #(dispatch [:process-service-1-response %1])
        :error-handler #(dispatch [:bad-response %1])})
-     db))    ;; return db unchanged. 
+     db))    ;; pure handlers must return a db (unchanged in this case)
 ```
 
 Remember;  the handlers for the ajax call must dispatch.  
