@@ -9,7 +9,7 @@ Some user initiated event will often trigger the process. Let's imagine the trig
 (defn request-it-button
   []
   [:div {:class "button-class"
-         :on-click  #(dispatch [:request-it])}  ;; we need data from the server !!
+         :on-click  #(dispatch [:request-it])}  ;; get data from the server !!
          "I want it, now!"])
 ```
 
