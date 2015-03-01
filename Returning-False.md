@@ -48,10 +48,11 @@ So, in summary, there are two issues:
 React code of interest:
 https://github.com/facebook/react/blob/0.12-stable/src/browser/eventPlugins/SimpleEventPlugin.js#L314-L317
 
-## Dispatch Is Safe
+## Dispatch Is Already Safe
 
-Re-frame's dispatch function returns nil so it is safe to do this:
+Re-frame's dispatch function returns nil so it does not need to be wrapped by `handler-fn`. 
 
+This is okay:
 ```
 :on-mouse-out  #(dispatch [:something]) 
 ```
