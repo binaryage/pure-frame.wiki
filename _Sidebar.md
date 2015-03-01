@@ -2,7 +2,7 @@
 
 Middleware:
   - [[Using Handler Middleware]]
-  - [[Writing Middleware]]
+  - [[Writing Handler Middleware]]
 
 Patterns:
  - [[Solve the CPU hog problem]]
