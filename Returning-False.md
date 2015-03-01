@@ -50,7 +50,7 @@ https://github.com/facebook/react/blob/0.12-stable/src/browser/eventPlugins/Simp
 
 ## Dispatch Is Already Safe
 
-Re-frame's dispatch function returns nil so it does not need to be wrapped by `handler-fn`. 
+Re-frame's `dispatch` function returns nil, so it does not need to be wrapped by `handler-fn`. 
 
 This is okay:
 ```
