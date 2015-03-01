@@ -180,4 +180,4 @@ And what would a sketch of a service request look like:
      db))    ;; pure handlers must return a db (unchanged in this case)
 ```
 
-Remember;  the handlers for the ajax call must dispatch.  
+Remember:  the handlers for the ajax call must dispatch.  
