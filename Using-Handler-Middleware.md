@@ -52,8 +52,11 @@ To use them:
 #### 2. Realise Middleware Are Functions
 
 They are functions which turn handlers, into handlers.
+```
+  (handler) -> handler
+```
 
-You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
+You give one `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
 
 You could `register-handler` this returned handler if you wanted to. It's just a handler.
 
