@@ -47,3 +47,11 @@ So, in summary, there are two issues:
 
 React code of interest:
 https://github.com/facebook/react/blob/0.12-stable/src/browser/eventPlugins/SimpleEventPlugin.js#L314-L317
+
+## Dispatch Is Safe
+
+Re-frame's dispatch function returns nil so it is safe to do this:
+
+```
+:on-mouse-out  #(dispatch [:something]) 
+```
