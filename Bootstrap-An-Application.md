@@ -81,7 +81,7 @@ We'll need a `dispatch` `:initialise-db` to get that event handler executed. `ma
 (defn ^:export main
   []
   (dispatch [:initialise-db])   ;;  <--- this is new 
-  (reagent/render [name-panel]
+  (reagent/render [main-panel]
                   (js/document.getElementById "app")))
 ```
 
