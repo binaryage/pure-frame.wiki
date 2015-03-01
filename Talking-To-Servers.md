@@ -4,7 +4,7 @@ For explanation purposes, let's assume there's a server endpoint at the URL  "ht
 
 ## Making the request
 
-Some user initiated event will often trigger the need to request data from the server. Let's imagine the trigger is simply a button click: 
+Some user initiated event will often trigger the process. Let's imagine the trigger is simply a button click: 
 ```
 (defn request-it-button
    []
