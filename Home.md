@@ -14,6 +14,8 @@
 
 
 #### Reagent Tutorials
-  
+
+  - [[Creating Reagent Components]]
+  - [[Beware Returning False]]  
   - when and why do components update ?
   - Using () instead of [ ]
