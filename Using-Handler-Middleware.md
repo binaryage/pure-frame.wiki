@@ -58,17 +58,17 @@ They are functions which turn handlers, into handlers.
 
 You give one `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
 
-You could `register-handler` this returned handler if you wanted to. It's just a handler.
+You could supply this returned handler to `register-handler` if you wanted to.  It looks like a handler, it quacks like a handler. Yep, its a regular handler. 
 
 #### 3. See An Example
 
-Imagine you start by writing a non-pure handler:
+Write a non-pure handler:
 ```Clojure
 (defn delete-handler-1
-  [app-db [_  key-to-delete]]
+  [app-db [_  key-to-delete]]             ;; non pure handler are given an atom 
   (swap! @app-db dissoc key-to-delete))   ;; get rid of that key from `app-db`
 
-;; register it
+;; and then register it
 (register-handler
    :delete-item
    delete-handler-1
@@ -100,11 +100,11 @@ Middleware to the rescue. We do this:
 (pure delete-handler-2)  ;; returns a new handler (which wraps delete-handler-2)
 ```
 
-`pure` is the bread.  `delete-handler-2` is the ham. 
+`pure` is the bread wrapping around.  `delete-handler-2` is the ham. 
 
 Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
 
-But not all Middleware are adaptors.
+But not all Middleware returns adaptors.
 
 Before we move on, be aware that there is a 3-arity version of `register-handler`:
 ```Clojure
@@ -116,7 +116,7 @@ Before we move on, be aware that there is a 3-arity version of `register-handler
 
 #### 4. Grasp Composition
 
-The nice thing about `Middleware` is that multiple of them can be composed into a multi-step pipeline. 
+The nice thing about `Middleware` is that multiple of them can be composed into a multi-step pipeline. So easy too.
 
 Each individual piece of `Middleware` can do one simple job, but multiple of them can be combined in myriad ways.
 
@@ -124,7 +124,7 @@ In fact, shortly, by following a couple of rules, you'll be writing your own `Mi
 
 Middleware composes via `comp`
 ```Clojure
-(def undo-pure   (comp pure undoable)) 
+(def undo-pure   (comp pure undoable))   ;; comp is given two middleware
 ```
 
 `undo-pure` is Middleware.  For the moment, forget that it is a pipeline of two Middleware. See it just as you saw `pure` by itself above.  We can do this:
@@ -133,7 +133,6 @@ Middleware composes via `comp`
 (register-handler
    :delete-item
    (undo-pure delete-handler-2))    ;; <== used the same way we used "pure"
-
 
 (register-handler
    :delete-item
@@ -149,13 +148,13 @@ What does `undoable` do?  Well, it side effects. Prior to your handler being cal
 
 Sometimes you need to parameterise the actions of a Middleware. 
 
-`pure` and `undo-able` are Middleware, and so is `(path [:some :path])`. Ohh, look parameters.
+`pure` and `undo-able` are Middleware but so is this:  `(path [:some :path])`. Ohh, look parameters.
 
-`path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. It doesn't matter what it does for the moment.  
+`path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. It doesn't matter what it does for the moment.
 
 Usable like this:
 ```Clojure
-(def middle-w   (comp  (path [:some :path]) pure undoable))   ;; 3 step pipeline
+(def middle-w   (comp (path [:some :path]) pure undoable))   ;; 3 step pipeline
 ```
 
 #### 6. Ordering 
