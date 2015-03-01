@@ -24,7 +24,7 @@ Generally, there's nothing to do because this happens automatically at (js) scri
 Create a function `main` which does a `reagent/render` of your root reagent component `main-panel`:
 
 ```Clojure
-(defn main-panel
+(defn main-panel       ;; my top level reagent component
   []
   [:div "Hello DDATWD"])
 
