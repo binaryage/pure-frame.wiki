@@ -32,7 +32,7 @@ returning false in a handler.
 ```
 
 
-## Usage Examples:
+### Usage Examples:
 ```
   :on-mouse-out  (handler-fn (reset! over-atom false))
 ```
@@ -53,7 +53,7 @@ https://github.com/facebook/react/blob/0.12-stable/src/browser/eventPlugins/Simp
 
 ## Dispatch Is Already Safe
 
-Re-frame's `dispatch` function returns nil, so it does not need to be wrapped by `handler-fn`. 
+Re-frame's `dispatch` function returns nil, making it safe to use unwrapped by `handler-fn`. 
 
 This is okay:
 ```
