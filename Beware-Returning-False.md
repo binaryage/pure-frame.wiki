@@ -43,7 +43,9 @@ returning false in a handler.
                     (.preventDefault event))   ;; notice access to the 'event'
 ```
 
-So, in summary, there are two issues:
+##Summary
+
+There are two issues to keep in mind:
 
 1.  If you **accidently** return false in v0.11 and v0.12 you'll get an unexpected outcome (event cancellation and stopPropagation).  This can be a baffling bug, and its an easy trap to fall into. Use the macro above. 
 2.  if you **deliberately** return false to cause event cancellation and `stopPropagation()`, be aware that it won't work in v0.13. 
