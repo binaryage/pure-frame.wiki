@@ -36,8 +36,8 @@ We want the handler to:
     ;; kick off the GET, making sure to supply a callback for success and failure
     (ajax.core/GET
       "http://json.my-endpoint.com/blah"
-      {:handler       #(dispatch [:process-response %1])   ;; do a further dispatch !!
-       :error-handler #(dispatch [:bad-response %1])})     ;; do a further dispatch !!
+      {:handler       #(dispatch [:process-response %1])   ;; further dispatch !!
+       :error-handler #(dispatch [:bad-response %1])})     ;; further dispatch !!
       
      ;; update a flag in `app-db` ... presumably to trigger UI changes
      (assoc db :loading? true)))    ;; pure handlers must return a db
