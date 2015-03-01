@@ -4,7 +4,7 @@ There is a trap when writing DOM event handlers. Notice we are talking here abou
 
 This code looks innocent enough:
 ```
-    :on-mouse-out  #(reset! my-over-atom false)
+  :on-mouse-out  #(reset! my-over-atom false)
 ```
 
 But notice that it inadvertently returns false, and returning false 
@@ -34,10 +34,10 @@ returning false in a handler.
 
 ## Usage Examples:
 ```
-:on-mouse-out  (handler-fn (reset! over-atom false))
+  :on-mouse-out  (handler-fn (reset! over-atom false))
 ```
 ```
-:on-mouse-out  (handler-fn
+  :on-mouse-out  (handler-fn
                     (reset! over-atom false)   ;; notice: no need for a 'do'
                     (now do something else)
                     (.preventDefault event))   ;; notice access to the 'event'
