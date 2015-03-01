@@ -8,7 +8,7 @@
 #### Patterns:
 
   - [[Solve the CPU hog problem]]
-  - [[Talking-To-Servers]]
+  - [[Talking To Servers]]
   - [[Bootstrap An Application]]
   - Debugging
 
