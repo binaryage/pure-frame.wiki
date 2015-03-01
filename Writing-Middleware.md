@@ -1,3 +1,6 @@
+> This page has nothing to do with [ring middleware](https://github.com/ring-clojure). It is about re-frame middleware used in the client. It has nothing to do with servers handling requests.
+
+
 > Sometimes I feel like I’m just pretending to have imposter syndrome.
 
 > -- That which Middleware returns, having existential doubt 
