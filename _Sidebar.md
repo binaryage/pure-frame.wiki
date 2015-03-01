@@ -4,6 +4,6 @@ Middleware:
   - [[Using Handler Middleware]]
   - [[Writing Middleware]]
 
-How To:
+Patterns:
  - [[Solve the CPU hog problem]]
  - [[Bootstrap An Application]]
