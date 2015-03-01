@@ -10,4 +10,4 @@ Patterns:
 
 Reagent:
   - [[Creating Reagent Components]]
-  - [[DOM Event Handlers Returning False]]
+  - [[Returning False]]
