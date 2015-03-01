@@ -7,10 +7,10 @@ For explanation purposes, let's assume there's a server endpoint at the URL  "ht
 Some user initiated event will often trigger the process. Let's imagine the trigger is simply a button click: 
 ```
 (defn request-it-button
-   []
-   [:div  {:class "button-class"
-           :on-click  #(dispatch [:request-it])}  ;; we need data from the server !!
-           "I want it, now!"])
+  []
+  [:div {:class "button-class"
+         :on-click  #(dispatch [:request-it])}  ;; we need data from the server !!
+         "I want it, now!"])
 ```
 
 Notice the `on-click` handler - it does a `dispatch` to kickstart the process.  
