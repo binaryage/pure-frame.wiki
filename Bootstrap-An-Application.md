@@ -5,6 +5,7 @@ To bootstrap a reframe application, you need to:
    - Some default values
    - Values stored in LocalStorage
    - Values obtained via service calls to server
+   - etc, etc
 
 Point 3 is the interesting bit and will be the main focus of this page, but let's work our way through them ...
 
