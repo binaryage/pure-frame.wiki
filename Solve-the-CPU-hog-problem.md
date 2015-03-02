@@ -49,7 +49,7 @@ As a sketch, here's a handler which counts up to some number:
       ;;  - take away the state which causes the modal to be up
       ;;  - store the result of the calculation
       (-> db
-          (assoc :fruits-of-labour 100)  ;; remember the result
+          (assoc :fruits-of-labour (:counter so-far)) ;; remember the result
           (assoc :we-are-working false)) ;; no more modal
 
       ;; Still more work to do
