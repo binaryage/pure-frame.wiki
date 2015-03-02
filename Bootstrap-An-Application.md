@@ -70,9 +70,8 @@ Here's an event handler for that purpose:
 (register-pure-handler
    :initialise-db             ;; usage: (dispatch [:initialise-db])
    (fn 
-     [_ _]                 ;; Ignore both params (db and v). 
-     {:initialised true    ;; return a new value for app-db
-      :display-name "DDATWD"
+     [_ _]                   ;; Ignore both params (db and v). 
+     {:display-name "DDATWD" ;; return a new value for app-db
       :items [1 2 3 4]}))
 ```
 
@@ -187,4 +186,3 @@ All we have to do now is write the handlers for GET success and failure:
 ```
 
 The failure handler is left as an exercise for the reader. 
-
