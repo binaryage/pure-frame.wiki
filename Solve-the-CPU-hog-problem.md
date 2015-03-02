@@ -122,7 +122,7 @@ You might be tempted to do this:
    (do-long-process-x)))              ;; now hog the CPU
 ```
 
-But that is hopeless, in so many ways, right, apart from being just plain wrong?  That `assoc` into `db` is not returned.  And even if that did somehow work, then you continue hogging the thread with `do-long-process`.  No chance for any UI updates because you never gave up control. This handler owns the thread right through.
+But that is hopeless, in so many ways, right, apart from being just plain wrong?  That `assoc` into `db` is not returned.  And even if that did somehow work, then you continue hogging the thread with `do-long-process-x`.  There's no chance for any UI updates because the handler never gives up control. This handler owns the thread right through.
 
 Ahhh, you think.  I know what to do!  I'll use that pattern I read about in the Wiki, and `re-dispatch` within the handler: 
 ```clojure
