@@ -73,7 +73,7 @@ Do you see how the middleware-returned handler "wraps" the given handler. This p
 
 ### Trim-V Middleware
 
-Events (`v`) always have the form:  `[:some-id some other parameters]`.  It would be good if we could trim off that annoying first element `:some-id`.  How about this ...
+Events (`v`) always have the form:  `[:some-id some other parameters]`.  It would be good if we could trim off that annoying first element `:some-id`.  How about this middleware ...
 
 ```Clojure
 (defn trim-v
@@ -85,7 +85,7 @@ Events (`v`) always have the form:  `[:some-id some other parameters]`.  It woul
 
 Simple, but slightly risky.  `v` comes in as a `vector`, but is passed on as a `list`. Probably wise to put a `vec` around the `rest`. 
 
-Any handler "wrapped" in `trim-v will have this slightly neater look:
+Any handler "wrapped" in `trim-v` will have this slightly neater look:
 
 ```
 (defn my-handler
