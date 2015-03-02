@@ -38,19 +38,19 @@ And almost 100% of Middleware matches this more fleshed-out template:
      ... something in here)))  ;; <--- what happens in here ??
 ```
 
-### Null Middleware
+### No-op Middleware
 
 This is the simplest possible Middleware. But it isn't much of an imposter. It actually returns the original handler untouched. Duh!  It was thrown out of middleware school.
 
 ```Clojure
-(defn does-nothing-middleware
+(defn no-op 
   [handler]
   handler))   ;; give back the same handler
 ```
 
 Here's a slightly more complicated version of the Null Middleware:
 ```
-(defn almost-does-nothing-middleware
+(defn almost-noop
   [handler]
   (fn imposter-handler
     [db v]
@@ -59,7 +59,7 @@ Here's a slightly more complicated version of the Null Middleware:
 
 ### Horrible Mistake Middleware
 
-Due to someone else's mistake (probably the guys in marketing), the following Middleware has a bug. It always forwards the wrong event. 
+Due to someone else's mistake (probably someone in marketing), the following Middleware has a bug. It always forwards the wrong event. 
 
 ```Clojure
 (defn buggy-middleware
@@ -69,7 +69,7 @@ Due to someone else's mistake (probably the guys in marketing), the following Mi
      (handler db [:send-spam true])))    ;; yikes. on-calls with the wrong 'v'
 ```
 
-Do you see how the middleware-returned handler "wraps" the given handler. Here this wrapping means the handler gets the wrong event.  But it can be used for both good and evil. 
+Do you see how the middleware-returned handler "wraps" the given handler. This particular wrapping means the handler always gets the same, wrong event.  Very evil. But it can be used for good ... 
 
 ### Trim-V Middleware
 
