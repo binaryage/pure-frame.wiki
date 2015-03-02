@@ -122,27 +122,26 @@ You might be tempted to do this:
    (do-long-process-x)))              ;; now hog the CPU
 ```
 
-But that is hopeless, right?  You update `db` but then continuing hogging the thread.  No chance for any UI updates because you never gave up control. This handler owns the thread right through.
+But that is hopeless, in so many ways, right, apart from being just plain wrong?  That `assoc` into `db` is not returned.  And even if that did somehow work, then you continue hogging the thread with `do-long-process`.  No chance for any UI updates because you never gave up control. This handler owns the thread right through.
 
-Ahhh, you think.  I know what to do!  We'll use that `dispatch` within the handler technique.
-
+Ahhh, you think.  I know what to do!  I'll use that pattern I read about in the Wiki, and `re-dispatch` within the handler: 
 ```clojure
 (defn my-handler
    [db event-v]
-   (assoc  db  :processing-X true)     ;; update state, so the components render a modal 
-   (dispatch  [:do-process-x])))       ;; do processing later, give CPU back to browser. 
+   (dispatch  [:do-process-x])       ;; do processing later, give CPU back to browser.     
+   (assoc  db  :processing-X true))) ;; update state, so the components render a modal 
 
 (register 
    :do-process-x
    (fn [db _]
-      (do-long-process-x)))
+      (do-long-process-x db)))       ;; must return a new db
 ```
 
 So close.  But it still won’t work. There's a little wrinkle.
 
 That `(dispatch  [:do-process-x])` will indeed give back control to the browser. BUT, because of the way reagent works, that `assoc` on `db` won't trigger DOM updates until the next animation frame runs, which is 16ms away.  
 
-So, you will be yielding control to the browser, but for next 16ms there won't appear to be anything to do.  And by then your CPU hogging code will have got control back, and will keep control for the next 5 seconds. That nice little Dialog telling you the button was clicked and action is being taken won't show.
+So, you will be yielding control to the browser, but for next 16ms there won't appear to be anything to do.  And, by then, your CPU hogging code will have got control back, and will keep control for the next 5 seconds. That nice little Dialog telling you the button was clicked and action is being taken won't show.
 
 In these kinds of cases, where you are only going to give the UI **one chance to update** (not a repeated chances every few milli seconds), then you had better be sure the DOM is fully synced. 
 
@@ -150,8 +149,8 @@ To do this, you put meta data on the event being dispatched:
 ```clojure
 (defn my-handler
    [db event-v]
-   (assoc  db  :processing-X true)     ;; update state, so the components render a modal 
-   (dispatch ^:flush-dom  [:do-process-x])))    ;; NOW WITH METADATA
+   (dispatch ^:flush-dom  [:do-process-x])    ;; <--- NOW WITH METADATA     
+   (assoc db :processing-X true)))    ;; return new version of db  !!
 ```
 
 Notice the `^:flush-dom` metadata on the event being dispatched.  Use that when you want the UI to be fully updated before the dispatch is handled. 
