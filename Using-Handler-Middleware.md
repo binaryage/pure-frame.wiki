@@ -79,7 +79,7 @@ Hmm. It works, but dear oh dear, the side-effecty-ness!!  I feel dizzy and nause
 Let's make the world right, and write a pure version:
 ```Clojure
 (defn delete-handler-2
-  [db [_  key-to-delete]     ;; db is not an atom, it is a value (the map inside the atom)
+  [db [_  key-to-delete]]    ;; db is not an atom, it is a value (the map inside the atom)
   (dissoc db key-to-delete)) ;; presumably the return value is put back in the atom. Shrug.
 ```
 
