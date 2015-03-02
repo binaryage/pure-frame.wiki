@@ -47,7 +47,7 @@ Let's rewrite our `main-panel` component to use a subscription:
      
 (defn main-panel 
   []
-  (let [name  (subscribe :name)]  ;; <--- a subscription  <---
+  (let [name  (subscribe [:name])]  ;; <--- a subscription  <---
     (fn []
       [:div "Hello " @name]))))   ;; <--- use the result of the subscription
 ```
