@@ -11,6 +11,7 @@
   - [[Talking To Servers]]
   - [[Bootstrap An Application]]
   - Debugging
+  - Testing
 
 
 #### Reagent Tutorials
