@@ -49,7 +49,7 @@ Such callbacks should not attempt to close over `db` themselves, or make any cha
 
 ### The Handler For A Successful GET 
 
-Let's sketch out the handler for success:
+The GET success handler: 
 ```
 (register-pure-handler          ;; when the GET succeeds 
   :process-response             ;; the GET callback dispatched this event  
