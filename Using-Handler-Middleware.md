@@ -114,6 +114,7 @@ Before we move on, be aware that there is a 3-arity version of `register-handler
    delete-handler-2) ;; <== handler here
 ```
 
+
 #### 4. Grasp Composition
 
 The nice thing about `Middleware` is that multiple of them can be composed into a multi-step pipeline. So easy too.
@@ -143,6 +144,15 @@ Middleware composes via `comp`
 What does `undoable` do?  Well, it side effects. Prior to your handler being called, `undoable` will store the current value in `app-db` so that it can later be restored (via an undo). 
 
 `pure` was an adaptor. `undoable` side-effects. Both are middleware. And they compose via `comp`. 
+
+Realise also that we believe in [`data` > `fucntions` > `macros`](https://www.youtube.com/watch?v=3oQTSP4FngY&t=414) so you can supply a vector of middleware to the 3-arity version:
+
+```Clojure
+(register-handler
+   :delete-item
+    [pure undoable  (when blah? debug)]   ;; <== middleware as a vector (debug is middleware)
+   delete-handler-2) ;; <== handler here
+```
 
 #### 5. Middleware Factories 
 
