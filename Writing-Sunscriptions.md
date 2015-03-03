@@ -1,3 +1,4 @@
+> You shouldn't be here.  This page is a WIP.  It also refers to alpha features in v0.2.0
 
 Subscriptions allow data to flow from `app-db` to `reagent components`
 
