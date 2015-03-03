@@ -6,7 +6,7 @@ Subscriptions allow data to flow from `app-db` into `reagent components`
 app-db   --->  subscriptions --> components 
 ```
 
-Subscriptions query against `app-db` and produce "derived data".  But this data is reactive - when `app-db` changes the data in your subscription also changes. 
+Subscriptions query against `app-db` and produce "derived data".  But this data is reactive - when `app-db` changes the data in your subscription also changes.
 
 If `app-db` was a normal database, then our query might look like this: 
     `select * from items where status="sexy"`
@@ -28,7 +28,7 @@ Components use scriptions. They turn data into Hiccup, and subscriptions are how
 ```
 (defn from    ;; extract-path-from-atom
   [path]
-  (comp #(get-in %1 path) deref))    
+  (comp #(get-in %1 path) deref))    ;; return a function which extracts from an atom.
 ```
 
 So `from` is a pipeline of `deref` and a `get-in`. Two standard library functions. 
@@ -36,22 +36,22 @@ So `from` is a pipeline of `deref` and a `get-in`. Two standard library function
 See it in action:
 ```
 ;; create a new function
-(def extract-a-b  (from [:a :b]))   ;; create a new function 
+(def extract-a-b  (from [:a :b]))
 
 ;; create an atom to work with
 (def  ratom  (reagent/atom {:a {:b 42}}))
 
-;; use it
+;; use it our new functions
 (extract-a-b  ratom)
 ;; =>  42
 
-;; if I didn't use "from", I could have written it as:
+;; if I didn't use "from", I could have written longhand like this:
 (defn extract-a-b
   [db]
   (get-in [:a :b] @db))
 ```
 
-So `from` is a nice easy way of creating a 
+**So `from` is a way of creating a functions which extract values from ratoms.**
 
 
 ```
