@@ -1,4 +1,4 @@
-This page describes the pattern which re-frame apps should use when "talking" to backend services.
+This page describes a pattern which re-frame apps can use when "talking" to backend services.
 
 For explanation purposes, let's assume there's a server endpoint at the URL  "http://json.my-endpoint.com/blah"  which will return json.  Our job is to GET data from that endpoint and put the result into `app-db`. 
 
