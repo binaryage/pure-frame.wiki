@@ -47,9 +47,9 @@ Notice that the GET callbacks issue a further `dispatch`.
 
 Such callbacks should not attempt to close over `db` themselves, or make any changes to it, because, by the time these callbacks happen, the value in `app-db` may have changed.  Whereas, if they `dispatch`, then the event handlers looking after their dispatch will be given the latest copy of the db.
 
-### The Handler For A Successful GET 
+### Successful GET 
 
-The GET success handler: 
+The GET success handler:
 ```
 (register-pure-handler          ;; when the GET succeeds 
   :process-response             ;; the GET callback dispatched this event  
