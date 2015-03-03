@@ -71,7 +71,7 @@ Write a non-pure handler:
 ;; and then register it
 (register-handler
    :delete-item
-   delete-handler-1
+   delete-handler-1)
 ``` 
 
 Hmm. It works, but dear oh dear, the side-effecty-ness!!  I feel dizzy and nauseous.
