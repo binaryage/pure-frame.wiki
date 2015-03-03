@@ -1,10 +1,10 @@
 I recently had a bad moment using re-frame. 
 
-I managed to fairly easily create a bug I couldn't see even though I was staring at it.  Once I realsied what I'd done, and was over the swearing phase, I knew I had a design problem with subscriptions.  I kinda knew that before anyway, but suddenly it was pressing.  I stared darkly at my screen for a while, before wandering off to walk my dog to the coffee shop. 
+I managed to fairly easily create a bug I couldn't see even though I was staring at it.  Once I realsied what I'd done, and the swearing phase was over, I knew I had a design problem with subscriptions.  I kinda knew that before anyway, but suddenly it was pressing.  I stared darkly at my screen for a while, before wandering off to walk my dog to the coffee shop. 
 
-Some days later, I have a solution -- my poor dog is exhausted. This document describes the problem and the solution.  
+A couple of days later, I have a solution -- my poor dog is exhausted. This document describes the problem and the solution.  
 
-This is a call for feedback before we lock in on a re-frame design tweak. 
+This is a call for feedback before we lock in on a re-frame design tweak.  Feedback should go in the associated issue. XXXX link here
 
 
 ## The problems
@@ -17,7 +17,29 @@ I was writing the todomvc app, and in particular I was writing this subscription
 
 
 
-## The other problem
+## What We Have At The Moment
+
+These are the 3 typical kinds of subscriptions: 
+```
+;; just get a value (reactively)
+(defn type1-getter
+   [db] 
+   (reaction (get-in [:some :path] @db)))
+
+;; get a value but perform some computation
+(defn type2-computation
+   [db] 
+   (reaction (get-in [:some :path] @db)))
+
+```
+
+Type 3: full on chain reactions
+```
+;; get a value but perform some computation
+(defn type2-computation
+   [db] 
+   (reaction (get-in [:some :path] @db)))
+```
 
 Subscription handlers were not pure enough.  And it was showing up when testing. 
 
@@ -36,16 +58,16 @@ This business of asking everyone to put `reaction` on the inside of their
  (fn [p1 p2] 
      do something in here using @p1 and @p2 which will be auto-wrapped in a reaction  )
 
-mikethompson [11:44 AM]
+
 You can optionally supply N  paths  to a subscription
 
-mikethompson [11:46 AM]
+
 And those paths will be supplied to your handler function as paramters.
 
 But the params that come in, reactions on those paths
 
-mikethompson [11:46 AM]
+
 It means you get efficiency by default
 
-mikethompson [11:46 AM]
+
 The ratoms you get will shield you from unnecessary updates
