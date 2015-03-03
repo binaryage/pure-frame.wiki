@@ -13,22 +13,23 @@ One of the claims in the current tutorial is that you can create `chained reacti
   - it is easier than it should be to get wrong (I got it wrong). And when you do, it is one of those bugs that is hard to see. I can just imagine my future self explaining this issues over and over and over again.
   - the current design makes testing harder. We want to be able to test our subscriptions without the async nature of `reactions`.
 
-I was writing the todomvc app. Should have been easy but I was trying to showoff ... 
+I was writing the todomvc app. Should have been easy but I was trying to showoff with some chained reactions ... 
 
-XXX
 
-## At The Moment
+Spot the problem?
 
-These are the 3 typically kinds of subscriptions: 
+## A Taxonomy Of Current Subscriptions
 
-1. The simple "get a value" 
+These are the kinds of subscriptions, I see: 
+
+1. The simple "get a value"     (> 60% of the time)
 ```
 (defn get-some-path
    [db] 
    (reaction (get-in [:some :path] @db)))
 ```
 
-2. A get, and some computation:
+2. A get, and some computation:   (> 25% of the time)
 ```
 (defn get-and-compute
    [db] 
@@ -37,22 +38,13 @@ These are the 3 typically kinds of subscriptions:
         (sort :some-kw  items))))
 ```
 
-2.  Multi-get and computation:
-```
-(defn a-get-and-some-computation
-   [db] 
-   (reaction 
-      (let [items   (get-in [:some :path] @db)]
-        (sort :some-kw  items))))
-```
-
-3: Multiple inputs and some computation
+3: Multiple inputs and some computation   (> 5% of the time)
 ```
 (defn efficient-computation
    [db] 
-   (let [items   (reaction (get-in [:some :path] @db))      #
-         sort-kw  (reaction (get-in [:path :to :kw] @db)]
-      (reaction (sort :some-kw  items))))
+   (let [items   (reaction (get-in [:some :path] @db))      #reaction #1
+         sort-kw  (reaction (get-in [:path :to :kw] @db)]   #reaction #2
+      (reaction (sort @some-kw  @items))))                  #reaction #3
 ```
 
 Most of the time, chain reactions are simply a way to create an efficiency.  We don't want to do a CPU intensive task unless we really need to. 
