@@ -1,4 +1,4 @@
-**You shouldn't be here.  This page is a WIP.  It also refers to alpha features in v0.2.0**
+**You shouldn't be here.  This page is a WIP.  It also refers to re-released alpha features in v0.2.0**
 
 Subscriptions allow data to flow from `app-db` into `reagent components`
 
@@ -16,7 +16,7 @@ The subscription version of that would be:
 
 Wait, what?  That's just a call to a function with a keyword, where is the query?
 
-Sorry, you have to write it.  There's no nice declarative SQL query language here unfortunately. 
+Sorry, you have to write it.  There's no nice declarative SQL query language going on here unfortunately. 
 
 You will need to:
   1.  Write a subscription handler
@@ -30,7 +30,7 @@ The template for writing any subscription handler is:
   .....  return a computation involving @ratom)
 ```
 
-A real version might be:
+A version which performs the sexy query might be:
 ```
 (defn my-sexy-handler      ;; think:  `select * from items where status="sexy"
   [ratom]                  ;; given app-db
@@ -38,7 +38,18 @@ A real version might be:
      (filter is-sexy (:items @ratom))))   
 ```
 
-Notice the deref of @ratom.
+For future reference, notice the deref of @ratom.
+
+Usage:
+```
+(def a (atom {:items [ {:name "Land Cruiser" :status "big"}  
+                       {:name "Aston Martin" :status "sexy"}  
+                       {:name "Yaris"        :status "value"}]}))
+
+(my-sexy-handler a)
+;; =>  ({:name "Aston Martin" :status "sexy"} )     ;; only one sexy!!
+```
+
 
 After that you register it:
 ```
@@ -47,22 +58,39 @@ After that you register it:
    my-sub-handler)
 ```
 
-XXX talk about reaction around the outside
+And now you can use it.  Remember that subscriptions are the way that components source data:  Let's write one.
+
+```
+(defn show-sexy-cars
+   []
+   (let [cars  (subscribe [:sexy-query])]
+     [:div
+        (XXXX)]))
+```
+
+XXX stress Form2 
+
+## Another Example 
+
+Here's another example which is even simpler is:
+```
+(defn extract-a-b
+  [ratom]                  ;; given app-db
+  (get-in [:a :b] @ratom))
+```
+
+These sorts of extraction 
+
+
+
+
+XXX talk about reaction around the outside.  Subscription handlers are "wrapped" in a `reaction` so that changes to `app-db` flow through. 
 
 XXX Components use scriptions. They turn data into Hiccup, and subscriptions are how they source their input data.
 
 
 ## Writing A Subscription Handler
 
-
-Subscription handlers are "wrapped" in a `reaction` so that changes to `app-db` flow through. 
-
-A very simple example is:
-```
-(defn extract-a-b
-  [ratom]
-  (get-in [:a :b] @ratom))
-```
 
 ## Building Blocks - `from`
 
