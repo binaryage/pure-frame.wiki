@@ -16,11 +16,53 @@ The subscription version of that would be:
 
 Wait, what?  That's just a call to a function with a keyword, where is the query?
 
-Well, you have to XXXXX
+Sorry, you have to write it.  There's no nice declarative SQL query language here unfortunately. 
+
+You will need to:
+  1.  Write a subscription handler
+  2.  register it. 
 
 
-Components use scriptions. They turn data into Hiccup, and subscriptions are how they source their input data.
+The template for writing any subscription handler is:
+```
+(defn my-sub-handler
+  [ratom]     ;; given app-db
+  .....  return a computation involving @ratom)
+```
 
+A real version might be:
+```
+(defn my-sexy-handler      ;; think:  `select * from items where status="sexy"
+  [ratom]                  ;; given app-db
+  (let [is-sexy #(= "sexy" (:status %))]
+     (filter is-sexy (:items @ratom))))   
+```
+
+Notice the deref of @ratom.
+
+After that you register it:
+```
+(register-sub 
+   :sexy-query
+   my-sub-handler)
+```
+
+XXX talk about reaction around the outside
+
+XXX Components use scriptions. They turn data into Hiccup, and subscriptions are how they source their input data.
+
+
+## Writing A Subscription Handler
+
+
+Subscription handlers are "wrapped" in a `reaction` so that changes to `app-db` flow through. 
+
+A very simple example is:
+```
+(defn extract-a-b
+  [ratom]
+  (get-in [:a :b] @ratom))
+```
 
 ## Building Blocks - `from`
 
