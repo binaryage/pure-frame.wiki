@@ -174,7 +174,7 @@ They would have to kick off an HTTP GET to get that json from the server, right?
      db))    ;; pure handlers must return a db (unchanged in this case)
 ```
 
-All we have to do now is write the handlers for GET success and failure: 
+Now we write the handlers for GET success and failure: 
 ```
 (register-pure-handler            ;; when the GET succeeds 
   :process-service-1-response    
@@ -182,7 +182,7 @@ All we have to do now is write the handlers for GET success and failure:
     [db [_ response]]
     (-> db
         (assoc :service1-answered? true)      ;; set flag saying we got it
-        (assoc :service1-data (js->cljs response))))  ;; fairly lame processing
+        (assoc :service1-data (js->clj response))))  ;; fairly lame processing
 ```
 
-The failure handler is left as an exercise for the reader. 
+The `:bad-response` failure handler is left as an exercise for the reader. 
