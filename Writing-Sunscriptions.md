@@ -27,14 +27,14 @@ You will need to:
 The template for writing any subscription handler is:
 ```
 (defn my-sub-handler
-  [ratom]     ;; given app-db
+  [ratom [_ p1 p2]]       ;; given app-db, and a vector of params.
   .....  return a computation involving @ratom)
 ```
 
 A version which performs the sexy query might be:
 ```
 (defn my-sexy-handler      ;;   select * from options where status="sexy"
-  [ratom]                  ;; given app-db
+  [ratom _]                ;; given app-db, no params
   (let [sexy?  #(= "sexy" (:status %))]
      (filter sexy? (:options @ratom))))   
 ```
@@ -58,7 +58,7 @@ Use re-frame's `re-frame.core/register-sub`:
 (register-sub :sexy-query  my-sexy-handler) 
 ```
 
-That links an identifier, `:sexy-query`, with a handling function, `my-sexy-handler`, so that later `subscribe` knows what queries exist, and what functions performs them. 
+That links an identifier, `:sexy-query`, with a handling function, `my-sexy-handler`, so that later `subscribe` knows what queries exist, and what functions perform them. 
 
 ## Step 3: Using Subscriptions
 
@@ -68,7 +68,7 @@ Only `components` use `scriptions`.
 
 Let's write a `component`:
 ```
-(defn sexy-cars-view
+(defn sexy-cars-view                             ;; turns car data into Hiccup
    []                                            ;; let's query for sexy cars
    (let [cars  (subscribe [:sexy-query])]        ;; cars acts like a ratom
      (fn renderer
@@ -83,13 +83,13 @@ XXX stress Form2
 
 Our query is embarrassingly limited.  Only sexy cars!  What if we wanted "value" cars?
 
-We'd prefer our query to be more like this pseudo SQL:
+We'd prefer our query to be more like:
   `select * from options where status=%1`   where %1  is some argument.
 
-Easy enough:
+To we need a parameterised version: 
 ```
 (defn cars-query-handler             ;;   
-  [ratom [_ status]]                 ;; <--- another argument
+  [ratom [_ status]]                 ;;  <--- one other argument
   (let [stat?  #(= status (:status %))]
      (filter stat? (:options @ratom))))
 ```
@@ -103,7 +103,7 @@ Use it in a component:
 ```
 (defn sexy-cars-view
    []                                            ;; let's query for sexy cars
-   (let [cars  (subscribe [:cars-query "sexy"])] ;; <--- parameter is passed in 
+   (let [cars  (subscribe [:cars-query "sexy"])] ;; <--- parameter is passed via vector
      (fn renderer
        [:div
         (XXXX)])))
@@ -111,15 +111,15 @@ Use it in a component:
 
 Before it was:  `(subscribe [:sexy-query])`
 
-Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query now has a parameter -- the second value 
+Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query has a parameter -- the second value 
 
 ## Another Example 
 
 Here's another handler which does less computation: 
 ```
 (defn query-path-a-b
-  [ratom]                    ;; given app-db
-  (get-in @ratom [:a :b]))   ;; reach down into the app and get 
+  [ratom _]                    ;; given app-db
+  (get-in @ratom [:a :b]))     ;; reach down into the app and get 
 ```
 
 ```
@@ -130,6 +130,8 @@ Here's another handler which does less computation:
 ```
 It just extracts values, at depth, from our map. 
 
+Notice though that we are cheating slightly with that call. We only supply one parameter, but strictly speaking `query-path-a-b` takes two (but ignores the second one).  Of course, javascript is fairly permissive in this regard, so we are all good. But just wanted to be clear. 
+
 Because these sorts of extraction tend to be fairly common, let's write a helper ...
 
 ## Building Blocks - `from`
@@ -137,7 +139,7 @@ Because these sorts of extraction tend to be fairly common, let's write a helper
 `from` is an interesting, useful and simple:
 ```
 (defn from    ;; extract-path-from-atom
-  [path]
+  [path _]
   (comp #(get-in %1 path) deref))    ;; return a function which extracts from an atom.
 ```
 
@@ -151,7 +153,7 @@ See it in action:
 ;; create an atom to work with
 (def  ratom  (reagent/atom {:a {:b 42}}))
 
-;; use it our new functions
+;; use our new function
 (extract-a-b  ratom)
 ;; =>  42
 
@@ -161,11 +163,11 @@ See it in action:
   (get-in [:a :b] @db))
 ```
 
-**So `from` is a way of creating a functions which extract values from ratoms.**
+So `from` is a way of creating a functions which extract values from ratoms.
 
-I can register it:
+I can use it to register subscription handlers:
 ```
-(register-sub :get-a-then-b (from [:a :b]))
+(register-sub :get-a-then-b (from [:a :b]))   ;; nice and neat
 ```
 
 Okay, so `from` is a useful helper when we're doing simple stuff.  We'll be using it again in a minute, in a different way. 
@@ -174,24 +176,26 @@ But first ...
 
 ## Outrage Time
 
-Wait on a minute!! I claimed above that subscriptions were reactive. But clearly that isn't true, right?
+Wait on a minute!! Subscriptions are meant to be reactive. But clearly that isn't true, right?
 
-For a computation to be reactive, it has to recalculate when `app-db` changes.  And that would mean wrapping the computation in a `reaction`.  
+For a computation to be reactive, it has to recalculate when `app-db` changes.  And that would mean wrapping the computation in a `reaction`.
 
-Shouldn't it be this??
-
+So shouldn't we be writing our subscription handlers like this: 
 ```
 (defn query-path-a-b
-  [ratom]                    ;; given app-db
-  (reaction (get-in @ratom [:a :b])))    ;; computation wrapped in a reaction to make it reactive
+  [ratom]                    
+  (reaction (get-in @ratom [:a :b])))    ;; <-- wrapped in a reaction !!!
 ```
 
-Answer:  to save on boilerplate, re-frame wraps your handler in a reaction automatically.
+Answer:  to save on boilerplate, and promote B&O minimalism, re-frame wraps your handler in a reaction automatically. For free.
 
-Your response:  thankyou, thankyou, ... er, no, wait.  I'm a smartypants and I can see a problem. 
+Your response:  excellent, I'll be saving about 10 characters of typing per handler!! Every bit counts. More importantly, less clutter is good.
 
+Not so fast.  While this is brilliant for most cases, there are some more complicated cases where you will need to be careful, and perhaps use an a
 
-Create a Signal graph 
+## Creating a Signal Graph 
+
+Let's go back to our more complicated 
 
 ```
 (register-sub
