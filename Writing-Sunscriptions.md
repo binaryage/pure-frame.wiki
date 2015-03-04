@@ -60,7 +60,7 @@ Use re-frame's `re-frame.core/register-sub`:
 
 That links an identifier, `:sexy-query`, with a handling function, `my-sexy-handler`, so that later `subscribe` knows what queries exist, and what functions performs them. 
 
-## Using Subscriptions
+## Step 3: Using Subscriptions
 
 Only `components` use `scriptions`. They turn data into Hiccup, and subscriptions are how they source their input data.
 
@@ -81,7 +81,7 @@ XXX stress Form2
 
 Our query is embarrassingly limited.  Only sexy cars!  What if we wanted "value" cars?
 
-We'd prefer our query to be more like this:
+We'd prefer our query to be more like this pseudo SQL:
   `select * from options where status=%1`   where %1  is some argument.
 
 Easy enough:
@@ -107,27 +107,28 @@ Use it in a component:
         (XXXX)])))
 ```
 
+Before it was:  `(subscribe [:sexy-query])`
+
+Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query now has a parameter. 
+
 ## Another Example 
 
-Here's another example which is even simpler is:
+Here's another handler which does less computation: 
 ```
-(defn extract-a-b
-  [ratom]                  ;; given app-db
-  (get-in [:a :b] @ratom))
+(defn query-path-a-b
+  [ratom]                    ;; given app-db
+  (get-in @ratom [:a :b]))   ;; reach down into the app and get 
 ```
 
-These sorts of extraction 
+```
+(def ratom (atom  {:a  {:b 42}}))
 
+(query-path-a-b ratom)
+;; => 42
+```
+It just extracts values, at depth, from our map. 
 
-
-
-XXX talk about reaction around the outside.  Subscription handlers are "wrapped" in a `reaction` so that changes to `app-db` flow through. 
-
-XXX 
-
-
-## Writing A Subscription Handler
-
+Because these sorts of extraction tend to be fairly common, let's write a helper ...
 
 ## Building Blocks - `from`
 
@@ -185,3 +186,10 @@ Create a Signal graph
    (fn [db]
       
 ```
+
+XXX talk about reaction around the outside.  Subscription handlers are "wrapped" in a `reaction` so that changes to `app-db` flow through. 
+
+XXX 
+
+
+## Writing A Subscription Handler
