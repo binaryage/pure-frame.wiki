@@ -39,7 +39,7 @@ A version which performs the sexy query might be:
      (filter is-sexy (:items @ratom))))   
 ```
 
-For future reference, notice the deref of @ratom.
+For future reference, notice the deref of @ratom. 
 
 Usage:
 ```
@@ -53,15 +53,17 @@ Usage:
 
 ## Registration 
 
-Second part is that we have to register  our handler:
+Second part is that we have to register our handler:
 ```
 (register-sub :sexy-query  my-sexy-handler) 
 ```
-So registration links an id `:sexy-query` with a function that will handle it, `my-sexy-handler` in this case.
+Registration links an id `:sexy-query` with a handling function, `my-sexy-handler`, so that subscribe knows what handler to use when that id is supplied. 
 
 ## Using Subscriptions
 
-Let's use our handiwork.  Remember that subscriptions are the way that components source data:  Let's write one.
+Let's use our handiwork.  Subscriptions are the way that components source data.  If fact, subscriptions are only ever used in components (don't be tempted to use them elsewhere).
+ 
+ Let's write a component to use our subscription.
 
 ```
 (defn sexy-cars-view
