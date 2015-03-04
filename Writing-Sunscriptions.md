@@ -1,4 +1,6 @@
-**This page is a WIP.  It also refers to re-released alpha features in v0.2.0. You shouldn't be here.**
+**This page is a WIP.**
+
+**It also refers to re-released alpha features in v0.2.0. You shouldn't be here.**
 
 Subscriptions allow data to flow from `app-db` into `reagent components`
 
