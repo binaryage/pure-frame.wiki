@@ -1,4 +1,4 @@
-**You shouldn't be here.  This page is a WIP.  It also refers to re-released alpha features in v0.2.0**
+**This page is a WIP.  It also refers to re-released alpha features in v0.2.0. You shouldn't be here.**
 
 Subscriptions allow data to flow from `app-db` into `reagent components`
 
@@ -9,19 +9,20 @@ app-db   --->  subscriptions --> components
 Subscriptions query against `app-db` and produce "derived data".  But this data is reactive - when `app-db` changes the data in your subscription also changes.
 
 If `app-db` was a normal database, then our query might look like this: 
-    `select * from items where status="sexy"`
+    `select * from options where status="sexy"`
 
 The subscription version of that would be:
     `(subscribe [:sexy-query])`
 
-Wait, what?  That's just a call to a function with a keyword, where is the query?
+Wait, what?  That's just a call to a function with a keyword argument, where is the query?
 
 Sorry, you have to write it.  There's no nice declarative SQL query language going on here unfortunately. 
 
 You will need to:
-  1.  Write a subscription handler
-  2.  register it. 
+  1.  write a subscription handler -- performs the query
+  2.  register it - so that subscribe knows about it
 
+## Writing A Handler
 
 The template for writing any subscription handler is:
 ```
@@ -32,9 +33,9 @@ The template for writing any subscription handler is:
 
 A version which performs the sexy query might be:
 ```
-(defn my-sexy-handler      ;; think:  `select * from items where status="sexy"
+(defn my-sexy-handler      ;;   select * from options where status="sexy"
   [ratom]                  ;; given app-db
-  (let [is-sexy #(= "sexy" (:status %))]
+  (let [is-sexy  #(= "sexy" (:status %))]
      (filter is-sexy (:items @ratom))))   
 ```
 
@@ -42,33 +43,40 @@ For future reference, notice the deref of @ratom.
 
 Usage:
 ```
-(def a (atom {:items [ {:name "Land Cruiser" :status "big"}  
-                       {:name "Aston Martin" :status "sexy"}  
-                       {:name "Yaris"        :status "value"}]}))
+(def a (atom {:options[ {:name "Land Cruiser" :status "big"}  
+                        {:name "Aston Martin" :status "sexy"}  
+                        {:name "Yaris"        :status "value"}]}))
 
 (my-sexy-handler a)
 ;; =>  ({:name "Aston Martin" :status "sexy"} )     ;; only one sexy!!
 ```
 
+## Registration 
 
-After that you register it:
+Second part is that we have to register  our handler:
 ```
-(register-sub 
-   :sexy-query
-   my-sub-handler)
+(register-sub :sexy-query  my-sexy-handler) 
 ```
+So registration links an id `:sexy-query` with a function that will handle it, `my-sexy-handler` in this case.
 
-And now you can use it.  Remember that subscriptions are the way that components source data:  Let's write one.
+## Using Subscriptions
+
+Let's use our handiwork.  Remember that subscriptions are the way that components source data:  Let's write one.
 
 ```
-(defn show-sexy-cars
+(defn sexy-cars-view
    []
-   (let [cars  (subscribe [:sexy-query])]
-     [:div
-        (XXXX)]))
+   (let [cars  (subscribe [:sexy-query])]    ;; cars acts like a ratom
+     (fn renderer
+       [:div
+        (XXXX)])))
 ```
 
 XXX stress Form2 
+
+## Not Very General 
+
+XXX make query more general, not just for sexy.
 
 ## Another Example 
 
