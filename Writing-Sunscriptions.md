@@ -35,8 +35,8 @@ A version which performs the sexy query might be:
 ```
 (defn my-sexy-handler      ;;   select * from options where status="sexy"
   [ratom]                  ;; given app-db
-  (let [is-sexy  #(= "sexy" (:status %))]
-     (filter is-sexy (:items @ratom))))   
+  (let [sexy?  #(= "sexy" (:status %))]
+     (filter sexy? (:items @ratom))))   
 ```
 
 For future reference, notice the deref of @ratom. 
@@ -79,7 +79,33 @@ XXX stress Form2
 
 ## Not Very General 
 
-XXX make query more general, not just for sexy.
+Our query is embarrassingly limited.  Only sexy cars!  What if we wanted "value" cars?
+
+We'd prefer our query to be more like this:
+  `select * from options where status=%1`   where %1  is some argument.
+
+Easy enough:
+```
+(defn cars-query-handler             ;;   
+  [ratom [_ status]]                 ;; <--- another argument
+  (let [stat?  #(= status (:status %))]
+     (filter stat? (:items @ratom))))
+```
+
+Register it:
+```
+(register-sub :cars-query  cars-query-handler)   
+```
+
+Use it in a component:
+```
+(defn sexy-cars-view
+   []                                            ;; let's query for sexy cars
+   (let [cars  (subscribe [:cars-query "sexy"])] ;; <--- parameter is passed in 
+     (fn renderer
+       [:div
+        (XXXX)])))
+```
 
 ## Another Example 
 
