@@ -36,16 +36,16 @@ A version which performs the sexy query might be:
 (defn my-sexy-handler      ;;   select * from options where status="sexy"
   [ratom]                  ;; given app-db
   (let [sexy?  #(= "sexy" (:status %))]
-     (filter sexy? (:items @ratom))))   
+     (filter sexy? (:options @ratom))))   
 ```
 
 For future reference, notice the deref of @ratom. 
 
 Usage:
 ```
-(def a (atom {:options[ {:name "Land Cruiser" :status "big"}  
-                        {:name "Aston Martin" :status "sexy"}  
-                        {:name "Yaris"        :status "value"}]}))
+(def a (atom {:options [ {:name "Land Cruiser" :status "big"}  
+                         {:name "Aston Martin" :status "sexy"}  
+                         {:name "Yaris"        :status "value"}]}))
 
 (my-sexy-handler a)
 ;; =>  ({:name "Aston Martin" :status "sexy"} )     ;; only one sexy!!
@@ -62,7 +62,9 @@ That links an identifier, `:sexy-query`, with a handling function, `my-sexy-hand
 
 ## Step 3: Using Subscriptions
 
-Only `components` use `scriptions`. They turn data into Hiccup, and subscriptions are how they source their input data.
+Only `components` use `scriptions`. 
+
+`components` have the job of turning data into Hiccup, and subscriptions are how they source their input data.
 
 Let's write a `component`:
 ```
@@ -89,7 +91,7 @@ Easy enough:
 (defn cars-query-handler             ;;   
   [ratom [_ status]]                 ;; <--- another argument
   (let [stat?  #(= status (:status %))]
-     (filter stat? (:items @ratom))))
+     (filter stat? (:options @ratom))))
 ```
 
 Register it:
@@ -109,7 +111,7 @@ Use it in a component:
 
 Before it was:  `(subscribe [:sexy-query])`
 
-Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query now has a parameter. 
+Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query now has a parameter -- the second value 
 
 ## Another Example 
 
@@ -161,13 +163,33 @@ See it in action:
 
 **So `from` is a way of creating a functions which extract values from ratoms.**
 
+I can register it:
+```
+(register-sub :get-a-then-b (from [:a :b]))
+```
+
+Okay, so `from` is a useful helper when we're doing simple stuff.  We'll be using it again in a minute, in a different way. 
+
+But first ...
+
+## Outrage Time
+
+Wait on a minute!! I claimed above that subscriptions were reactive. But clearly that isn't true, right?
+
+For a computation to be reactive, it has to recalculate when `app-db` changes.  And that would mean wrapping the computation in a `reaction`.  
+
+Shouldn't it be this??
 
 ```
-(def extract-todos (pull [:todos])
-(register-sub
-   :todos
-   (from [:todos]))
+(defn query-path-a-b
+  [ratom]                    ;; given app-db
+  (reaction (get-in @ratom [:a :b])))    ;; computation wrapped in a reaction to make it reactive
 ```
+
+Answer:  to save on boilerplate, re-frame wraps your handler in a reaction automatically.
+
+Your response:  thankyou, thankyou, ... er, no, wait.  I'm a smartypants and I can see a problem. 
+
 
 Create a Signal graph 
 
