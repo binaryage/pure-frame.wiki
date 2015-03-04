@@ -29,9 +29,13 @@ You will need to:
 The template for writing any subscription handler is:
 ```
 (defn my-sub-handler
-  [ratom [_ p1 p2]]       ;; given app-db, and a vector of params.
+  [ratom [_ p1 p2]]       ;; app-db, and a vector of params
   .....  return a computation involving @ratom)
 ```
+
+Notice that the parameters to a handler are always:
+  - a ratom - `app-db`
+  - a vector of parameters, with the first being the event id (generally ignored)
 
 A version which performs the sexy query might be:
 ```
@@ -40,8 +44,7 @@ A version which performs the sexy query might be:
   (let [sexy?  #(= "sexy" (:status %))]
      (filter sexy? (:options @ratom))))   
 ```
-
-For future reference, notice the deref of @ratom. 
+For future reference, notice the deref:  `@ratom`
 
 Usage:
 ```
@@ -90,8 +93,8 @@ We'd prefer our query to be more like:
 
 To we need a parameterised version: 
 ```
-(defn cars-query-handler             ;;   
-  [ratom [_ status]]                 ;;  <--- one other argument
+(defn cars-query-handler                 ;;   
+  [ratom [_ status]]                     ;;  <--- one parameter
   (let [stat?  #(= status (:status %))]
      (filter stat? (:options @ratom))))
 ```
@@ -113,11 +116,11 @@ Use it in a component:
 
 Before it was:  `(subscribe [:sexy-query])`
 
-Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query has a parameter -- the second value 
+Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query now has a "sexy" parameter.
 
 ## Another Example 
 
-Here's another handler which does less computation: 
+Here's another handler which does no computation. It is more of an accessor:
 ```
 (defn query-path-a-b
   [ratom _]                    ;; given app-db
@@ -130,9 +133,9 @@ Here's another handler which does less computation:
 (query-path-a-b ratom)
 ;; => 42
 ```
-It just extracts values, at depth, from our map. 
+It extracts values, at depth, from our map. 
 
-Notice though that we are cheating slightly with that call. We only supply one parameter, but strictly speaking `query-path-a-b` takes two (but ignores the second one).  Of course, javascript is fairly permissive in this regard, so we are all good. But just wanted to be clear. 
+Notice though that we are cheating slightly with that last call. We only supply one parameter, but strictly speaking `query-path-a-b` takes two (but ignores the second one).  Of course, javascript is fairly permissive in this regard, so we are all good. But I just wanted to be clear what arity trick we were pulling.  
 
 Because these sorts of extraction tend to be fairly common, let's write a helper ...
 
@@ -152,22 +155,22 @@ See it in action:
 ;; create a new function
 (def extract-a-b  (from [:a :b]))
 
-;; create an atom to work with
+;; we'll need a demo atom 
 (def  ratom  (reagent/atom {:a {:b 42}}))
 
-;; use our new function
+;; call our new function
 (extract-a-b  ratom)
 ;; =>  42
 
-;; if I didn't use "from", I could have written longhand like this:
+;; if I didn't use "from", I could have written it longhand like this:
 (defn extract-a-b
-  [db]
+  [db _]
   (get-in [:a :b] @db))
 ```
 
 So `from` is a way of creating a functions which extract values from ratoms.
 
-I can use it to register subscription handlers:
+I can use it to register simple "accessor" subscription handlers:
 ```
 (register-sub :get-a-then-b (from [:a :b]))   ;; nice and neat
 ```
