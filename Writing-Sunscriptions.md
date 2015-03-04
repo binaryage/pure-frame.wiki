@@ -22,7 +22,7 @@ You will need to:
   1.  write a subscription handler -- performs the query
   2.  register it - so that subscribe knows about it
 
-## Writing A Handler
+## Step 1: Writing A Handler
 
 The template for writing any subscription handler is:
 ```
@@ -51,29 +51,30 @@ Usage:
 ;; =>  ({:name "Aston Martin" :status "sexy"} )     ;; only one sexy!!
 ```
 
-## Registration 
+## Step 2: Registration 
 
-Second part is that we have to register our handler:
+Use re-frame's `re-frame.core/register-sub`:
 ```
 (register-sub :sexy-query  my-sexy-handler) 
 ```
-Registration links an id `:sexy-query` with a handling function, `my-sexy-handler`, so that subscribe knows what handler to use when that id is supplied. 
+
+That links an identifier, `:sexy-query`, with a handling function, `my-sexy-handler`, so that later `subscribe` knows what queries exist, and what functions performs them. 
 
 ## Using Subscriptions
 
-Let's use our handiwork.  Subscriptions are the way that components source data.  If fact, subscriptions are only ever used in components (don't be tempted to use them elsewhere).
- 
- Let's write a component to use our subscription.
+Only `components` use `scriptions`. They turn data into Hiccup, and subscriptions are how they source their input data.
 
+Let's write a `component`:
 ```
 (defn sexy-cars-view
-   []
-   (let [cars  (subscribe [:sexy-query])]    ;; cars acts like a ratom
+   []                                            ;; let's query for sexy cars
+   (let [cars  (subscribe [:sexy-query])]        ;; cars acts like a ratom
      (fn renderer
        [:div
         (XXXX)])))
 ```
 
+XXX stress that we must deref cars 
 XXX stress Form2 
 
 ## Not Very General 
@@ -96,7 +97,7 @@ These sorts of extraction
 
 XXX talk about reaction around the outside.  Subscription handlers are "wrapped" in a `reaction` so that changes to `app-db` flow through. 
 
-XXX Components use scriptions. They turn data into Hiccup, and subscriptions are how they source their input data.
+XXX 
 
 
 ## Writing A Subscription Handler
