@@ -122,19 +122,19 @@ Middleware to the rescue. We do this:
 
 When the re-frame router calls the registered handler for `:delete-handler` it will now be calling a handler (created by trim) which `wraps` our handler, and which gets rid of the first annoying element of the event vector, before it gives it our handlers. 
 
-Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `trim` is an adapter, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
+Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `trim` is adapter-creating, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
 
-But not all Middleware returns adaptors.
+But not all Middleware is adaptor creating.
 
 Before we move on, be aware that there's also this way to register: 
 ```Clojure
-(register-handler          ;; the normal, standard way 
+(register-handler          
    :delete-item
    trim                    ;; <== middleware here
    delete-handler)         ;; <== real handler here
 ```
 
-a 3-arity version of `register-handler` which takes the "wrapping" middleware as the 2nd parameter. 
+That's a 3-arity version of `register-handler` which takes the "wrapping" middleware as the 2nd parameter. 
 
 
 #### 4. Grasp Composition
