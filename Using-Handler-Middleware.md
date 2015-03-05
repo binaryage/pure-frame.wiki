@@ -1,4 +1,4 @@
-> This page has nothing to do with [ring middleware](https://github.com/ring-clojure). It is about re-frame middleware used in the client. It has nothing to do with servers handling requests.
+> This page has nothing to do with [ring middleware](https://github.com/ring-clojure). It has to do with re-frame's middleware used on the client side to wrap event handlers. It has nothing to do with servers handling requests.
 
 re-frame allows you to wrap `event handlers` in `Middleware`.
 
@@ -44,11 +44,11 @@ re-frame comes with free middleware:
  - __trim-v__:  a convenience. More readable handlers.
  - __after__: perform side effects, after a handler has run.  Report if the data in `app-db` matches a schema. 
 
-To use them:
+To use them, first require them:
 ```Clojure
 (ns my.core
   (:require
-    [re-frame.core :refer [pure undoable]])
+    [re-frame.core :refer [debug undoable]])
 ```
 
 #### 2. Realise Middleware Are Functions
@@ -71,7 +71,7 @@ Write a non-pure handler:
   (swap! @app-db dissoc key-to-delete))   ;; get rid of that key from `app-db`
 
 ;; and then register it
-(register-handler
+(re-frame.handlers/register-handler-base  ;; low-level registration (don't use it)
    :delete-item
    delete-handler-1)
 ``` 
@@ -85,11 +85,11 @@ Let's make the world right, and write a pure version:
   (dissoc db key-to-delete)) ;; presumably the return value is put back in the atom. Shrug.
 ```
 
-So much better. Easy to understand and test. But, now we have another problem.  We can't supply this piece of pure perfection to `register-handler` because it has the wrong calling convention. 
+So much better. Easy to understand and test. But, now we have another problem.  We can't supply this piece of pure perfection to `re-frame.handlers/register-handler-base` because it has the wrong calling convention. 
 
 Middleware to the rescue. We do this:
 ```Clojure
-(register-handler
+(re-frame.handlers/register-handler-base
    :delete-item
    (pure delete-handler-2))    ;; <== pure used here !!
 ```
@@ -108,13 +108,15 @@ Do you remember back in the day, when you thought OO was cool? So young and fool
 
 But not all Middleware returns adaptors.
 
-Before we move on, be aware that there is a 3-arity version of `register-handler`:
+Before we move on, be aware that there is a simple, easy way to register pure handlers:
 ```Clojure
-(register-handler
+(register-handler                 ;; the normal, standard way 
    :delete-item
     pure             ;; <== middleware here
    delete-handler-2) ;; <== handler here
 ```
+
+a 3-arity version of `register-handler`:
 
 
 #### 4. Grasp Composition
