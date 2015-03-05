@@ -174,6 +174,11 @@ Realise also that we believe in [`data` > `fucntions` > `macros`](https://www.yo
    delete-handler-2) ;; <== handler here
 ```
 
+`register-handler` will take the vector you supply, remove any nils (I'm looking at that `when` above) and `comp` the result for you.  By dealing in vectors, we are dealing with data.
+
+In fact,  `register-handler` will `flatten` the middleware before it does a `comp`, so you could even supply a vector like this:   `[trim [debug another]]`  and it would be `flatten`ed and `comp`ed. This is only useful when you are incrementally building up your middleware as data in the first place.
+
+
 #### 5. Middleware Factories 
 
 Sometimes you need to parameterise the actions of a Middleware. 
