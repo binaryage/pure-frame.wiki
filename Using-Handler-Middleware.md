@@ -34,7 +34,7 @@ Here is an `N` point plan to achieve Sandwich enlightenment:
 
 #### 1. Notice The Built In Middleware
 
-re-frame has built-in middleware: 
+re-frame comes with free middleware: 
 
  - __pure__:  allows you to write pure handlers. Important! 
  - __undoable__:  allows you to store the current value in `app-db`, so you can later undo!
