@@ -112,12 +112,12 @@ Middleware to the rescue. We do this:
   - you pass in a handler, and it returns a handler
 
 ```Clojure
-(trim delete-handler)      ;; returns a new handler (which wraps delete-handler)
+(trim delete-handler)      ;; returns a handler (which wraps delete-handler)
 ```
 
-`trim` is the bread wrapping around.  `delete-handler` is the ham. 
+`trim` is the bread wrapping around our `delete-handler` ham. 
 
-When the re-frame router calls the registered handler for `:delete-handler` it is calling a handler which `wraps` our handler, and which gets rid of the first annoying element of the event vector, before it gives it our handlers. 
+When the re-frame router calls the registered handler for `:delete-handler` it will now be calling a handler (created by trim) which `wraps` our handler, and which gets rid of the first annoying element of the event vector, before it gives it our handlers. 
 
 Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `trim` is an adapter, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
 
@@ -136,40 +136,38 @@ a 3-arity version of `register-handler` which takes the "wrapping" middleware as
 
 #### 4. Grasp Composition
 
-The nice thing about `Middleware` is that multiple of them can be composed into a multi-step pipeline. So easy too.
+The nice thing about `Middleware` is that multiple of them can be composed into a multi-step pipeline. 
 
 Each individual piece of `Middleware` can do one simple job, but multiple of them can be combined in myriad ways.
 
-In fact, shortly, by following a couple of rules, you'll be writing your own `Middleware` and adding it to pipelines. Some Logging Middleware, maybe.
-
 Middleware composes via `comp`
 ```Clojure
-(def undo-pure   (comp pure undoable))   ;; comp is given two middleware
+(def trim-debug   (comp trim debug))     ;; comp is given two middleware
 ```
 
-`undo-pure` is Middleware.  For the moment, forget that it is a pipeline of two Middleware. See it just as you saw `pure` by itself above.  We can do this:
+`trim-debug` is Middleware.  For the moment, forget that it is a pipeline of two Middleware. See it just as you saw `trim` by itself above.  We can do this:
 
 ```Clojure
 (register-handler
    :delete-item
-   (undo-pure delete-handler-2))    ;; <== used the same way we used "pure"
+   (trim-debug delete-handler))    ;; <== we're using it just like we used "trim"
 
 (register-handler
    :delete-item
-   undo-pure             ;;  3-arity allows middleware to be supplied 
+   trim-debug               ;;  3-arity allows middleware to be supplied 
    delete-handler-))   
 ```
 
-What does `undoable` do?  Well, it side effects. Prior to your handler being called, `undoable` will store the current value in `app-db` so that it can later be restored (via an undo). 
+What does `debug` do?  Well, it side effects and writes interesting stuff to the console. It is a wrapping which tells us what the ham has done. 
 
-`pure` was an adaptor. `undoable` side-effects. Both are middleware. And they compose via `comp`. 
+`trime` was an adaptor. `debug` side-effects. Both are middleware. And they compose via `comp`. 
 
 Realise also that we believe in [`data` > `fucntions` > `macros`](https://www.youtube.com/watch?v=3oQTSP4FngY&t=414) so you can supply a vector of middleware to the 3-arity version:
 
 ```Clojure
 (register-handler
    :delete-item
-    [pure undoable  (when blah? debug)]   ;; <== middleware as a vector (debug is middleware)
+    [trim  (when goog.DEBUG debug)]
    delete-handler-2) ;; <== handler here
 ```
 
@@ -177,40 +175,54 @@ Realise also that we believe in [`data` > `fucntions` > `macros`](https://www.yo
 
 Sometimes you need to parameterise the actions of a Middleware. 
 
-`pure` and `undo-able` are Middleware but so is this:  `(path [:some :path])`. Ohh, look parameters.
+`trime` and `debug` are Middleware but so is this:  `(path [:some :path])`. Oooohh look, parameters.
 
-`path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. It doesn't matter what it does for the moment.
+`path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. It you must know, it works a bit like `update-in` but that's not important right now. Just know it is factory function which produces middleware. 
 
-Usable like this:
+Use it like this: 
 ```Clojure
-(def middle-w   (comp (path [:some :path]) pure undoable))   ;; 3 step pipeline
+(def middle-w   (comp (path [:some :path]) trim debug))   ;; 3 step pipeline
 ```
 
 #### 6. Ordering 
 
-It turns out `pure` and `undoable` are independent of each other. Put them in any order. 
+It turns out `debug` is order dependent wrt to `trim`: 
 ```Clojure
-(comp  pure undoable)   <= same =>   (comp  undoable pure)
+(comp  debug trim)   <= not quite the same =>   (comp trim debug)
 ```
 
-But `path` is dependent on `pure` being "applied before" it in the pipeline. This is okay:
+`trim` does the same job in either position, but `debug` logs either the full event `[:delete-item 42]` or the trimmed event `[42]` depending on whether it comes before or after `trim` when the pipeline is run.
 
 ```Clojure
-(comp  (path [:some :path]) pure)      ;; correct: pure first, then path
+(comp trim debug)      ;;  debug logs the trimmed event vector
 ```
-But this is the wrong way around:
+
+The other way around:
 ```Clojure
-(comp  pure (path [:some :path]))       ;; fail: path first, then pure
+(comp  debug trim)       ;; debug logs the original, full event vector
 ```
 
-Wait what?  `path` appears AFTER (to the right of) `pure` in the version marked correct. Yes, true. But remember, `comp` applies its parameters right to left.
+When we use `comp` with middleware it is the middleware on the left which is executed first when the pipeline is run. 
 
+Wait, what?  Can that be right? Look at this: 
 ```Clojure
 ((comp count str inc) 99)      ;; right-to-left:  first inc, then str, then count
 ;; => 3
 ```
 
-Okay, so at this point, we understand how to __use them__! 
+So why am I tell you that the more left middleware will run first?  Why am I saying this:
+```
+(comp trim debug)    ;; debug runs first, then trim 
+```
+Well, I'm saying that because I'm talking about the "running" of the pipeline, not the building of the pipeline. 
+
+Yes, when the pipeline is being built by `comp`, `debug` is applied first, and that means it will be the closest bread wrapping that hamy handler.  And then `trim` will be the outside layer of bread again.  
+
+Which means ... when later it comes to time for us to eat this sandwich which bread do our teeth hit first?  The outside most bread wrapping. The last wrapping which was applied. The one left most in the comp.
+
+So at "pipeline use time" (sandwich eating time) it is the left most middleare that happens first, rather than "building pipeline time" (sandwhich making time) when it is the right most middlewhare which is put closest to the ham.  
+
+Confused.  Sure.  Mee too. Don't even try to work it out.  Just remember it.  The left-most middleware happens first when an event is being processed.
 
 That's about 90% of battle. 
 
