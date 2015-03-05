@@ -6,7 +6,7 @@ In response, we might wonder "What is Middleware?" and "Why do I need it"?
 
 ### Why Middleware?
 
-We want simple event handlers, right?  As simple as possible.  Middleware helps this goal.
+We want simple event handlers, right?  As simple as possible.  Middleware helps deliver this goal.
 
 Middleware can factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story promoted by re-frame.
 
@@ -36,10 +36,10 @@ Here is an `N` point plan to achieve Sandwich enlightenment:
 
 re-frame comes with free middleware: 
 
- - __pure__:  allows you to write pure handlers. This middleware is critical that it is automatically applied by `register-handler`. 
+ - __pure__:  allows you to write pure handlers. This middleware is so critical that it is automatically applied by `register-handler`. On the other hand, because it is automatically supplied, you can almost ignore it. 
  - __undoable__:  allows you to store away the current value in `app-db`, so you can later undo!
  - __enrich__:  this one gives us more derived data flowing.
- - __debug__: report each event as it is processed. Show [`clojure.data/diff`](https://clojuredocs.org/clojure.data/diff) reports.
+ - __debug__: report each event as it is processed. Shows incremental [`clojure.data/diff`](https://clojuredocs.org/clojure.data/diff) reports.
  - __path__:  a convenience. Simplifies our handlers.
  - __trim-v__:  a convenience. More readable handlers.
  - __after__: perform side effects, after a handler has run.  Report if the data in `app-db` matches a schema. 
@@ -48,7 +48,7 @@ To use them, first require them:
 ```Clojure
 (ns my.core
   (:require
-    [re-frame.core :refer [debug undoable]])
+    [re-frame.core :refer [debug undoable path]])
 ```
 
 #### 2. Realise Middleware Are Functions
@@ -58,65 +58,80 @@ They are functions which turn handlers, into handlers.
   (handler) -> handler
 ```
 
-You give one `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
+You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
 
 You could supply this returned handler to `register-handler` if you wanted to.  It looks like a handler, it quacks like a handler. Yep, its a regular handler. 
 
 #### 3. See An Example
 
-Write a non-pure handler:
-```Clojure
-(defn delete-handler-1
-  [app-db [_  key-to-delete]]             ;; non pure handler are given an atom 
-  (swap! @app-db dissoc key-to-delete))   ;; get rid of that key from `app-db`
+We'll start with a middleware called `trim` which is useful if you are offended by underscores. 
 
-;; and then register it
-(re-frame.handlers/register-handler-base  ;; low-level registration (don't use it)
-   :delete-item
-   delete-handler-1)
+Say our components need to do this kind of thing:
+```
+(dispatch [:delete-item 42])  
+```
+
+So, we write a handler:
+```clj
+(defn delete-handler
+  [db [_  key-to-delete]]   
+  (dissoc db key-to-delete))
+```
+
+Event handlers take two parameters:
+  - the current state of the database, called `db` above
+  - the event vector (given to dispatch) which you can see above is destructured: `[_ key-to-delete]`. It would be something like `[:delete-item 42]` and we want to ignore the first element, and pick up the second. Hence the underscore in the first place.
+
+and they return the new state of the database.
+
+We register this handler: 
+```clj
+(register-handler :delete-item  delete-handler)
 ``` 
 
-Hmm. It works, but dear oh dear, the side-effecty-ness!!  I feel dizzy and nauseous.
+Done. Working.
 
-Let's make the world right, and write a pure version:
-```Clojure
-(defn delete-handler-2
-  [db [_  key-to-delete]]    ;; db is not an atom, it is a value (the map inside the atom)
-  (dissoc db key-to-delete)) ;; presumably the return value is put back in the atom. Shrug.
+Except, remember we don't like underscores. Really don't like them. Just look at it there in the handler above, almost mocking us with its offensive lack of aesthetic beauty.
+
+We want to write our handler like this:
+```clj
+(defn delete-handler
+  [db  [key-to-delete]]      ;; bliss, not an underscore in sight
+  (dissoc db key-to-delete))
 ```
 
-So much better. Easy to understand and test. But, now we have another problem.  We can't supply this piece of pure perfection to `re-frame.handlers/register-handler-base` because it has the wrong calling convention. 
+But how?  The re-frame router calls handlers with the entire event vector and that means the 1st element is a bit useless, but there's no getting away from its existence. 
 
 Middleware to the rescue. We do this:
-```Clojure
-(re-frame.handlers/register-handler-base
-   :delete-item
-   (pure delete-handler-2))    ;; <== pure used here !!
+```clj
+(register-handler :delete-item (trim delete-handler))    ;; <== trim used here !!
 ```
 
-`pure` is Middleware, right?  Which means:
+`trim` is Middleware, right?  Which means:
   - it is a function
   - you pass in a handler, and it returns a handler
 
 ```Clojure
-(pure delete-handler-2)  ;; returns a new handler (which wraps delete-handler-2)
+(trim delete-handler)      ;; returns a new handler (which wraps delete-handler)
 ```
 
-`pure` is the bread wrapping around.  `delete-handler-2` is the ham. 
+`trim` is the bread wrapping around.  `delete-handler` is the ham. 
 
-Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `pure` is an adapter, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
+When the re-frame router calls the registered handler for `:delete-handler` it is calling a handler which `wraps` our handler, and which gets rid of the first annoying element of the event vector, before it gives it our handlers. 
+
+Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `trim` is an adapter, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
 
 But not all Middleware returns adaptors.
 
-Before we move on, be aware that there is a simple, easy way to register pure handlers:
+Before we move on, be aware that there's also this way to register: 
 ```Clojure
-(register-handler                 ;; the normal, standard way 
+(register-handler          ;; the normal, standard way 
    :delete-item
-    pure             ;; <== middleware here
-   delete-handler-2) ;; <== handler here
+   trim                    ;; <== middleware here
+   delete-handler)         ;; <== real handler here
 ```
 
-a 3-arity version of `register-handler`:
+a 3-arity version of `register-handler` which takes the "wrapping" middleware as the 2nd parameter. 
 
 
 #### 4. Grasp Composition
