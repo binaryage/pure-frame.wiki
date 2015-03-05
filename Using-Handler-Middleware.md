@@ -28,19 +28,20 @@ The name `Middleware` is misleading. It is the exact opposite of what it should 
 
 Think about it this way:  you have written a `handler`, which is like a piece of ham. And if you use a `Middleware`, it will be like bread either side of your ham, which makes the sandwich.  
 
-And if you have two pieces of Middleware, it is like you put another pair of bread slices around the sandwich. Middleware wraps around the outside. 
+And if you have two pieces of Middleware, it is like you put another pair of bread slices around the outside of the existing sandwich to make a sandwich of the sandwich. Now it is a very thick sandwich. Middleware wraps around the outside. 
 
-Here is an N point plan to achieve Sandwich enlightenment: 
+Here is an `N` point plan to achieve Sandwich enlightenment: 
 
-#### 1. Notice The Standard Middleware
+#### 1. Notice The Built In Middleware
 
-re-frame supplies you with some middleware out of the box: 
+re-frame has built-in middleware: 
 
  - pure:  allows you to write pure handlers. Important! 
  - undoable:  allows you to store the current value in `app-db`, so you can later undo!
- - validate:  this one gives us more derived data flowing.
+ - enrich:  this one gives us more derived data flowing.
  - path:  a convenience. Simplifies our handlers.
  - trim-v:  a convenience. More readable handlers.
+ - after: perform side effects, after a handler has run.  Report if the data in `app-db` matches a schema. 
 
 To use them:
 ```Clojure
