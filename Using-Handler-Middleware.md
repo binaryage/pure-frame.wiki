@@ -36,7 +36,7 @@ Here is an `N` point plan to achieve Sandwich enlightenment:
 
 re-frame comes with free middleware: 
 
- - __pure__:  allows you to write pure handlers. Important! 
+ - __pure__:  allows you to write pure handlers. This middleware is so important that it is automatically put in for you by `register-handler`! 
  - __undoable__:  allows you to store the current value in `app-db`, so you can later undo!
  - __enrich__:  this one gives us more derived data flowing.
  - __debug__: report each event as it is processed. Show [`clojure.data/diff`](https://clojuredocs.org/clojure.data/diff) reports.
