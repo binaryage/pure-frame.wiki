@@ -21,7 +21,7 @@ But here's the thing:  it won't return a real handler - it will return something
 
 This imposter handler will often modify the behavior of the original handler, or side-effect in some useful way. 
 
-## Template
+### Template
 
 Every Middleware function fits this template: 
 
@@ -123,7 +123,7 @@ But not always. A great many Middleware don't change `db`, `v` or the return at 
 
 A `Middleware Factory` is a function which returns Middleware. It provides a way of parameterizing the behavior of a Middleware. 
 
-## Template
+### Template
 
 Every `Middleware Factory` fits this template: 
 
