@@ -114,9 +114,9 @@ Here is an more sophisticated template:
 
 When Middleware does something in the BEFORE position, it is often altering `db` or `v`, ahead of passing them into `handler`.  `trim-v` was this kind of Middleware - it altered `v` before on-calling. 
 
-When Middleware does something in the AFTER position it is often modifying the value returned. 
+When Middleware does something in the AFTER position it is often modifying the value returned. The built in middleware called `enrich` is an example of this.
 
-But not always. A great many Middleware don't change `db`, `v` or the return at all, and instead they just need to be in the pipeline to produce a side effect, like logging. 
+But not always. A great many Middleware don't change `db`, `v` or the return at all, and instead they just need to be in the pipeline to produce a side effect, like `debug`. 
 
 
 ## Middleware Factories
@@ -139,5 +139,5 @@ Every `Middleware Factory` fits this template:
 
 Notice that our `imposter-handler` now closes over (and can use) `params`.  
 
-Look at `path` in:
+For an example look at `enrich` or `path` in:
 https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
