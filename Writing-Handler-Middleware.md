@@ -1,6 +1,6 @@
 > This page has nothing to do with [ring middleware](https://github.com/ring-clojure). It is about re-frame middleware used in the client. It has nothing to do with servers handling requests.
 
-> This page relates to v0.2.0 ... currently in the develop branch, about to be released.
+> This documentation relates to v0.2.0 ... currently in the develop branch, about to be released.
 
 <br/>
 
@@ -117,39 +117,6 @@ When Middleware does something in the BEFORE position, it is often altering `db`
 When Middleware does something in the AFTER position it is often modifying the value returned. 
 
 But not always. A great many Middleware don't change `db`, `v` or the return at all, and instead they just need to be in the pipeline to produce a side effect, like logging. 
-
-### A Pure Handler
-
-Okay, now we get interesting. 
-
-By default, the re-frame `router` will pass `app-db` as the first handler parameter. But that's an atom.  If, in our handler, we we start using `reset!` and `swap!` on this atom, we'll be writing functions which side-effect. That's ugly. We want to write pure functions. 
-
-We'd like to write pure functions which take a `map` (the value **in** the atom) and then return a modified `map` to be put back into the atom.
-
-```
-(defn my-pure-handler
-  [m v]               ;;   <-- in first position, 'm' is a map, not an atom
-  (assoc m :driven :snow))   ;; returns an updated version of 'm'
-```
-
-But how do we `register` such a "pure" handler?  The answer is that we have to wrap the handler in the right Middleware called `pure`. 
-```
-(register-handler 
-   :white-event
-   (pure my-pure-handler)   ;; <--- pure is middleware which 'adapts' my-pure-handler
-```
-
-This `pure` middleware is surprisingly easy to write:
-```
-(defn pure 
-  [handler]
-  (fn new-handler
-    [app-db event-vec]
-    (reset! app-db (handler @app-db event-vec)))
-```
-
-For a more complete version, look for `pure` in:
-https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
 
 
 ## Middleware Factories
