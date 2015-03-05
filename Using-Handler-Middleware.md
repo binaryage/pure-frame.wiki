@@ -39,6 +39,7 @@ re-frame comes with free middleware:
  - __pure__:  allows you to write pure handlers. Important! 
  - __undoable__:  allows you to store the current value in `app-db`, so you can later undo!
  - __enrich__:  this one gives us more derived data flowing.
+ - __debug__: report each event as it is processed. Show [`clojure.data/diff`](https://clojuredocs.org/clojure.data/diff) reports.
  - __path__:  a convenience. Simplifies our handlers.
  - __trim-v__:  a convenience. More readable handlers.
  - __after__: perform side effects, after a handler has run.  Report if the data in `app-db` matches a schema. 
