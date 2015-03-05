@@ -47,7 +47,7 @@ re-frame comes with free middleware:
  - __trim-v__:  a convenience. More readable handlers.
  - __after__: perform side effects, after a handler has run.  Eg: use it to report if the data in `app-db` matches a schema. 
 
-To use them, first require them:
+To use them, require them like this:
 ```Clojure
 (ns my.core
   (:require
