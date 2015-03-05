@@ -67,7 +67,7 @@ You could supply this returned handler to `register-handler` if you wanted to.  
 
 #### 3. See An Example
 
-We'll start with a middleware called `trim` which is useful if you are offended by underscores. 
+We'll start with a middleware called `trim` which is useful if you are easily offended by underscores. 
 
 Say our components need to do this kind of thing:
 ```
