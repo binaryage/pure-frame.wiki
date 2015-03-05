@@ -121,7 +121,9 @@ But not always. A great many Middleware don't change `db`, `v` or the return at 
 
 ## Middleware Factories
 
-A `Middleware Factory` is a function which returns Middleware. It provides a way of parameterizing the behavior of a Middleware. 
+A `Middleware Factory` is a function which returns Middleware. 
+
+Middleware factories always take a parameter which is used to parameterise the behavior of a Middleware returned. 
 
 ### Template
 
@@ -137,7 +139,7 @@ Every `Middleware Factory` fits this template:
        ... something in here)))  ;; <--- what happens in here ??
 ```
 
-Notice that our `imposter-handler` now closes over (and can use) `params`.  
+Notice that our `imposter-handler` now closes over (and can use) `params` given when the middleare factory is called. 
 
 For an example look at `enrich` or `path` in:
 https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
