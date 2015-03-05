@@ -45,7 +45,7 @@ re-frame comes with free middleware:
  - __debug__: report each event as it is processed. Shows incremental [`clojure.data/diff`](https://clojuredocs.org/clojure.data/diff) reports.
  - __path__:  a convenience. Simplifies our handlers.
  - __trim-v__:  a convenience. More readable handlers.
- - __after__: perform side effects, after a handler has run.  Report if the data in `app-db` matches a schema. 
+ - __after__: perform side effects, after a handler has run.  Eg: use it to report if the data in `app-db` matches a schema. 
 
 To use them, first require them:
 ```Clojure
