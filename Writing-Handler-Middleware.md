@@ -91,7 +91,7 @@ Any handler "wrapped" in `trim-v` will have this slightly neater look:
 
 ```
 (defn my-handler
-   [db [param1 param2]  ;; there's no ugly '_' before param1 
+   [db [param1 param2]]  ;; there's no ugly '_' before param1 
    ...)
 ```
 
