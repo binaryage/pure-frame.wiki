@@ -60,6 +60,6 @@ The GET success handler:
         (assoc :data (js->clj response))))  ;; fairly lame processing
 ```
 
-A normal handler would have more complex processing of the response. But we're just sketching here, so we've left is easy.
+A normal handler would have more complex processing of the response. But we're just sketching here, so we've left it easy.
 
 There'd also need to be a handler for the GET `:bad-response` too.  Left as an exercise.
