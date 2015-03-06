@@ -66,7 +66,7 @@ That will require:
 Only event handlers can change `app-db`. Those are the rules!! Even initial values must be put in via an event handler. 
 
 Here's an event handler for that purpose:
-```
+```Clojure
 (register-pure-handler
    :initialise-db             ;; usage: (dispatch [:initialise-db])
    (fn 
@@ -77,7 +77,7 @@ Here's an event handler for that purpose:
 
 We'll need a `dispatch` `:initialise-db` to get that event handler executed. `main` seems like the natural place: 
 
-```
+```Clojure
 (defn ^:export main
   []
   (dispatch [:initialise-db])   ;;  <--- this is new 
@@ -134,7 +134,7 @@ This pattern scales up easily.
 For example, imagine a more complicated scenario in which your app is not fully initialised until 2 backend services supply data.
 
 Your `main` might look like this:
-```
+```Clojure
 (defn ^:export main     ;; call this to bootstrap your app
   []
   (dispatch [:initialise-db])           ;; basics
@@ -145,7 +145,7 @@ Your `main` might look like this:
 ```
 
 Your `:initialised?` test then becomes more like this sketch: 
-```
+```Clojure
 (register-sub
   :initialised?          ;; usage (subscribe [:initialised?])
   (fn  [db]
@@ -161,7 +161,7 @@ This assumes boolean flags are set in `app-db` when data was loaded from these s
 Remember those `dispatch` we did in `main` to request the data.  What would the handlers looks like?
 
 They would have to kick off an HTTP GET to get that json from the server, right?
-```
+```Clojure
 (register-pure-handler
   :load-from-service-1
   (fn
@@ -174,7 +174,7 @@ They would have to kick off an HTTP GET to get that json from the server, right?
 ```
 
 Now we write the handlers for GET success and failure: 
-```
+```Clojure
 (register-pure-handler            ;; when the GET succeeds 
   :process-service-1-response    
   (fn
