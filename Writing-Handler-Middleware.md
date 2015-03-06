@@ -139,7 +139,7 @@ Every `Middleware Factory` fits this template:
        ... something in here)))  ;; <--- what happens in here ??
 ```
 
-Notice that our `imposter-handler` now closes over (and can use) `params` given when the middleare factory is called. 
+Notice that our `imposter-handler` now closes over (and can use) `params` given when the middleware factory is called. 
 
 For an example look at `enrich` or `path` in:
 https://github.com/Day8/re-frame/blob/master/src/re_frame/middleware.cljs
