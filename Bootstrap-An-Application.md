@@ -14,7 +14,7 @@ Point 3 is the interesting bit and will be the main focus of this page, but let'
 Generally, there's nothing to do because this happens automatically at (js) script load time, because you declared and registered your handlers like this:
 
 ```Clojure
-(register-pure-handler           ;; handler will be registered automatically
+(register-handler           ;; handler will be registered automatically
     :some-id
     (fn [db v]  
          .. do some state change based on db and v)
@@ -67,7 +67,7 @@ Only event handlers can change `app-db`. Those are the rules!! Even initial valu
 
 Here's an event handler for that purpose:
 ```Clojure
-(register-pure-handler
+(register-handler
    :initialise-db             ;; usage: (dispatch [:initialise-db])
    (fn 
      [_ _]                   ;; Ignore both params (db and v). 
@@ -162,7 +162,7 @@ Remember those `dispatch` we did in `main` to request the data.  What would the 
 
 They would have to kick off an HTTP GET to get that json from the server, right?
 ```Clojure
-(register-pure-handler
+(register-handler
   :load-from-service-1
   (fn
     [db _]
@@ -175,7 +175,7 @@ They would have to kick off an HTTP GET to get that json from the server, right?
 
 Now we write the handlers for GET success and failure: 
 ```Clojure
-(register-pure-handler            ;; when the GET succeeds 
+(register-handler            ;; when the GET succeeds 
   :process-service-1-response    
   (fn
     [db [_ response]]
