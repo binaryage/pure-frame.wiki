@@ -185,7 +185,7 @@ Sometimes you need to parameterise the actions of a Middleware.
 
 `trime` and `debug` are Middleware but so is this:  `(path [:some :path])`. Oooohh look, parameters.
 
-`path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. It you must know, it works a bit like `update-in` but that's not important right now. Just know it is factory function which produces middleware. 
+`path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. If you must know, it works a bit like `update-in` but that's not important right now. Just know it is factory function which produces middleware. 
 
 Use it like this: 
 ```Clojure
