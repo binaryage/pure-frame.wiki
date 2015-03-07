@@ -91,7 +91,7 @@ Our query is embarrassingly limited.  Only sexy cars!  What if we wanted "value"
 We'd prefer our query to be more like:
   `select * from options where status=%1`   where %1  is some argument.
 
-To we need a parameterised version: 
+So we need a parameterised version: 
 ```
 (defn cars-query-handler                 ;;   
   [ratom [_ status]]                     ;;  <--- one parameter
@@ -116,13 +116,13 @@ Use it in a component:
 
 Before it was:  `(subscribe [:sexy-query])`
 
-Now it is `(subscribe [:cars-query "sexy"]).  Notice how the query now has a "sexy" parameter.
+Now it is `(subscribe [:cars-query "sexy"])`.  Notice how the query now has a "sexy" parameter.
 
 ## Another Example 
 
 Here's another handler which does no computation. It is more of an accessor:
 ```
-(defn query-path-a-b
+(defn get-a-b
   [ratom _]                    ;; given app-db
   (get-in @ratom [:a :b]))     ;; reach down into the app and get 
 ```
@@ -130,7 +130,7 @@ Here's another handler which does no computation. It is more of an accessor:
 ```
 (def ratom (atom  {:a  {:b 42}}))
 
-(query-path-a-b ratom)
+(get-a-b ratom)
 ;; => 42
 ```
 It extracts values, at depth, from our map. 
@@ -150,25 +150,27 @@ Because these sorts of extraction tend to be fairly common, let's write a helper
 
 So `from` is a pipeline of `deref` and a `get-in`. Two standard library functions. 
 
+That `deref` is there, because this `from` expects it's parameter to an atom of some kind. 
+
 See it in action:
 ```
 ;; create a new function
-(def extract-a-b  (from [:a :b]))
+(def get-a-b  (from [:a :b]))
 
 ;; we'll need a demo atom 
 (def  ratom  (reagent/atom {:a {:b 42}}))
 
 ;; call our new function
-(extract-a-b  ratom)
+(get-a-b  ratom)
 ;; =>  42
 
 ;; if I didn't use "from", I could have written it longhand like this:
-(defn extract-a-b
-  [db _]
-  (get-in [:a :b] @db))
+(defn get-a-b
+  [ratom _]
+  (get-in [:a :b] @ratom))
 ```
 
-So `from` is a way of creating a functions which extract values from ratoms.
+So `from` is a way of creating a functions which, given a path, extract values from ratoms.
 
 I can use it to register simple "accessor" subscription handlers:
 ```
