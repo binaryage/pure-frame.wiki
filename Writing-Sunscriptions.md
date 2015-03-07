@@ -190,7 +190,7 @@ For a computation to be reactive, it has to recalculate when `app-db` changes.  
 So shouldn't we be writing our subscription handlers like this: 
 ```
 (defn query-path-a-b
-  [ratom]                    
+  [ratom _]                    
   (reaction (get-in @ratom [:a :b])))    ;; <-- wrapped in a reaction !!!
 ```
 
@@ -225,4 +225,20 @@ XXX talk about reaction around the outside.  Subscription handlers are "wrapped"
 XXX 
 
 
-## Writing A Subscription Handler
+## The new 3-arity form 
+
+```
+(register-sub 
+    :id 
+    [XXXXX]
+    (fn [XXXX] 
+      ))
+```
+
+```
+
+```
+```
+(reagent.ratom/make-reaction (call-with-app-db f)
+```
+
