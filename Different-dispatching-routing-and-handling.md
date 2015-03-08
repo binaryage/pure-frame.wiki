@@ -6,7 +6,7 @@ The re-frame pattern doesn't make these choices (it can be implemented in a vari
 
 ## Not For Everyone
 
-But that doesn't suit everyone. In some cases: 
+But these choices won't suit everyone. In some cases: 
   - I want to dispatch maps, not vectors
   - I'd like certain handlers to see all events. 
   - I'd like to register multiple handlers for the one event.
