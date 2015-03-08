@@ -138,9 +138,9 @@ Sketch:
 
   Use this dispatcher in all components. No hint of the fact they all go to one place.
 
-1. In this single handler for `:there-can-be-only-one`, you can do whatever you want in the way of further routing. Based on whatever alternative registration schemes you also implemented. 
+1. In this single handler for `:there-can-be-only-one`, you can do whatever you want in the way of further routing based on whatever alternative registration schemes you also implemented. 
 
-If you go this way, you'll be using very little of re-frame.  The dispatch might looks similar, but the routing and registering is done in whatever advanced/complicated way you need.  But you do it by plugging into re-frame, rather than replacing it. 
+If you go this way, you'll be using very little of re-frame.  The dispatch might looks similar, but the routing and registering is done in whatever advanced/complicated way you need.  But you do it by plugging into re-frame, and building on top of it, rather than replacing it outright. 
 
 In the future, we might try to figure out how to do a "real" plugins API.  The above is as good as we've got for the moment. 
 
