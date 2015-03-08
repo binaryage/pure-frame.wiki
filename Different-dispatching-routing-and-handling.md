@@ -1,6 +1,8 @@
 re-frame's reference implementation makes choices in the area of event dispatching/routing and handling. 
 
-The re-frame pattern doesn't make these choices (it can be implemented in a variety of ways), but the reference implementation does. Choices like:
+Just to be clear: the re-frame pattern doesn't make these choices (it can be implemented in a variety of ways), but the reference implementation does. 
+
+Choices like:
   1. dispatch sends a vector  (not a map)
   2. you can only register one handler per event 
 
@@ -16,7 +18,7 @@ On the surface, it seems impossible for the reference implementation to handle a
 
 Not so fast. It turns out that the reference implementation is a more flexible base than you might realise initially. You can build on top of it, even to the point of virtually replacing it. 
 
-In fact, I can imagine a future time in which different approaches are implemented as pluggable layers on top of the reference implementation. 
+In fact, I can imagine a future in a few different approaches are implemented as pluggable layers on top of the reference implementation. 
 
 ## Dispatching Maps
 
@@ -26,12 +28,12 @@ Perhaps you'd like a key in the dispatched map to hold the event-id (not the fir
 
 So, instead of doing this:
 ```clj
-(dispatch [:something [ 1 2 3 4]])
+(dispatch [:something [ 1 2 3 4]])     ;; event is identified by 1st element of vector
 ```
 
 you'd perhaps like to do this:
 ```clj
-(dispatch   {:event-id :something :values [ 1 2 3 4]})    ;; dispatch a map
+(dispatch {:event-id :something :values [ 1 2 3 4]})    ;; dispatch a map, with key :event-id
 ```
 
 There are a few ways to make this happen using what re-frame supplies out of the box. 
@@ -49,7 +51,7 @@ Then use it:
 (dispatch2   {:event-id  :something :values [ 1 2 3 4]})   ;; dispatch a map !!
 ```
 
-Wait on, that's clearly cheating you say.  To which, I'd shrug in a charming mediterranean way and move on to showing you the implementation of the handler: 
+Wait on, that's clearly cheating you say.  To which I'd shrug in a charming mediterranean way, and move on to showing you the implementation of the handler: 
 ```clj
 (register-handler
    :something
@@ -69,14 +71,14 @@ Whenever an event is dispatched I want two handlers to be called:
 Turns out we can do that. 
 
 Again, lets use our own variation on dispatch:
-```
+```clj
 (defn dispatch3
   [event-v]
   (dispatch (cons :must-see event-v)))   ;; add a new event-id to the front
 ```
 
 Use it like this
-```
+```clj
 (dispatch3 [:something 10 20])
 ```
 
@@ -97,6 +99,26 @@ And then:
       ;; now do somestuff
       db)     ;; always return the new state of the database
 ```
+
+I know, I know. Outrageous, right?  Want to play some cards?  For money?
+
+
+## Pattern Matching Handlers
+
+I'd like to register handlers for a "pattern", not an event-id:
+
+```
+(register-handler
+    [STAR :something]   ;; STAR in the sense of a regex STAR
+    (fn  [db v]
+       .... ))
+```
+
+
+
+## I want To Unsubscribe Handlers
+
+Ohh.  Now I've met my match.  Unsubscribe.  Can't figure out a way to do that.  
 
 
 
