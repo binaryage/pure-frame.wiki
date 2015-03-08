@@ -5,6 +5,7 @@ Just to be clear: the re-frame pattern doesn't make these choices (it can be imp
 Choices like:
   1. dispatch sends a vector  (not a map)
   2. you can only register one handler per event 
+  3. you can't unregister handlers
 
 ## Not For Everyone
 
