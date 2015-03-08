@@ -18,7 +18,7 @@ On the surface, it seems impossible for the reference implementation to handle a
 
 Not so fast. It turns out that the reference implementation is a more flexible base than you might realise initially. You can build on top of it, even to the point of virtually replacing it. 
 
-In fact, I can imagine a future in a few different approaches are implemented as pluggable layers on top of the reference implementation. 
+In fact, I can imagine a future where a few different approaches are implemented as pluggable layers on top of the reference implementation. 
 
 ## Dispatching Maps
 
