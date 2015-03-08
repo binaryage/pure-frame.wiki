@@ -11,7 +11,7 @@ Choices like:
 
 But these choices won't suit everyone. 
 
-In some cases you want: 
+In some cases, you might want: 
   - to dispatch maps, not vectors
   - to have certain handlers see all events. 
   - to register multiple handlers for the one event.
