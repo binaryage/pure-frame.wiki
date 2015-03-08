@@ -4,6 +4,8 @@ The re-frame pattern doesn't make these choices (it can be implemented in a vari
   1. dispatch sends a vector  (not a map)
   2. you can only register one handler per event 
 
+## Not For Everyone
+
 But that doesn't suit everyone. In some cases: 
   - I want to dispatch maps, not vectors
   - I'd like certain handlers to see all events. 
