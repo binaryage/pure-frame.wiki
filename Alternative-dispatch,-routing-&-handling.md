@@ -106,17 +106,17 @@ I know, I know. Outrageous, right?  Want to play some cards?  For money?
 BTW, you might also be able to do this by putting a piece of middleware on every handler, and having it do the necessary processing before the real handler gets to work.  Middleware is flexible stuff.
 
 
-## Pattern Matching Handlers
+## Some Crazy Hard Requirement
 
-Instead of registering handlers for a specific event-id, I'd like to register handlers for a "pattern".  Think regex pattern.  And if the dispatched event is matched by the pattern, then my handler should be invoked. 
+Instead of registering handlers for a specific event-id, I'd like to register handlers for a "pattern".  Think regex pattern.  And if a dispatched event matches any handler's registered pattern, then that handler should be invoked.  And also handlers have a priority. 
 
 Now, it doesn't matter how wild the schema is, just imagine it can't be done in re-frame.  No chance. 
 
 Here's how we plug in a new router. 
 
-1. register a single handler with re-frame. 
+1. register a single handler with re-frame. Just one.
 
-1. All events are dispatched to that handler 
+1. Create and use a dispatcher which sends all events to that one handler. 
 
    ```clj
      (defn my-dispatch
@@ -124,5 +124,10 @@ Here's how we plug in a new router.
       (dispatch (cons :only-one event-v)))   ;; prepend an event-id
    ```
 
-1. In this single handler for `:only-one` you can put in whatever routing system you want, based on whatever alternative registration schemes you devise. 
+  The dispatches will look normal.  No hint of the fact they all go to one place.
+
+1. In this single handler for `:only-one` you can now plugin whatever routing system you want, based on whatever alternative registration schemes you devise. 
+
+So this is at the other end of the spectrum to the techniques highlighted above.  This is where you are using as little of re-frame as possible.  The dispatch process looks similar, but the routing and registering is done in whatever advanced way you need.  But you do it by plugging in the routing to a handler. 
+
 
