@@ -34,22 +34,22 @@ you'd perhaps like to do this:
 (dispatch   {:event-id :something :values [ 1 2 3 4]})    ;; dispatch a map
 ```
 
-There are a few ways to make this happen using what re-frame supplies. 
+There are a few ways to make this happen using what re-frame supplies out of the box. 
 
-First, write our own dispatch like this:
+First, write an alternative dispatch like this:
 
 ```clj
 (defn dispatch2
    [m]
-   (dispatch [(:event-id m) m]))
+   (dispatch [(:event-id m) m]))    ;; uses re-frame's dispatch
 ```
 
 Then use it:
 ```
-(dispatch2   {:event-id  :something :values [ 1 2 3 4]})
+(dispatch2   {:event-id  :something :values [ 1 2 3 4]})   ;; dispatch a map !!
 ```
 
-Wait on, that's clearly cheating you say.  To which, I'd shrug in a mediterranean way and move on to showing you the implementation of the handler: 
+Wait on, that's clearly cheating you say.  To which, I'd shrug in a charming mediterranean way and move on to showing you the implementation of the handler: 
 ```clj
 (register-handler
    :something
@@ -88,32 +88,15 @@ which we can see will actually end up as
 And then:
 ```
 (register-handler 
-   :must-see         ;; i must see every event
+   :must-see         ;; I must see every event  !!!
    (fn [db v]
-      ;; dispatch to the real handler, by getting rid of the leading :must-see
-      ;; this is async ... handler will be called after this handler returns
-      (dispatch (vec (rest v)))   ;; 
-      .... do important stuff
+      ;; dispatch to the 2nd handler, by getting rid of the leading :must-see
+      ;; is async ... next handler called after this handler returns
+      (dispatch (vec (rest v)))    ;; using rest - get rid of :must-see
+
+      ;; now do somestuff
       db)     ;; always return the new state of the database
 ```
-
-
-**or**
-
-```
-(defn dispatch2
-   [m]
-   [:my-router  m])   ;; all your events will end up going to the one handler
-```
-
-And then 
-```
-(register-handler 
-   :my-router 
-   (fn [db [_ m]]
-      (dispatch  [(:event-id m) m])
-```
- 
 
 
 
