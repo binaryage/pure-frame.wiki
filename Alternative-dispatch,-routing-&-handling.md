@@ -19,9 +19,11 @@ In some cases, you might want:
 
 On the surface, it seems impossible for the reference implementation to handle any of this.  
 
-Not so fast. The reference implementation is a more flexible base than you might realise initially. You can build on top of it. And if it really can't do what you want, you can virtually replace it. 
+Not so fast. The reference implementation is a more flexible base than you might realise initially. You can build on top of it and, if it really can't do what you want, you can insert your own routing method. 
 
 In fact, I can imagine a future in which a few different approaches are implemented as pluggable layers on top of the reference implementation. 
+
+Which is not to say you won't just fork and do your own thing.  All good. But, before you do, be aware that there is more flexibility in re-frame's base implementation than you might imagine.
 
 ## Dispatching Maps
 
