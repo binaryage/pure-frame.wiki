@@ -25,11 +25,13 @@ In fact, I can imagine a future in which a few different approaches are implemen
 
 Which is not to say you won't just fork and do your own thing.  All good. But, before you do, be aware that there is more flexibility in re-frame's base implementation than you might imagine.
 
+Here's some examples ...
+
 ## Dispatching Maps
 
-Imagine the case where you want to dispatch maps, not vectors.  
+You want to dispatch maps, not vectors.  
 
-A key in the dispatched map will hold the event-id (not the first element of the vector as happens in the reference implementation). 
+In dispatched maps, a key `:event-id` identifies the handler. (Not the first element of the vector as happens in the reference implementation). 
 
 So, instead of doing this:
 ```clj
@@ -37,22 +39,22 @@ So, instead of doing this:
 (dispatch [:something [ 1 2 3 4]])    
 ```
 
-you'd perhaps like to do this:
+you'd prefer to do this:
 ```clj
 ;; dispatch a map, with key :event-id which identifies the event
 (dispatch {:event-id :something :values [ 1 2 3 4]}) 
 ```
 
-There are a few ways to make this happen using what re-frame supplies out of the box. 
+Here's a sketch for how to do it using base reframe ... 
 
-First, write an alternative dispatch like this:
+First, write an alternative dispatch:
 ```clj
 (defn my-dispatch
    [m]
    (dispatch [(:event-id m) m]))    ;; uses re-frame's dispatch
 ```
 
-Then use it:
+Make all your components use it (instead of the standard `dispatch`):
 ```
 (my-dispatch  {:event-id  :something :values [ 1 2 3 4]})  ;; dispatch a map!
 ```
@@ -71,7 +73,7 @@ That handler gets easy access to the map `m`. Works for me.
 ## A "See All" Handler
 
 Whenever an event is dispatched I want two handlers to be called:
-  1. a special "see everything handler"
+  1. a special "I see everything" handler
   2. the handler which is specific to the event
 
 Turns out we can do that. 
@@ -89,7 +91,7 @@ Use it like this
 (my-dispatch  [:something 10 20])
 ```
 
-which we can see will actually end up as:
+which will actually end up as:
 ```
 (dispatch [:must-see :something 10 20])   ;; :must-see is on the front
 ```
@@ -114,25 +116,31 @@ BTW, you might also be able to do this by putting a piece of middleware on every
 
 ## Some Crazy Hard Requirement
 
-Instead of registering handlers for a specific event-id, I'd like to register handlers for a "pattern".  Think regex pattern.  And if a dispatched event matches any handler's registered pattern, then that handler should be invoked.  And also handlers have a priority. 
+What happens if the routing requirement is just too different? For example ... 
 
-Now, it doesn't matter how wild the schema is, just imagine it can't be done in re-frame.  No chance. 
+> Instead of registering handlers for a specific event-id, I'd like to register handlers for a "regex-like pattern".  And if a dispatched event is matched by any handler's registered pattern, then that handler should be invoked.  And also handlers have a priority, to control ordering ... etc, etc. 
 
-Here's how we plug in a new router. 
+There's no way to do that in base re-frame.  The registration would be different, the routing is different. You are going to have to write them. 
+
+But we can kinda plug this alternative router and registration into the base re-frame approach, adding a layer on top. 
+
+Sketch:
 
 1. register a single handler with re-frame. Just one.
 
-1. Create and use a dispatcher which sends all events to that one handler. 
+1. Create a dispatcher which sends all events to that one handler. 
 
    ```clj
      (defn my-dispatch
       [event-v]
-      (dispatch (cons :only-one event-v)))   ;; prepend an event-id
+      (dispatch (cons :there-can-be-only-one event-v)))   ;; prepend an event-id
    ```
 
-  The dispatches will look normal.  No hint of the fact they all go to one place.
+  Use this dispatcher in all components. No hint of the fact they all go to one place.
 
-1. In this single handler for `:only-one` you can now plugin whatever routing you want, based on whatever alternative registration schemes you devise. 
+1. In this single handler for `:there-can-be-only-one`, you can do whatever you want in the way of further routing. Based on whatever alternative registration schemes you also implemented. 
 
-So this is at the other end of the spectrum to the techniques highlighted above.  This is where you are using as little of re-frame as possible.  The dispatch process looks similar, but the routing and registering is done in whatever advanced/complicated way you need.  But you do it by plugging in the routing to a handler. 
+If you go this way, you'll be using very little of re-frame.  The dispatch might looks similar, but the routing and registering is done in whatever advanced/complicated way you need.  But you do it by plugging into re-frame, rather than replacing it. 
+
+In the future, we might try to figure out how to do a "real" plugins API.  The above is as good as we've got for the moment. 
 
