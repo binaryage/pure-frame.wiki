@@ -30,12 +30,14 @@ A key in the dispatched map will hold the event-id (not the first element of the
 
 So, instead of doing this:
 ```clj
-(dispatch [:something [ 1 2 3 4]])     ;; event is identified by 1st element of vector
+;; event is identified by 1st element of vector
+(dispatch [:something [ 1 2 3 4]])    
 ```
 
 you'd perhaps like to do this:
 ```clj
-(dispatch {:event-id :something :values [ 1 2 3 4]}) ;; dispatch a map, with key :event-id
+;; dispatch a map, with key :event-id which identifies the event
+(dispatch {:event-id :something :values [ 1 2 3 4]}) 
 ```
 
 There are a few ways to make this happen using what re-frame supplies out of the box. 
@@ -61,7 +63,7 @@ Wait on, that's clearly cheating you say.  To which I'd shrug in a charming medi
       ... use the map m in here))
 ```
 
-Works for me. 
+That handler gets easy access to the map `m`. Works for me. 
 
 ## A "See All" Handler
 
@@ -75,7 +77,8 @@ Again, let's use a variation on dispatch:
 ```clj
 (defn my-dispatch
   [event-v]
-  (dispatch (cons :must-see event-v)))   ;; prepend an event-id
+  ;; dispatch but first prepend an event-id
+  (dispatch (cons :must-see event-v)))   
 ```
 
 Use it like this
@@ -85,13 +88,13 @@ Use it like this
 
 which we can see will actually end up as:
 ```
-(dispatch [:must-see :something 10 20])  ;; :must-see is on the front
+(dispatch [:must-see :something 10 20])   ;; :must-see is on the front
 ```
 
 And then:
 ```
 (register-handler 
-   :must-see         ;; I must see every event  !!!
+   :must-see         ;; This handler sees every event!! 
    (fn [db v]
       ;; dispatch to the 2nd handler, by getting rid of the leading :must-see
       ;; is async ... next handler called after this handler returns
@@ -126,8 +129,7 @@ Here's how we plug in a new router.
 
   The dispatches will look normal.  No hint of the fact they all go to one place.
 
-1. In this single handler for `:only-one` you can now plugin whatever routing system you want, based on whatever alternative registration schemes you devise. 
+1. In this single handler for `:only-one` you can now plugin whatever routing you want, based on whatever alternative registration schemes you devise. 
 
-So this is at the other end of the spectrum to the techniques highlighted above.  This is where you are using as little of re-frame as possible.  The dispatch process looks similar, but the routing and registering is done in whatever advanced way you need.  But you do it by plugging in the routing to a handler. 
-
+So this is at the other end of the spectrum to the techniques highlighted above.  This is where you are using as little of re-frame as possible.  The dispatch process looks similar, but the routing and registering is done in whatever advanced/complicated way you need.  But you do it by plugging in the routing to a handler. 
 
