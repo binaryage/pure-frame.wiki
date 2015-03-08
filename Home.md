@@ -12,6 +12,7 @@
   - [[Bootstrap An Application]]
   - Debugging
   - Testing
+  - [[Alternative dispatch, routing & handling]]
 
 
 #### Reagent Tutorials
