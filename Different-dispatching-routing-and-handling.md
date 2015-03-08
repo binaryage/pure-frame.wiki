@@ -33,25 +33,24 @@ So, instead of doing this:
 
 you'd perhaps like to do this:
 ```clj
-(dispatch {:event-id :something :values [ 1 2 3 4]})    ;; dispatch a map, with key :event-id
+(dispatch {:event-id :something :values [ 1 2 3 4]}) ;; dispatch a map, with key :event-id
 ```
 
 There are a few ways to make this happen using what re-frame supplies out of the box. 
 
 First, write an alternative dispatch like this:
-
 ```clj
-(defn dispatch2
+(defn my-dispatch
    [m]
    (dispatch [(:event-id m) m]))    ;; uses re-frame's dispatch
 ```
 
 Then use it:
 ```
-(dispatch2   {:event-id  :something :values [ 1 2 3 4]})   ;; dispatch a map !!
+(my-dispatch  {:event-id  :something :values [ 1 2 3 4]})  ;; dispatch a map!
 ```
 
-Wait on, that's clearly cheating you say.  To which I'd shrug in a charming mediterranean way, and move on to showing you the implementation of the handler: 
+Wait on, that's clearly cheating you say.  To which I'd shrug in a charming mediterranean way and move on to showing you the implementation of the handler: 
 ```clj
 (register-handler
    :something
@@ -70,21 +69,21 @@ Whenever an event is dispatched I want two handlers to be called:
 
 Turns out we can do that. 
 
-Again, lets use our own variation on dispatch:
+Again, let's use a variation on dispatch:
 ```clj
-(defn dispatch3
+(defn my-dispatch
   [event-v]
-  (dispatch (cons :must-see event-v)))   ;; add a new event-id to the front
+  (dispatch (cons :must-see event-v)))   ;; prepend an event-id
 ```
 
 Use it like this
 ```clj
-(dispatch3 [:something 10 20])
+(my-dispatch  [:something 10 20])
 ```
 
-which we can see will actually end up as 
+which we can see will actually end up as:
 ```
-(dispatch [:must-see :something 10 20])    ;; :must-see is now on the front
+(dispatch [:must-see :something 10 20])  ;; :must-see is on the front
 ```
 
 And then:
@@ -102,6 +101,8 @@ And then:
 
 I know, I know. Outrageous, right?  Want to play some cards?  For money?
 
+BTW, you might also be able to do this by putting a piece of middleware on every handler, and having it do the necessary processing before the real handler gets to work.  Middleware is flexible stuff.
+
 
 ## Pattern Matching Handlers
 
@@ -109,10 +110,18 @@ I'd like to register handlers for a "pattern", not an event-id:
 
 ```
 (register-handler
-    [STAR :something]   ;; STAR in the sense of a regex STAR
+    [:star :something]   ;; :star in the sense of a regex STAR
     (fn  [db v]
        .... ))
 ```
+
+If there was a dispatch like this:
+```
+(dispatch [[:blah :something] 10 20])   ;; event id is [:blah :something]
+```
+
+we would want our handler above to be called because it said it matched  [:star :something] 
+
 
 
 
