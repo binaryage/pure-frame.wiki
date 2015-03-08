@@ -8,23 +8,25 @@ Choices like:
 
 ## Not For Everyone
 
-But these choices won't suit everyone. In some cases: 
-  - I want to dispatch maps, not vectors
-  - I'd like certain handlers to see all events. 
-  - I'd like to register multiple handlers for the one event.
-  - I'd like to register and unregister event handlers
+But these choices won't suit everyone. 
+
+In some cases you want: 
+  - to dispatch maps, not vectors
+  - to have certain handlers see all events. 
+  - to register multiple handlers for the one event.
+  - to register and unregister event handlers
 
 On the surface, it seems impossible for the reference implementation to handle any of this.  
 
-Not so fast. It turns out that the reference implementation is a more flexible base than you might realise initially. You can build on top of it, even to the point of virtually replacing it. 
+Not so fast. The reference implementation is a more flexible base than you might realise initially. You can build on top of it. And if it really can't do what you want, you can virtually replace it. 
 
-In fact, I can imagine a future where a few different approaches are implemented as pluggable layers on top of the reference implementation. 
+In fact, I can imagine a future in which a few different approaches are implemented as pluggable layers on top of the reference implementation. 
 
 ## Dispatching Maps
 
-Imagine a case where you want to dispatch maps not vectors.  
+Imagine the case where you want to dispatch maps, not vectors.  
 
-Perhaps you'd like a key in the dispatched map to hold the event-id (not the first element of the vector as happens in the reference implementation). 
+A key in the dispatched map will hold the event-id (not the first element of the vector as happens in the reference implementation). 
 
 So, instead of doing this:
 ```clj
@@ -106,31 +108,21 @@ BTW, you might also be able to do this by putting a piece of middleware on every
 
 ## Pattern Matching Handlers
 
-I'd like to register handlers for a "pattern", not an event-id:
+Instead of registering handlers for a specific event-id, I'd like to register handlers for a "pattern".  Think regex pattern.  And if the dispatched event is matched by the pattern, then my handler should be invoked. 
 
-```
-(register-handler
-    [:star :something]   ;; :star in the sense of a regex STAR
-    (fn  [db v]
-       .... ))
-```
+Now, it doesn't matter how wild the schema is, just imagine it can't be done in re-frame.  No chance. 
 
-If there was a dispatch like this:
-```
-(dispatch [[:blah :something] 10 20])   ;; event id is [:blah :something]
-```
+Here's how we plug in a new router. 
 
-we would want our handler above to be called because it said it matched  [:star :something] 
+1. register a single handler with re-frame. 
 
+1. All events are dispatched to that handler 
 
+   ```clj
+     (defn my-dispatch
+      [event-v]
+      (dispatch (cons :only-one event-v)))   ;; prepend an event-id
+   ```
 
-
-## I want To Unsubscribe Handlers
-
-Ohh.  Now I've met my match.  Unsubscribe.  Can't figure out a way to do that.  
-
-
-
-
-
+1. In this single handler for `:only-one` you can put in whatever routing system you want, based on whatever alternative registration schemes you devise. 
 
