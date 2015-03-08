@@ -8,6 +8,7 @@ Patterns:
  - [[Solve the CPU hog problem]]
  - [[Talking To Servers]]
  - [[Bootstrap An Application]]
+ - [[Alternative dispatch, routing & handling]]
  
 
 Reagent:
