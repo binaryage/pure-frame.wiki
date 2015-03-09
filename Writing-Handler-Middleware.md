@@ -45,7 +45,7 @@ This is the simplest possible Middleware. But it isn't much of an imposter. It a
 ```
 Excellent, we've just reinvented `identity`. 
 
-Here's a slightly more complicated version of the No-op Middleware:
+Here's a slightly more interesting version of the no-op Middleware:
 ```
 (defn almost-noop
   [handler]
@@ -54,7 +54,7 @@ Here's a slightly more complicated version of the No-op Middleware:
     (handler db v)))    ;; just on-calls the original handler
 ```
 
-As you'll soon see, this process of `on-calling` a `real handler` from within an `imposter handler` is rather key.
+As you'll soon see, this process of `on-calling` a `real handler` from within an `imposter handler` is very useful.
  
 ### Horrible Mistake Middleware
 
