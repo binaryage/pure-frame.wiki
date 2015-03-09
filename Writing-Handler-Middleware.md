@@ -95,7 +95,7 @@ Any handler "wrapped" in `trim-v` will have this slightly neater look:
 
 ### Outsideware
 
-In another page I claimed that Middleware should be called `Outsideware` because it normally does something either before or after the call to the real handler.  Either side. Like the bread either side of ham in a sandwich. 
+In another page I claimed that Middleware should be called `Outsideware` because it normally does something either before or after `on-calling` to the `real handler`.  Either side. Like the bread either side of ham in a sandwich. 
 
 Here is an more sophisticated template:
  
