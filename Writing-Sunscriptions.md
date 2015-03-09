@@ -31,6 +31,20 @@ Then:
    (reaction (f p1)))
 ```
 
+Maybe:
+`[f  [sub-fn  XXX  XXX]]`   to be interpreted as :
+
+Confusing issues:
+  - how do used-subscriptions get parameters. Need a way to pass in a transformed `v`
+  - a wrapper? It will be called with db and v, it then calls 
+
+Almost seems like a wrapper which takes (db and v) and produces a new db and v)  Middleware.
+
+Need a way to 'adapt' [db v]  
+
+> Data is the ultimate late binding.
+
+
 But how to pass parameters to subscriptions?  Parameters might be drawn from the event-v
 
 But a subscription is just a vector too. 
