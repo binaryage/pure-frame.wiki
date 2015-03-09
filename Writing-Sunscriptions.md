@@ -20,7 +20,7 @@ Imagine we have:
 ```
 (defn from-path 
   [path _]
-  (comp #(get-in %1 path) deref))    ;; return a function which extracts from an atom.
+  (comp #(get-in %1 path) deref))    ;; a function which extracts from an atom.
 ```
 
 Then:
