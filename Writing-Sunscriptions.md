@@ -1,6 +1,35 @@
-**This page is a WIP. It is a mess and everything might change.**
+**This page is a WIP. It is a mess and everything might change. It is certainly a waste of your valuable time**
 
 **It refers to unreleased features in v0.3.0.**
+
+
+Signal Graph As A Data Structure
+-------------------------------
+
+Hiccup like ...
+
+`[f :something g]`   to be interpreted as :
+
+`(rection (f (subscription :something) (g db v)))`
+
+But how to pass parameters to subscriptions?  Parameters might be drawn from the event-v
+
+But a subscription is just a vector too. 
+
+A subscription is just a function which gets called with the right parameters. and wrapped in a 
+
+So you might have to adapt the v supplied to this handler, to what is expected to another. 
+
+
+`[f  [s a b] g]`    but for the function `s` might need to adapt v.
+
+
+
+Words ... 
+
+
+
+
 
 Subscriptions allow data to flow from `app-db` into `reagent components`
 
@@ -284,11 +313,3 @@ But how then d
 ;; if calls each, passing in db, and turns it into a reaction
 ;; it then calls the first function and passes in the others.
 ;;
-
-Signal Graph As A Datastructure
---------------------------
-
-Hiccup like ...
-
-[f :something g]   will be interpreted as f is a fucntion which takes two parameters, which are delivered by the subscription 
-
