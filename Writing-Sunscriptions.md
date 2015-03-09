@@ -1,16 +1,35 @@
-**This page is a WIP. It is a mess and everything might change. It is certainly a waste of your valuable time**
+**This page is a WIP. It refers to unreleased features in v0.3.0. **
 
-**It refers to unreleased features in v0.3.0.**
+**It is a mess and everything might change. It will be a waste of your valuable time**
 
 
 Signal Graph As A Data Structure
--------------------------------
+--------------------------------
 
 Hiccup like ...
 
 `[f :something g]`   to be interpreted as :
 
-`(rection (f (subscription :something) (g db v)))`
+```
+(let [p1 (subscription :something)
+      p2 (reaction (g db v))]
+(rection (f p1 p2 ))
+```
+
+Imagine we have:
+```
+(defn from-path 
+  [path _]
+  (comp #(get-in %1 path) deref))    ;; return a function which extracts from an atom.
+```
+
+Then:
+`[f  (from-path [:a :b])]`   to be interpreted as :
+
+```
+(let [p1 (reaction (from-path [:a :b]))]
+   (reaction (f p1)))
+```
 
 But how to pass parameters to subscriptions?  Parameters might be drawn from the event-v
 
