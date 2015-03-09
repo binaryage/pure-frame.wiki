@@ -44,8 +44,9 @@ This is the simplest possible Middleware. But it isn't much of an imposter. It a
   [handler]
   handler))   ;; give back the same handler
 ```
+Excellent, we've just reinvented `identity`. 
 
-Here's a slightly more complicated version of the Null Middleware:
+Here's a slightly more complicated version of the No-op Middleware:
 ```
 (defn almost-noop
   [handler]
@@ -54,6 +55,8 @@ Here's a slightly more complicated version of the Null Middleware:
     (handler db v)))    ;; just on-calls the original handler
 ```
 
+As you'll soon see, this process of `on-calling` a `real handler` from within an `imposter handler` is rather key.
+ 
 ### Horrible Mistake Middleware
 
 Due to someone else's mistake (probably someone in marketing), the following Middleware has a bug. It always forwards the wrong event. 
