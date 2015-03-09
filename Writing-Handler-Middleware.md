@@ -6,11 +6,10 @@
 
 ## Middleware Makes Imposters
 
-A Middleware is a function. 
+A Middleware is a function. Given an event handler, it will return an event handler.  
 
 `(handler) -> handler`
 
-It takes one parameter, an event handler. And it will return an event handler.  
 
 But here's the thing:  it won't return a real handler - it will return something that pretends to be a handler. 
 
