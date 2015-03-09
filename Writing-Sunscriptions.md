@@ -1,6 +1,6 @@
-**This page is a WIP.**
+**This page is a WIP. It is a mess and everything might change.**
 
-**It also refers to unreleased features in v0.3.0. You shouldn't be here.**
+**It refers to unreleased features in v0.3.0.**
 
 Subscriptions allow data to flow from `app-db` into `reagent components`
 
@@ -241,4 +241,54 @@ XXX
 ```
 (reagent.ratom/make-reaction (call-with-app-db f)
 ```
+
+
+2015-03-09
+--------------------------
+
+
+(register
+  :id
+  [f g h]       ;; a registration supplies
+  (fn [a b c]
+    .....))
+
+
+where a <-  (reaction (f db))
+where b <-  (reaction (g db))
+
+(def f (comp (from [:a :b]) deref))     ;; call this  (db-at :path :into :db)
+
+
+;; So subscribe is going to take "parameters", but how:
+;;   1.  A subscription, but what then about parameters?should it always simply be a subscription
+;;   2.  A function which is given db and which returns a reactive
+
+
+So subscribe will not be taking other subscriptions.  But it will be taking, 
+
+
+But how then d 
+
+(defn subscribe
+  "returns a reagent/reaction which observes a part of app-db"
+  [v]
+  (let [key-v       (first-in-vector v)
+        handler-fn  (get @key->fn key-v)]
+    (if (nil? handler-fn)
+      (warn "re-frame: no subscription handler registered for: \"" key-v "\".  Returning a nil subscription.")
+      (handler-fn app-db v))))
+
+;; does register store the functions to call?
+;; yes; it stores a vector of N functions.
+;; if calls each, passing in db, and turns it into a reaction
+;; it then calls the first function and passes in the others.
+;;
+
+Signal Graph As A Datastructure
+--------------------------
+
+Hiccup like ...
+
+[f :something g]   will be interpreted as f is a fucntion which takes two parameters, which are delivered by the subscription 
 
