@@ -1,7 +1,5 @@
 > This page has nothing to do with [ring middleware](https://github.com/ring-clojure). It is about re-frame middleware used in the client. It has nothing to do with servers handling requests.
 
-> **Also** This documentation relates to v0.2.0 ... currently in the develop branch, about to be released.
-
 <br/>
 
 > Sometimes I feel like I’m just pretending to have imposter syndrome.
