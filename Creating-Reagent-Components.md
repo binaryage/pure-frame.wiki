@@ -38,7 +38,7 @@ Ordered by increasing complexity, they are:
    2. **via a function which returns the render function** - the returned function is the render function.
    3. **via a map of functions, one of which is the render** the rest of the functions are `React lifecycle` methods which allow for some more advanced interventions.
 
-In all three cases, a `render` function is provided -- that's the backbone. The three creation methods differ only in terms of what they supply over and above a `renderer`.
+> In all three cases, a `render` function is provided -- that's the backbone. The three creation methods differ only in terms of what they supply over and above a `renderer`.
 
 ## Form-1: A Simple Function
 
