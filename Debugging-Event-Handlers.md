@@ -153,11 +153,11 @@ Now, let's organise for our `app-db` to be validated against the schema after ev
                             (when goog.DEBUG (after db/valid-schema?))])  ;; <-- new
 ```
 
-For completeness, I'll note that we could have written it this way too:
+For completeness, I'll note that we could have written it this non-vector way:
 ```clj
-(def standard-middlewares (if goog.DEBUG                   ;; not a vector, use comp straight off
-                                (comp log-ex debug (after db/valid-schema?))
-                                log-ex-to-airbrake))
+(def standard-middlewares (if goog.DEBUG    
+                            (comp log-ex debug (after db/valid-schema?))  ;; comp used
+                            log-ex-to-airbrake))
 ```
 
 Now, the instant a handler messes up the structure of `app-db` you'll be alerted.  But this overhead won't be there in production.
