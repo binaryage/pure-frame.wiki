@@ -153,6 +153,13 @@ Now, let's organise for our `app-db` to be validated against the schema after ev
                             (when goog.DEBUG (after db/valid-schema?))])  ;; <-- new
 ```
 
+For completeness, I'll note that we could have written it this way too:
+```clj
+(def standard-middlewares (if goog.DEBUG                   ;; not a vector, use comp straight off
+                                (comp log-ex debug (after db/valid-schema?))
+                                log-ex-to-airbrake))
+```
+
 Now, the instant a handler messes up the structure of `app-db` you'll be alerted.  But this overhead won't be there in production.
 
 These 3 steps will go a very long way to helping you to debug your event handlers. 
