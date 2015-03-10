@@ -5,7 +5,7 @@ Event handlers are fairly central to a re-frame app. Only event handlers can upd
 Approx three kinds of bugs happen in event handlers: 
 
   1. an exception gets thrown 
-  2. a handler does not mutate `app-db` correctly
+  2. a handler does not update `app-db` correctly
   3. a handler subtly corrupts `app-db`
 
 ## 1. An Exception Is Thrown
@@ -55,7 +55,7 @@ So our registration might look like this:
 
 `goog.DEBUG` is effectively a compile time constant set to `false` when `optimizations` is `:advanced`, otherwise `true`.  But this is nothing to do with re-frame -- it is a closure compiler thing.
 
-## 2. Updating Correctly
+## 2. Updating Incorrectly
 
 You wonder: is my handler making the right changes to `app-db`?
 
@@ -117,7 +117,7 @@ But that's a vec in a vec? Surely, that a problem?.  No, re-frame will both flat
 
 I'd recommend always having a schema for your `app-db`, specifically [a Prismatic Schema](https://github.com/Prismatic/schema).  If ever [herbert](https://github.com/miner/herbert) is ported to clojurescript, it might be a good candidate too, but for the moment a Prismatic Schema. 
 
-Schema serve as invaluable documentation.  PLUS ...
+Schemas serve as invaluable documentation. **plus** ...
 
 Once you have a schema for `app-db`, you can check it is valid at any time. The most obvious time to recheck the integrity of `app-db` is immediately after a handler has changed it. 
 
@@ -141,14 +141,15 @@ Let's start with a schema and a way to validate a db against that schema. I woul
       (.error js/console (str "schema problem: " res)))))
 ```
 
-Now, let's organise for our `app-db` to be validated against the schema after every handler.
+Now, let's organise for our `app-db` to be validated against the schema after every handler. We'll use the built-in  `after` middleware factory to run our validation function:
 
 ```clj
 (def standard-middlewares [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
                             (when goog.DEBUG debug)
-                            (whengoog.DEBUG (after db/valid-schema?])  ;; new
+                            (when goog.DEBUG (after db/valid-schema?])  ;; <-- new
 ```
 
+Now, the instant a handler messes up the structure of `app-db` you'll be alerted.  But this overhead won't be there in production.
 
 Those steps will go a very long way to helping you to debug your event handlers. 
 
