@@ -118,9 +118,9 @@ But that's a vec in a vec? Surely, that a problem?.  No, re-frame will both flat
 
 I'd recommend always having a schema for your `app-db`, specifically [a Prismatic Schema](https://github.com/Prismatic/schema).  If ever [herbert](https://github.com/miner/herbert) is ported to clojurescript, it might be a good candidate too, but for the moment a Prismatic Schema. 
 
-Schemas serve as invaluable documentation. **plus** ...
+Schemas serve as invaluable documentation, **plus ...**
 
-Once you have a schema for `app-db`, you can check it is valid at any time. The most obvious time to recheck the integrity of `app-db` is immediately after a handler has changed it. 
+Once you have a schema for your `app-db`, you can check it is valid at any time. The most obvious time to recheck the integrity of `app-db` is immediately after a handler has changed it. 
 
 Let's start with a schema and a way to validate a db against that schema. I would typically put this stuff in `db.cljs`.
 ```clj
@@ -128,7 +128,9 @@ Let's start with a schema and a way to validate a db against that schema. I woul
   (:require
     [schema.core :as s]))
 
-;; Describe the correct shape of app-db as exactly as possible
+;; As exactly as possible, describe the correct shape of app-db 
+;; Add a lot of helpful comments. This will be an important resource
+;; for someone looking at you code for the first time.
 (def schema           
   {:a {:b s/Str
        :c s/Int}
@@ -154,4 +156,3 @@ Now, let's organise for our `app-db` to be validated against the schema after ev
 Now, the instant a handler messes up the structure of `app-db` you'll be alerted.  But this overhead won't be there in production.
 
 These 3 steps will go a very long way to helping you to debug your event handlers. 
-
