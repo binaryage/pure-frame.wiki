@@ -3,15 +3,16 @@ This page describes useful techniques for debugging re-frame's event handlers.
 Event handlers are fairly central to a re-frame app. Only event handlers can update `app-db`, to "step" an application "forward" from one state to the next. 
 
 Approx three kinds of bugs happen in event handlers: 
-1. an exception gets thrown 
-2a. a handler does not mutate `app-db` correctly
-2b. a handler subtly corrupts `app-db`
+
+  1. an exception gets thrown 
+  2. a handler does not mutate `app-db` correctly
+  3. a handler subtly corrupts `app-db`
 
 ## 1. An Exception Is Thrown
 
-Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when in comes to stack traces.  After an exception passes through a `go-loop` the stack is mangled beyond repair and you'll have no idea where the exception was thrown.
+Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when in comes to stack traces.  After an exception passes through a `go-loop` an exception's stack is mangled beyond repair and you'll have no idea where the exception was thrown.
 
-So, ... to end up with a useable, informative stack and have some chance of debugging a problem, you'll have to intercept any exception thrown in an event handler, and report it **before** that exception makes it back back up the calling chain and into the core.async sausage machine.
+So, ... to end up with a useable, informative stack and have some chance of debugging a problem, you'll have to intercept any exception thrown in an event handler, and report it **before** that exception makes it back back up the call chain and into the core.async sausage machine.
 
 Luckily, we can easily use middleware for that: add `log-ex` to your handlers so that exceptions are printed to console before they are mangled beyond repair. 
 
@@ -54,30 +55,30 @@ So our registration might look like this:
 
 `goog.DEBUG` is effectively a compile time constant set to `false` when `optimizations` is `:advanced`, otherwise `true`.  But this is nothing to do with re-frame -- it is a closure compiler thing.
 
-## 2a. Updating Correctly
+## 2. Updating Correctly
 
 You wonder: is my handler making the right changes to `app-db`?
 
-The built-in `debug` middleware can helpful in this regard. It shows, on `console.log`:
+The built-in `debug` middleware can be helpful in this regard. It shows, on `console.log`:
 1. the event:   `[:attempt-world-record true]`
-2. the `db` changes made by the handler in servicing the event.
+2. the `db` changes made by the handler in processing the event.
 
 Regarding point 2, `debug` uses `clojure.data/diff` to compare the state of `db` before and after the handler ran. If you [look at the docs](https://clojuredocs.org/clojure.data/diff), you'll notice that `diff` returns a triple, the first two of which will be displayed in `console.log` (the 3rd is not interesting).
 
-### Two middleware
+### Two middlewares
 
-So, now we have two middleware to put on every handler: `debug` and `log-ex`.
+So, now we have two middlewares to put on every handler: `debug` and `log-ex`.
 
 At the top of our `handlers.cljs` we might define:
 ```clj
-(def standard-middleware  [log-ex debug])
+(def standard-middlewares  [log-ex debug])
 ```
 
-And then include this standard-middleware in every handler registration:
+And then include this `standard-middlewares` in every handler registration:
 ```clj
 (register-handler 
     :e-id
-    standard-middleware      ;;  <----  here!
+    standard-middlewares      ;;  <----  here!
     a-handler-fn)
 ```
 
@@ -85,38 +86,42 @@ No, wait. I don't want that `debug` hanging about at production time, just devel
 
 So now, we make it:
 ```clj
-(def standard-middleware  [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
+(def standard-middlewares [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
                             (when goog.DEBUG debug)]) 
 ```
 
-Ha! I see a problem, you say.  In production, that `when` is going to leave a `nil` in the vector.  No problem. re-frame filters them out. 
+Ha! I see a problem, you say.  In production, that `when` is going to leave a `nil` in the vector.  No problem. re-frame filters out nils. 
 
-Ha! Ha! I see another problem, you say.  Some of my handlers have other middleware. One looks like this:
+Ha! Ha! I see another problem, you say.  Some of my handlers have other middleware. One of them looks like this:
 
 ```clj
 (register-handler 
     :ev-id
-    (path :todos)       ;;  <-- already has some middleware
+    (path :todos)       ;;  <-- already has a middleware
     todos-fn)
 ```
 
-How can I add this `standard-middleware` where there is already middleware?  Like this:
+How can I add this `standard-middlewares` where there is already middleware?  
+
+Like this:
 ```
 (register-handler 
     :ev-id
-    [standard-middleware (path :todos)]       ;;  <--  both in a vector
+    [standard-middlewares (path :todos)]       ;;  <--  both in a vector
     todos-fn)
 ```
 
-But that's a vec in a vec? Surely, that a problem?.  No, re-frame will both flatten, and remove `nils` before composing the middleware you provide.
+But that's a vec in a vec? Surely, that a problem?.  No, re-frame will both flatten the vectors, and remove `nils` before composing the middleware you provide.
 
-## 2b. Checking DB Integrity
+## 3. Checking DB Integrity
 
-I'd recommend having a schema for your `app-db`, specifically [a Prismatic Schema](https://github.com/Prismatic/schema).  If ever [herbert](https://github.com/miner/herbert) is ported to clojurescript, it might be a good candidate too, but for the moment a Prismatic Schema. 
+I'd recommend always having a schema for your `app-db`, specifically [a Prismatic Schema](https://github.com/Prismatic/schema).  If ever [herbert](https://github.com/miner/herbert) is ported to clojurescript, it might be a good candidate too, but for the moment a Prismatic Schema. 
+
+Schema serve as invaluable documentation.  PLUS ...
 
 Once you have a schema for `app-db`, you can check it is valid at any time. The most obvious time to recheck the integrity of `app-db` is immediately after a handler has changed it. 
 
-Let's start with a schema and a way to validate a db against that schema. I typically put this stuff in `db.cljs`.
+Let's start with a schema and a way to validate a db against that schema. I would typically put this stuff in `db.cljs`.
 ```
 (ns my.namespace.db
   (:require
@@ -129,7 +134,7 @@ Let's start with a schema and a way to validate a db against that schema. I typi
         :f [s/Num]}]})
 
 (defn valid-schema?
-  "given a db and a schema, validate the db, writing any problems to console.error"
+  "validate the given db, writing any problems to console.error"
   [db]
   (let [res (s/check schema db)]
     (if (some? res)
@@ -139,7 +144,11 @@ Let's start with a schema and a way to validate a db against that schema. I typi
 Now, let's organise for our `app-db` to be validated against the schema after every handler.
 
 ```clj
-(def standard-middleware  [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
+(def standard-middlewares [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
                             (when goog.DEBUG debug)
-                            (sehn goog.DEBU  (after db/valid-schema?])  ;; new
+                            (whengoog.DEBUG (after db/valid-schema?])  ;; new
 ```
+
+
+Those steps will go a very long way to helping you to debug your event handlers. 
+
