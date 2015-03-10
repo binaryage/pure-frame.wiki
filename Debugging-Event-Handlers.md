@@ -42,7 +42,7 @@ Use the 3-arity version of register-handler:
 
 Now, every time `my-handler-fn` throws, I see a sane stacktrace printed to console. 
 
-We'd want to have this middleware on every handler, right?  Certainly in development. But, in production we might instead want to send the exception to someone like airbrake. 
+We'd want to have this middleware on every handler, right?  Certainly in development. But, in production we might instead want to send the exception to someone like [Airbrake](https://airbrake.io/). 
 
 So our registration might look like this:
 ```clj
