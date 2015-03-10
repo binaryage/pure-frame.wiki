@@ -6,7 +6,8 @@ Approx three kinds of bugs happen in event handlers:
 
   1. an exception gets thrown 
   2. a handler does not update `app-db` correctly
-  3. a handler subtly corrupts `app-db`
+  3. a handler corrupts `app-db`
+
 
 ## 1. An Exception Is Thrown
 
