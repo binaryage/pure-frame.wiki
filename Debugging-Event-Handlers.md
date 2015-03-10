@@ -146,7 +146,7 @@ Now, let's organise for our `app-db` to be validated against the schema after ev
 ```clj
 (def standard-middlewares [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
                             (when goog.DEBUG debug)
-                            (when goog.DEBUG (after db/valid-schema?])  ;; <-- new
+                            (when goog.DEBUG (after db/valid-schema?))])  ;; <-- new
 ```
 
 Now, the instant a handler messes up the structure of `app-db` you'll be alerted.  But this overhead won't be there in production.
