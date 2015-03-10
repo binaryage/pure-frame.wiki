@@ -74,7 +74,7 @@ At the top of our `handlers.cljs` we might define:
 (def standard-middlewares  [log-ex debug])
 ```
 
-And then include this `standard-middlewares` in every handler registration:
+And then include this `standard-middlewares` in every handler registration below:
 ```clj
 (register-handler 
     :e-id
