@@ -105,7 +105,7 @@ Ha! Ha! I see another problem, you say.  Some of my handlers have other middlewa
 How can I add this `standard-middlewares` where there is already middleware?  
 
 Like this:
-```
+```clj
 (register-handler 
     :ev-id
     [standard-middlewares (path :todos)]       ;;  <--  both in a vector
@@ -123,12 +123,13 @@ Schemas serve as invaluable documentation. **plus** ...
 Once you have a schema for `app-db`, you can check it is valid at any time. The most obvious time to recheck the integrity of `app-db` is immediately after a handler has changed it. 
 
 Let's start with a schema and a way to validate a db against that schema. I would typically put this stuff in `db.cljs`.
-```
+```clj
 (ns my.namespace.db
   (:require
     [schema.core :as s]))
 
-(def schema
+;; Describe the correct shape of app-db as exactly as possible
+(def schema           
   {:a {:b s/Str
        :c s/Int}
    :d [{:e s/Keyword
@@ -152,5 +153,5 @@ Now, let's organise for our `app-db` to be validated against the schema after ev
 
 Now, the instant a handler messes up the structure of `app-db` you'll be alerted.  But this overhead won't be there in production.
 
-Those steps will go a very long way to helping you to debug your event handlers. 
+These 3 steps will go a very long way to helping you to debug your event handlers. 
 
