@@ -1,6 +1,6 @@
 This page describes useful techniques for debugging re-frame's event handlers.
 
-Event handlers are fairly central to a re-frame app. Only they can update `app-db`, to "step" an application "forward" from one state to the next. 
+Event handlers are fairly central to a re-frame app. Only event handlers can update `app-db`, to "step" an application "forward" from one state to the next. 
 
 Approx three kinds of bugs happen in event handlers: 
 1. an exception gets thrown 
