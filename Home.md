@@ -10,7 +10,8 @@
   - [[Solve the CPU hog problem]]
   - [[Talking To Servers]]
   - [[Bootstrap An Application]]
-  - Debugging
+  - [[Debugging Event Handlers]]
+  - Other Debugging
   - Testing
   - [[Alternative dispatch, routing & handling]]
 
