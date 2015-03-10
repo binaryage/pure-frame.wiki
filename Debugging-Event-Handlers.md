@@ -11,13 +11,11 @@ Approx three kinds of bugs happen in event handlers:
 
 ## 1. An Exception Is Thrown
 
-Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when in comes to stack traces.  After an exception passes through a `go-loop` an exception's stack is mangled beyond repair and you'll have no idea where the exception was thrown.
+Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when in comes to stacktraces.  By the time an exception has passed through a `go-loop` an exception's stack is mangled beyond repair and you'll have no idea where the exception was thrown.
 
-So, ... to end up with a useable, informative stack and have some chance of debugging a problem, you'll have to intercept any exception thrown in an event handler, and report it **before** that exception makes it back back up the call chain and into the core.async sausage machine.
+So, ... to end up with a useable, informative stack and have some chance of debugging a problem, you'll have to intercept any exception thrown in an event handler, and report it **before** it gets into the core.async sausage machine.
 
-Luckily, we can easily use middleware for that: add `log-ex` to your handlers so that exceptions are printed to console before they are mangled beyond repair. 
-
-Here's what `log-ex` looks like (will be standard in v0.3.0):
+Here's some helpful middleware `log-ex` (will be built-in in v0.3.0):
 ```clj
 (defn log-ex
   [handler]
@@ -32,7 +30,7 @@ Here's what `log-ex` looks like (will be standard in v0.3.0):
 ```
 Complete double dutch to you?  There are other Wiki pages herein which show you how to use and write middleware.
 
-How do I add this `log-ex` middleware?   
+How do I add this `log-ex` middleware?
 
 Use the 3-arity version of register-handler:
 ```clj
@@ -54,7 +52,7 @@ So our registration might look like this:
     my-handler-fn)
 ```
 
-`goog.DEBUG` is effectively a compile time constant set to `false` when `optimizations` is `:advanced`, otherwise `true`.  But this is nothing to do with re-frame -- it is a closure compiler thing.
+`goog.DEBUG` is a compile time constant, set to `false` when `"optimizations` is `:advanced`, otherwise `true`.  It is supplied by the Google Closure compiler.
 
 ## 2. Updating Incorrectly
 
