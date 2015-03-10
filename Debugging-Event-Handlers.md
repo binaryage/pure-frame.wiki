@@ -60,7 +60,7 @@ So our registration might look like this:
 You wonder: is my handler making the right changes to `app-db`?
 
 The built-in `debug` middleware can be helpful in this regard. It shows, on `console.log`:
-  1. the event:   `[:attempt-world-record true]`
+  1. the event, for example:   `[:attempt-world-record true]`
   2. the `db` changes made by the handler in processing the event.
 
 Regarding point 2, `debug` uses `clojure.data/diff` to compare the state of `db` before and after the handler ran. If you [look at the docs](https://clojuredocs.org/clojure.data/diff), you'll notice that `diff` returns a triple, the first two of which will be displayed in `console.log` (the 3rd is not interesting).
