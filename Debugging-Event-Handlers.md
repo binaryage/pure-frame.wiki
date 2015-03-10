@@ -153,9 +153,9 @@ Now, let's organise for our `app-db` to be validated against the schema after ev
                             (when goog.DEBUG (after db/valid-schema?))])  ;; <-- new
 ```
 
-For completeness, I'll note that we could have written it this non-vector way:
+BTW, we could have written it without vectors, using `comp`: 
 ```clj
-(def standard-middlewares (if goog.DEBUG    
+(def standard-middlewares (if goog.DEBUG               ;; not a vector
                             (comp log-ex debug (after db/valid-schema?))  ;; comp used
                             log-ex-to-airbrake))
 ```
