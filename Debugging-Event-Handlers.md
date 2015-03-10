@@ -42,15 +42,15 @@ Use the 3-arity version of register-handler:
     my-handler-fn)
 ```
 
-Now, every time `my-handler-fn` throws, I see a sane stack trace printed to console. 
+Now, every time `my-handler-fn` throws, I see a sane stacktrace printed to console. 
 
-We'd want to have this middleware on every handler, right?  Certainly in development. But, in production we might instead want to send the exception to airbrake. 
+We'd want to have this middleware on every handler, right?  Certainly in development. But, in production we might instead want to send the exception to someone like airbrake. 
 
 So our registration might look like this:
 ```clj
 (register-handler 
     :my-event-id
-    (if goog.DEBUG log-ex log-ex-to-airbrake) 
+    (if goog.DEBUG log-ex log-ex-to-airbrake)     ;; alternative middleware
     my-handler-fn)
 ```
 
