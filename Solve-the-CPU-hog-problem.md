@@ -33,7 +33,7 @@ __Third__, after a handler completes a chunk of work, it should not continue str
 3. what chunk to do next. 
 
 As a sketch, here's a handler which counts up to some number:
-```
+```clojure
 (defn count-to         ;; assume this is the handler for :count-to
   [db [_ first-time so-far finish-at]]
   (if first-time
@@ -49,8 +49,8 @@ As a sketch, here's a handler which counts up to some number:
       ;;  - take away the state which causes the modal to be up
       ;;  - store the result of the calculation
       (-> db
-          (assoc :fruits-of-labour (:counter so-far)) ;; remember the result
-          (assoc :we-are-working false)) ;; no more modal
+          (assoc db :fruits-of-labour (:counter so-far)) ;; remember the result
+          (assoc db :we-are-working false)) ;; no more modal
 
       ;; Still more work to do
       ;;   - run the calculation
