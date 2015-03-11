@@ -13,7 +13,7 @@ Approx three kinds of bugs happen in event handlers:
 
 Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when in comes to stacktraces.  By the time an exception has passed through a `go-loop` an exception's stack is mangled beyond repair and you'll have no idea where the exception was thrown.
 
-So, ... to end up with a useable, informative stack and have some chance of debugging a problem, you'll have to intercept any exception thrown in an event handler, and report it **before** it gets into the core.async sausage machine.
+So, ... to get an informative stack, you'll need to intercept any exception thrown whcih isthrown in an event handler, and report it **before** it disappears into the core.async sausage machine.
 
 Here's some helpful middleware `log-ex` (will be built-in in v0.3.0):
 ```clj
@@ -28,7 +28,7 @@ Here's some helpful middleware `log-ex` (will be built-in in v0.3.0):
             (.error js/console e.stack)
             (throw e))))))
 ```
-Complete double dutch to you?  There are other Wiki pages herein which show you how to use and write middleware.
+If this is complete double dutch to you, then there are other Wiki pages which show how to use and write middleware.
 
 How do I add this `log-ex` middleware?
 
@@ -52,17 +52,17 @@ So our registration might look like this:
     my-handler-fn)
 ```
 
-`goog.DEBUG` is a compile time constant, set to `false` when `"optimizations` is `:advanced`, otherwise `true`.  It is supplied by the Google Closure compiler.
+`goog.DEBUG` is a compile time constant, set to `false` when `:optimizations` is `:advanced`, otherwise `true`.  It is supplied by the Google Closure compiler.
 
 ## 2. Updating Incorrectly
 
-You wonder: is my handler making the right changes to `app-db`?
+You might wonder: is my handler making the right changes to `app-db`?
 
-The built-in `debug` middleware can be helpful in this regard. It shows, on `console.log`:
+The built-in `debug` middleware can be helpful in this regard. It shows, via `console.log`:
   1. the event, for example:   `[:attempt-world-record true]`
   2. the `db` changes made by the handler in processing the event.
 
-Regarding point 2, `debug` uses `clojure.data/diff` to compare the state of `db` before and after the handler ran. If you [look at the docs](https://clojuredocs.org/clojure.data/diff), you'll notice that `diff` returns a triple, the first two of which will be displayed in `console.log` (the 3rd is not interesting).
+Regarding point 2, `debug` uses `clojure.data/diff` to compare the state of `db` before and after the handler ran. If you [look at the docs](https://clojuredocs.org/clojure.data/diff), you'll notice that `diff` returns a triple, the first two of which will be displayed by `debug` in `console.log` (the 3rd is not interesting).
 
 ### Two middlewares
 
@@ -76,12 +76,12 @@ At the top of our `handlers.cljs` we might define:
 And then include this `standard-middlewares` in every handler registration below:
 ```clj
 (register-handler 
-    :e-id
+    :some-id
     standard-middlewares      ;;  <----  here!
-    a-handler-fn)
+    some-handler-fn)
 ```
 
-No, wait. I don't want that `debug` hanging about at production time, just develop time. And we need those runtime exceptions going to airbrake.
+No, wait. I don't want this `debug` middleware hanging about in my production version, just at develop time. And we still need those runtime exceptions going to airbrake.
 
 So now, we make it:
 ```clj
@@ -96,7 +96,7 @@ Ha! Ha! I see another problem, you say.  Some of my handlers have other middlewa
 ```clj
 (register-handler 
     :ev-id
-    (path :todos)       ;;  <-- already has a middleware
+    (path :todos)       ;;  <-- already has middleware
     todos-fn)
 ```
 
@@ -106,19 +106,19 @@ Like this:
 ```clj
 (register-handler 
     :ev-id
-    [standard-middlewares (path :todos)]       ;;  <--  both in a vector
+    [standard-middlewares (path :todos)]       ;;  <--  put both in a vector
     todos-fn)
 ```
 
-But that's a vec in a vec? Surely, that a problem?.  No, re-frame will both flatten the vectors, and remove `nils` before composing the middleware you provide.
+But that's a vector in a vector?  Surely, that a problem?.  Actually, no, re-frame will `flatten` any level of vector nesting, and remove `nils` before composing the resulting middleware. 
 
 ## 3. Checking DB Integrity
 
-I'd recommend always having a schema for your `app-db`, specifically [a Prismatic Schema](https://github.com/Prismatic/schema).  If ever [herbert](https://github.com/miner/herbert) is ported to clojurescript, it might be a good candidate too, but for the moment a Prismatic Schema. 
+I'd recommend always having a schema for your `app-db`, specifically [a Prismatic Schema](https://github.com/Prismatic/schema).  If ever [herbert](https://github.com/miner/herbert) is ported to clojurescript, it might be a good candidate too but, for the moment, a Prismatic Schema. 
 
 Schemas serve as invaluable documentation, **plus ...**
 
-Once you have a schema for your `app-db`, you can check it is valid at any time. The most obvious time to recheck the integrity of `app-db` is immediately after a handler has changed it. 
+Once you have a schema for your `app-db`, you can check it is valid at any time. The most obvious time to recheck the integrity of `app-db` is immediately after a handler has changed it. In effect, we want to recheck after **any** handler has run. 
 
 Let's start with a schema and a way to validate a db against that schema. I would typically put this stuff in `db.cljs`.
 ```clj
@@ -143,12 +143,11 @@ Let's start with a schema and a way to validate a db against that schema. I woul
       (.error js/console (str "schema problem: " res)))))
 ```
 
-Now, let's organise for our `app-db` to be validated against the schema after every handler. We'll use the built-in  `after` middleware factory to run our validation function:
-
+Now, let's organise for our `app-db` to be validated against the schema after every handler. We'll use the built-in  `after` middleware factory:
 ```clj
-(def standard-middlewares [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
-                            (when goog.DEBUG debug)
-                            (when goog.DEBUG (after db/valid-schema?))])  ;; <-- new
+(def standard-middlewares [(if goog.DEBUG log-ex log-ex-to-airbrake) 
+                           (when goog.DEBUG debug)
+                           (when goog.DEBUG (after db/valid-schema?))]) ;; <-- new
 ```
 
 BTW, we could have written it without vectors, using `comp`: 
