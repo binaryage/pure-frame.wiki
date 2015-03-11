@@ -25,7 +25,7 @@ Here's some helpful middleware `log-ex` (will be built-in in v0.3.0):
         (handler-fn db v)     ;; call the handler with a wrapping try
         (catch :default e     ;; ooops
           (do
-            (.error js/console e)
+            (.error js/console e.stack)
             (throw e))))))
 ```
 Complete double dutch to you?  There are other Wiki pages herein which show you how to use and write middleware.
