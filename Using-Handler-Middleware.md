@@ -231,4 +231,4 @@ Confused.  Sure.  Me too. Don't even try to work it out.  Just remember it.  The
 
 That's about 90% of battle. 
 
-Next you can look into how to write them yourself. 
+Next you can look into [how to write them yourself][[Writing Handler Middleware]]. 
