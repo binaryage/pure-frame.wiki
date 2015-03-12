@@ -162,7 +162,7 @@ What does `debug` do?  Well, it side effects and writes interesting stuff to the
 
 `trim` was an adaptor. `debug` side-effects. Both are middleware. And they compose via `comp`. 
 
-Realise also that we believe in [`data` > `fucntions` > `macros`](https://www.youtube.com/watch?v=3oQTSP4FngY&t=414) so you can supply a vector of middleware to the 3-arity version:
+Realise also that we believe in [`data` > `functions` > `macros`](https://www.youtube.com/watch?v=3oQTSP4FngY&t=414) so you can supply a vector of middleware to the 3-arity version:
 
 ```Clojure
 (register-handler
