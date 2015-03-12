@@ -51,7 +51,7 @@ Such callbacks should not attempt to close over `db` themselves, or make any cha
 
 The GET success handler:
 ```
-(register-handler          ;; when the GET succeeds 
+(register-handler               ;; when the GET succeeds 
   :process-response             ;; the GET callback dispatched this event  
   (fn
     [db [_ response]]           ;; extract the response from the dispatch event vector
