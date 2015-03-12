@@ -26,9 +26,9 @@ We want the handler to:
 ```
 (ns my.app.handlers
    (:require [ajax.core :refer [GET POST]]
-             [re-frame.core :refer [register-pure-handler]))
+             [re-frame.core :refer [register-handler]))
 
-(register-pure-handler
+(register-handler
   :request-it             ;; <-- the button dispatched this id
   (fn
     [db _]
@@ -51,7 +51,7 @@ Such callbacks should not attempt to close over `db` themselves, or make any cha
 
 The GET success handler:
 ```
-(register-pure-handler          ;; when the GET succeeds 
+(register-handler          ;; when the GET succeeds 
   :process-response             ;; the GET callback dispatched this event  
   (fn
     [db [_ response]]           ;; extract the response from the dispatch event vector
