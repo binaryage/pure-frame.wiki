@@ -159,4 +159,4 @@ BTW, we could have written it without vectors, using `comp`:
 
 Now, the instant a handler messes up the structure of `app-db` you'll be alerted.  But this overhead won't be there in production.
 
-These 3 steps will go a very long way to helping you to debug your event handlers. 
+These 3 steps will go a very long way in helping you to debug your event handlers. 
