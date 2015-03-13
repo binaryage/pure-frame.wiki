@@ -22,7 +22,7 @@ Here's some helpful middleware `log-ex` (will be built-in in v0.3.0):
   (fn log-ex-handler
     [db v]
     (try
-        (handler-fn db v)     ;; call the handler with a wrapping try
+        (handler db v)     ;; call the handler with a wrapping try
         (catch :default e     ;; ooops
           (do
             (.error js/console e.stack)
