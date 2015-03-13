@@ -186,7 +186,9 @@ Sometimes you need to parameterise the actions of a Middleware.
 
 Use it like this: 
 ```Clojure
-(def middle-w   (comp (path [:some :path]) trim debug))   ;; 3 step pipeline
+(def middle-w   (comp (path [:some :path]) 
+                      trim 
+                      debug))   ;; 3 step pipeline
 ```
 
 #### 6. Ordering 
