@@ -4,7 +4,7 @@ We haven't formalised any macros yet, but we're making a collection of useful sn
 
 Credit: [@rsslldnphy](https://github.com/rsslldnphy)
 
-You might be tempted to write this component:
+You might need to write this component:
 
 ```clj
 (defn user-details
@@ -16,7 +16,9 @@ You might be tempted to write this component:
         [:p  (:bio @user)]]))
 ```
 
-Instead, you could do this instead:
+Some common pitfalls are noted. 
+
+Here's an alternative way: 
 
 ```clj
 (defn user-details
