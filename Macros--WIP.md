@@ -16,7 +16,7 @@ You might need to write this component:
         [:p  (:bio @user)]]))
 ```
 
-Some common pitfalls are noted. 
+Some common pitfalls are noted in comments. 
 
 Here's an alternative way: 
 
@@ -47,7 +47,7 @@ Here's how you do it:
          ~@body))))
 ```
 
-There is another subtle reason to like this macro:  If you `subscribe` in a component, but then never use the result of the subscription, you'll have created a small memory leak.  
+There's another subtle reason to like this macro:  If ever you `subscribe` in a component, but then never use the result of the subscription, you'll have created a small memory leak.
 ```
 (def my-component
    []
