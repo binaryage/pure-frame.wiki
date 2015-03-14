@@ -4,7 +4,7 @@ We haven't formalised any macros yet, but we're making a collection of useful sn
 
 Credit: [@rsslldnphy](https://github.com/rsslldnphy)
 
-You might be tempted write this component:
+You might be tempted to write this component:
 
 ```clj
 (defn user-details
