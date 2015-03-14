@@ -30,7 +30,6 @@ Here's an alternative way:
 ```
 
 Here's how you do it:
-
 ```
 (defn- to-sub
   [[binding sub]]
@@ -47,4 +46,17 @@ Here's how you do it:
        (let [~@(apply concat (map to-deref (take-nth 2 bindings)))]
          ~@body))))
 ```
+
+There is another subtle reason to like this macro:  If you `subscribe` in a component, but then never use the result of the subscription, you'll have created a small memory leak.  
+```
+(def my-component
+   []
+   (let [name (subscribe [:a :b])]   ;; subscribe here
+      (fn []
+        [:div "hello"])))          ;; oops I never used @name in the renderer
+```
+
+The fix is obviously to remove this unused subscription.  But because this macro explicitly "derefs" all subscription results (eg; name above), in the renderer, there'll be no memory leak.  But you'll still have a slightly harmless bug, because you have declared a subscription you never use.
+
+
 
