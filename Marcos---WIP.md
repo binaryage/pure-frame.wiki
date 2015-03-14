@@ -1,6 +1,6 @@
 We haven't formalised any macros yet, but we're making a collection of useful snippets here ... 
 
-## For Writing Reagent Components
+## Writing Reagent Components
 
 Credit: [@rsslldnphy](https://github.com/rsslldnphy)
 
