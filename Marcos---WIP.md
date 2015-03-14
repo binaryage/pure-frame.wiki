@@ -2,7 +2,7 @@ We haven't formalised any macros yet, but we're making a collection of useful sn
 
 ## For Writing Reagent Components
 
-Credit: @rsslldnphy
+Credit: [@rsslldnphy](https://github.com/rsslldnphy)
 
 You might be tempted write this component:
 
