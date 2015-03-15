@@ -11,7 +11,7 @@ Approx three kinds of bugs happen in event handlers:
 
 ## 1. An Exception Is Thrown
 
-Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when in comes to stacktraces.  By the time an exception has passed through a `go-loop` its stack is mangled beyond repair and you'll have no idea where the exception was thrown.
+Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when it comes to stacktraces.  By the time an exception has passed through a `go-loop` its stack is mangled beyond repair and you'll have no idea where the exception was thrown.
 
 So, to get an informative stack, you'll need to intercept any exception thrown within an event handler, and report it **before** it disappears into the core.async sausage machine.
 
