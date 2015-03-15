@@ -219,7 +219,7 @@ Wait, what?  Can that be right? Look at this:
 
 So why am I tell you that the more left middleware will run first?  Why am I saying this:
 ```
-(comp trim debug)    ;; debug runs first, then trim 
+(comp debug trim)    ;; debug runs first, then trim 
 ```
 Well, I'm saying that because I'm talking about the "running" of the pipeline, not the building of the pipeline. 
 
