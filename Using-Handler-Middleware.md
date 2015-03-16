@@ -1,4 +1,6 @@
-> This page has nothing to do with [ring middleware](https://github.com/ring-clojure). It is about re-frame middleware used in the client. It has nothing to do with servers handling requests.
+> This page not about [ring middleware](https://github.com/ring-clojure). Instead, it is about re-frame middleware used in the client. So, nothing to do with servers processing requests.
+
+<br/>
 
 re-frame allows you to wrap `event handlers` in `Middleware`.
 
