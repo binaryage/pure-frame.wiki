@@ -34,7 +34,7 @@ And if you have two pieces of Middleware, it is like you put another pair of bre
 
 Here is an `N` point plan to achieve Sandwich enlightenment: 
 
-#### 1. Notice The Built In Middleware
+#### 1. Notice The Built-In Middleware
 
 re-frame comes with free middleware: 
 
