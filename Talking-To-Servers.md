@@ -5,7 +5,7 @@ For explanation purposes, let's assume there's a server endpoint at the URL  "ht
 ## Making the request
 
 Some user initiated event will often trigger the process. Let's imagine the trigger is simply a button click: 
-```
+```clojure
 (defn request-it-button
   []
   [:div {:class "button-class"
@@ -23,7 +23,7 @@ We want the handler to:
   1. Initiate the HTTP GET
   2. Update some flag in `app-db` which will trigger a modal "Loading ..." message to show in the UI.
 
-```
+```clojure
 (ns my.app.handlers
    (:require [ajax.core :refer [GET POST]]
              [re-frame.core :refer [register-handler]))
@@ -50,7 +50,7 @@ Such callbacks should not attempt to close over `db` themselves, or make any cha
 ### Successful GET 
 
 The GET success handler:
-```
+```clojure
 (register-handler               ;; when the GET succeeds 
   :process-response             ;; the GET callback dispatched this event  
   (fn
