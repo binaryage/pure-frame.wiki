@@ -41,7 +41,7 @@ This is the simplest possible Middleware. But it isn't much of an imposter. It a
 ```Clojure
 (defn no-op 
   [handler]
-  handler))   ;; give back the same handler
+  handler)   ;; give back the same handler
 ```
 Excellent, we've just reinvented `identity`. 
 
