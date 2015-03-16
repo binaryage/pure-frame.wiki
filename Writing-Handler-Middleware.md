@@ -1,4 +1,4 @@
-> This page has nothing to do with [ring middleware](https://github.com/ring-clojure). It is about re-frame middleware used in the client. It has nothing to do with servers handling requests.
+> This page not about [ring middleware](https://github.com/ring-clojure). Instead, it is about re-frame middleware used in the client. So, nothing to do with servers processing requests.
 
 <br/>
 
@@ -94,10 +94,9 @@ Any handler "wrapped" in `trim-v` will have this slightly neater look:
 
 ### Outsideware
 
-In another page I claimed that Middleware should be called `Outsideware` because it normally does something either before or after `on-calling` to the `real handler`.  Either side. Like the bread either side of ham in a sandwich. 
+On another page, I claimed that Middleware should be called `Outsideware` because it normally does something either before or after `on-calling` to the `real handler`.  Either side. Like the bread either side of ham in a sandwich. 
 
-Here is an more sophisticated template:
- 
+Here's how that looks in code:  
 ```Clojure
 (defn my-middleware
   [handler]                 
@@ -111,7 +110,7 @@ Here is an more sophisticated template:
 
 When Middleware does something in the BEFORE position, it is often altering `db` or `v`, ahead of passing them into `handler`.  `trim-v` was this kind of Middleware - it altered `v` before on-calling. 
 
-When Middleware does something in the AFTER position it is often modifying the value returned. The built in middleware called `enrich` is an example of this.
+When Middleware does something in the AFTER position it is often modifying the value returned. The built-in middleware called `enrich` is an example of this.
 
 But not always. A great many Middleware don't change `db`, `v` or the return at all, and instead they just need to be in the pipeline to produce a side effect, like `debug`. 
 
