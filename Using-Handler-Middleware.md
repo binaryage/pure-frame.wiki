@@ -223,9 +223,9 @@ So why am I tell you that the more left middleware will run first?  Why am I say
 ```
 Well, I'm saying that because I'm talking about the "running" of the pipeline, not the building of the pipeline. 
 
-Yes, when the pipeline is being built by `comp`, `debug` is applied first, and that means it will be the closest bread wrapping that hamy handler.  And then `trim` will be the outside layer of bread again.  
+Yes, when the pipeline is being built by `comp`, `trim` is applied first, and that means it will be the closest bread wrapping that hamy handler.  And then `debug` will be the outside layer of bread again.  
 
-Which means ... when later it comes to time for us to eat this sandwich which bread do our teeth hit first?  The outside most bread wrapping. The last wrapping which was applied. The one left most in the comp.
+Which means ... when later it comes to time for us to eat this sandwich which bread do our teeth hit first?  The outside most bread wrapping. The last wrapping which was applied. The one left most in the `comp`.
 
 So at "pipeline use time" (sandwich eating time) it is the leftmost middleware that happens first, rather than "building pipeline time" (sandwich making time) when it is the rightmost middleware which is put closest to the ham.  
 
