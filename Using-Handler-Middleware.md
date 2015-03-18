@@ -66,7 +66,7 @@ You could supply this returned handler to `register-handler` if you wanted to.  
 
 #### 3. See An Example
 
-We'll start with a middleware called `trim` which is useful if you are easily offended by underscores. 
+We'll start with a middleware called `trim-v` which is useful if you are easily offended by underscores. 
 
 Say our components need to do this kind of thing:
 ```
@@ -106,22 +106,22 @@ But how?  The re-frame router calls handlers with the entire event vector and th
 
 Middleware to the rescue. We do this:
 ```clj
-(register-handler :delete-item (trim delete-handler))    ;; <== trim used here !!
+(register-handler :delete-item (trim-v delete-handler))    ;; <== trim-v used here !!
 ```
 
-`trim` is Middleware, right?  Which means:
+`trim-v` is Middleware, right?  Which means:
   - it is a function
   - you pass in a handler, and it returns a handler
 
 ```Clojure
-(trim delete-handler)      ;; returns a handler (which wraps delete-handler)
+(trim-v delete-handler)      ;; returns a handler (which wraps delete-handler)
 ```
 
-`trim` is the bread wrapping around our `delete-handler` ham. 
+`trim-v` is the bread wrapping around our `delete-handler` ham. 
 
-When the re-frame router calls the registered handler for `:delete-handler` it will now be calling a handler (created by trim) which `wraps` our handler, and which gets rid of the first annoying element of the event vector, before it gives it our handlers. 
+When the re-frame router calls the registered handler for `:delete-handler` it will now be calling a handler (created by trim-v) which `wraps` our handler, and which gets rid of the first annoying element of the event vector, before it gives it our handlers. 
 
-Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `trim` is adapter-creating, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
+Do you remember back in the day, when you thought OO was cool? So young and foolish. Your head was full of GOF Design Patterns ... like "The Adapter Pattern"?  Well, `trim-v` is adapter-creating, but in functional clothing.  Lucky those old days weren't a complete loss, right? 
 
 But not all Middleware is adaptor creating.
 
@@ -129,7 +129,7 @@ Before we move on, be aware that there's also this way to register:
 ```Clojure
 (register-handler          
    :delete-item
-   trim                    ;; <== middleware here
+   trim-v                  ;; <== middleware here
    delete-handler)         ;; <== real handler here
 ```
 
@@ -144,15 +144,15 @@ Each individual piece of `Middleware` can do one simple job, but multiple of the
 
 Middleware composes via `comp`
 ```Clojure
-(def trim-debug   (comp trim debug))     ;; comp is given two middleware
+(def trim-debug   (comp trim-v debug))     ;; comp is given two middleware
 ```
 
-`trim-debug` is Middleware.  For the moment, forget that it is a pipeline of two Middleware. See it just as you saw `trim` by itself above.  We can do this:
+`trim-debug` is Middleware.  For the moment, forget that it is a pipeline of two Middleware. See it just as you saw `trim-v` by itself above.  We can do this:
 
 ```Clojure
 (register-handler
    :delete-item
-   (trim-debug delete-handler))    ;; <== we're using it just like we used "trim"
+   (trim-debug delete-handler))    ;; <== we're using it just like we used "trim-v"
 
 (register-handler
    :delete-item
@@ -162,53 +162,53 @@ Middleware composes via `comp`
 
 What does `debug` do?  Well, it side effects and writes interesting stuff to the console. It is a wrapping which tells us what the ham has done. 
 
-`trim` was an adaptor. `debug` side-effects. Both are middleware. And they compose via `comp`. 
+`trim-v` was an adaptor. `debug` side-effects. Both are middleware. And they compose via `comp`. 
 
 Realise also that we believe in [`data` > `functions` > `macros`](https://www.youtube.com/watch?v=3oQTSP4FngY&t=414) so you can supply a vector of middleware to the 3-arity version:
 
 ```Clojure
 (register-handler
    :delete-item
-    [trim  (when goog.DEBUG debug)]
+    [trim-v  (when goog.DEBUG debug)]
    delete-handler-2) ;; <== handler here
 ```
 
 `register-handler` will take the vector you supply, remove any nils (I'm looking at that `when` above) and `comp` the result for you.  By dealing in vectors, we are dealing with data.
 
-In fact,  `register-handler` will `flatten` the middleware before it does a `comp`, so you could even supply a vector like this:   `[trim [debug another]]`  and it would be `flatten`ed and `comp`ed. This is only useful when you are incrementally building up your middleware as data in the first place.
+In fact,  `register-handler` will `flatten` the middleware before it does a `comp`, so you could even supply a vector like this:   `[trim-v [debug another]]`  and it would be `flatten`ed and `comp`ed. This is only useful when you are incrementally building up your middleware as data in the first place.
 
 
 #### 5. Middleware Factories 
 
 Sometimes you need to parameterise the actions of a Middleware. 
 
-`trim` and `debug` are Middleware but so is this:  `(path [:some :path])`. Oooohh look, parameters.
+`trim-v` and `debug` are Middleware but so is this:  `(path [:some :path])`. Oooohh look, parameters.
 
 `path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. If you must know, it works a bit like `update-in` but that's not important right now. Just know it is factory function which produces middleware. 
 
 Use it like this: 
 ```Clojure
 (def middle-w   (comp (path [:some :path]) 
-                      trim 
+                      trim-v
                       debug))   ;; 3 step pipeline
 ```
 
 #### 6. Ordering 
 
-It turns out `debug` is order dependent wrt to `trim`: 
+It turns out `debug` is order dependent wrt to `trim-v`: 
 ```Clojure
-(comp  debug trim)   <= not quite the same =>   (comp trim debug)
+(comp  debug trim-v)   <= not quite the same =>   (comp trim-v debug)
 ```
 
-`trim` does the same job in either position, but `debug` logs either the full event `[:delete-item 42]` or the trimmed event `[42]` depending on whether it comes before or after `trim` when the pipeline is run.
+`trim-v` does the same job in either position, but `debug` logs either the full event `[:delete-item 42]` or the trimmed event `[42]` depending on whether it comes before or after `trim-v` when the pipeline is run.
 
 ```Clojure
-(comp trim debug)      ;;  debug logs the trimmed event vector
+(comp trim-v debug)      ;;  debug logs the trimmed event vector
 ```
 
 The other way around:
 ```Clojure
-(comp  debug trim)       ;; debug logs the original, full event vector
+(comp  debug trim-v)       ;; debug logs the original, full event vector
 ```
 
 When we use `comp` with middleware it is the middleware on the left which is executed first when the pipeline is run. 
@@ -221,11 +221,11 @@ Wait, what?  Can that be right? Look at this:
 
 So why am I tell you that the more left middleware will run first?  Why am I saying this:
 ```
-(comp debug trim)    ;; debug runs first, then trim 
+(comp debug trim-v)    ;; debug runs first, then trim-v
 ```
 Well, I'm saying that because I'm talking about the "running" of the pipeline, not the building of the pipeline. 
 
-Yes, when the pipeline is being built by `comp`, `trim` is applied first, and that means it will be the closest bread wrapping that hamy handler.  And then `debug` will be the outside layer of bread again.  
+Yes, when the pipeline is being built by `comp`, `trim-v` is applied first, and that means it will be the closest bread wrapping that hamy handler.  And then `debug` will be the outside layer of bread again.  
 
 Which means ... when later it comes to time for us to eat this sandwich which bread do our teeth hit first?  The outside most bread wrapping. The last wrapping which was applied. The one left most in the `comp`.
 
