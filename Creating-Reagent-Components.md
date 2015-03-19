@@ -108,7 +108,7 @@ This example is taken from the tutorial:
 
 Here `timer-component` is the outer function, and it returns an inner, anonymous render function which closes over the initialised, local state `seconds-elapsed`.
 
-As before, the job of the render function is to turn data into HTML. That's the backbone. Its just that `From-2` allows your renderer to close over some state created and initialised by the outer. 
+As before, the job of the render function is to turn data into HTML. That's the backbone. Its just that `Form-2` allows your renderer to close over some state created and initialised by the outer. 
 
 In my experience, you'll use `Form-2` `components` at least 50% of the time. 
 
