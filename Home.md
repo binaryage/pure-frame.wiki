@@ -15,6 +15,7 @@
   - Testing
   - [[Alternative dispatch, routing & handling]]
   - [[Macros  WIP]]
+  - [[FAQ]]
 
 
 #### Reagent Tutorials
