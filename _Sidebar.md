@@ -11,6 +11,7 @@ Patterns:
  - [[Debugging Event Handlers]]
  - [[Alternative dispatch, routing & handling]]
  - [[Macros  WIP]]
+ - [[FAQ]]
  
 Reagent:
   - [[Creating Reagent Components]]
