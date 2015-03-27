@@ -19,7 +19,7 @@ In fact, if you do try to use a subscription in an event handler, you'll get a m
 So, if you find yourself needing to query `db` in your event handlers, and wishing you could use a subscription:
    - factor out the reusable query into a function
    - within your subscription, use that function, and wrap it in a reaction
-   - within your event handlers call the function directly.
+   - within your event handlers, call the function directly.
 
 Sketch:
 
