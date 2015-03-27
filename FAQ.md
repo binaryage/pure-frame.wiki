@@ -1,0 +1,49 @@
+### Why Can't I access Subscriptions From Event Handlers
+
+**Question**
+
+Those pesky re-frame "rules" say I can only access subscriptions in components, and not in event handlers. But, in my event handlers, I need to use the same query. Why can't I use a subscription in there?  I am the Che Guevara  of the reagent world, and I will not be oppressed by their filthy capitalist, pig dog rules!!!
+
+**Answer**
+
+Think about a subscription handler as: 
+   1.  A query function  `(db) -> val`. 
+   2.  some `reaction` wrapping around the outside 
+
+That `reaction` wrapping part is for when you need "a stream" of updates over time. Components need to be told when "app-db" changes (so they can rerender).
+
+But event handlers don't need a stream. They need a one-off value, based off the db param supplied.
+
+In fact, if you do try to use a subscription in an event handler, you'll get a memory leak.  The `reaction` won't get properly `disposed` (which is automatically done for you when a Signal chain feeds through into a component). 
+
+So, if you find yourself needing to query `db` in your event handlers, and wishing you could use a subscription:
+   - factor out the reusable query into a function
+   - within your subscription, use that function, and wrap it in a reaction
+   - within your event handlers call the function directly.
+
+Sketch:
+
+```
+(defn my-query
+   [db v]
+   .....)   ;; return something interesting value based on db
+
+(register-sub 
+    :some-id
+    (fn [app-db v]
+       (reaction (my-query @app-db v))))     ;; using my-query here with @app-dp
+
+(register-handler
+    :h-id
+    (fn [db v] 
+       (let [calc   (my-query db v)]        ;; using my-query here
+           .... use calc)))
+```
+
+Now `my-query` is available for use by event handlers, free of the `reaction` wrapping. 
+
+
+And, yes, come the revolution, I'm sure we'll be the first ones against the wall. :-)
+
+
+-------
