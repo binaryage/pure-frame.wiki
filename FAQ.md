@@ -1,4 +1,4 @@
-### Why Can't I access Subscriptions From Event Handlers
+### 1. Why Can't I access Subscriptions From Event Handlers
 
 **Question**
 
