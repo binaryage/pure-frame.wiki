@@ -113,6 +113,53 @@ I know, I know. Outrageous, right?  Want to play some cards?  For money?
 
 BTW, you might also be able to do this by putting a piece of middleware on every handler, and having it do the necessary processing before the real handler gets to work.  Middleware is flexible stuff.
 
+##  Multiple handlers For The One Event
+
+Imagine that you are writing a realtime game.  Every "tick" (16ms?) stuff has to happen. 
+
+To drive the animation side of things, you want to do this `(dispatch [:next-tick])` at a regular interval and, in response, have N event handlers run. 
+
+Except re-frame doesn't allow for that.  Only one event handler can be registered for this `:next-tick` event. 
+
+And it gets worse: the set of N handlers is dynamic. Over time, handlers are being added and removed. And re-frame doesn't allow for de-registration. 
+
+Here's a solution sketch ...
+
+Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
+```
+(defn re-trigger-timer 
+  [] 
+  (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
+```
+
+Next, we to store the `ids` of all N handlers in app-db itself.  Say in a vector available via `:tick-handlers`. 
+
+And we provide a way for handlers to be added  (via their id):
+```
+(register-handler
+   :add-tick-handler-id         ;; usage:  (dispatch [:add-tick-handler-id :some-other-id])
+   (fn [db [_ tick-handler-id]
+     (update-in db [:tick-handlers] conj tick-handler-id)))
+```
+
+and removed:
+```
+(register-handler
+   :remove-tick-handler
+   (fn [db [_  tick-handler-id]
+      ...))     ;; remove tick-handler-id from :tick-handlers
+```
+
+And finally, this is what happens each tick:
+```
+(register-handler
+   :next-tick
+   (fn [db v]
+     (let [hs  (map re-frame.handlers/lookup-handler (:tick-handlers db))]
+       (re-trigger-timer)               ;; run it again in 16 ms
+       (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, progressively updating db
+```
+
 
 ## Some Crazy Hard Requirement
 
