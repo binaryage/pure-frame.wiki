@@ -30,7 +30,7 @@ Here's an alternative way:
 ```
 
 Here's how you do it:
-```
+```clojure
 (defn- to-sub
   [[binding sub]]
   `[~binding (re-frame.core/subscribe ~sub)])
@@ -48,7 +48,7 @@ Here's how you do it:
 ```
 
 There's another subtle reason to like this macro:  If ever you `subscribe` in a component, but then never use the result of the subscription, you'll have created a small memory leak.
-```
+```clojure
 (def my-component
    []
    (let [name (subscribe [:a :b])]   ;; subscribe here
