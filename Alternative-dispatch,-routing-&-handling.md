@@ -130,27 +130,27 @@ We store the `event-ids` of all N handlers in `app-db` itself, say, in a vector 
 And we provide a way for tick handler ids to be added:
 ```
 (register-handler
-   :add-tick-handler-id    ;; usage: (dispatch [:add-tick-handler-id :some-id])
-   (fn [db [_ tick-handler-id]
-     (update-in db [:tick-handler-ids] conj tick-handler-id)))
+  :add-tick-handler-id    ;; usage: (dispatch [:add-tick-handler-id :some-id])
+  (fn [db [_ tick-handler-id]
+    (update-in db [:tick-handler-ids] conj tick-handler-id)))
 ```
 
 and removed:
 ```
 (register-handler
-   :remove-tick-handler-id    ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
-   (fn [db [_  tick-handler-id]
-      ...))     ;; remove tick-handler-id from :tick-handlers
+  :remove-tick-handler-id    ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
+  (fn [db [_  tick-handler-id]
+     ...))     ;; remove tick-handler-id from :tick-handlers
 ```
 
 And finally, this is what happens each tick:
 ```
 (register-handler
-   :next-tick
-   (fn [db v]
-     (let [hs  (map re-frame.handlers/lookup-handler (:tick-handler-ids db))]
-       (re-trigger-timer)               ;; run it again in 16 ms, see below
-       (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, updating db
+  :next-tick
+  (fn [db v]
+    (let [hs  (map re-frame.handlers/lookup-handler (:tick-handler-ids db))]
+      (re-trigger-timer)               ;; run it again in 16 ms, see below
+      (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, updating db
 ```
 
 Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
