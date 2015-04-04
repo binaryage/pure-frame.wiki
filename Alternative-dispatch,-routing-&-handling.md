@@ -55,7 +55,7 @@ First, write an alternative dispatch:
 ```
 
 Make all your components use it (instead of the standard `dispatch`):
-```
+```clj
 (my-dispatch  {:event-id  :something :values [ 1 2 3 4]})  ;; dispatch a map!
 ```
 
@@ -92,12 +92,12 @@ Use it like this
 ```
 
 which will actually end up as:
-```
+```clj
 (dispatch [:must-see :something 10 20])   ;; :must-see is on the front
 ```
 
 And then:
-```
+```clj
 (register-handler 
    :must-see         ;; This handler sees every event!! 
    (fn [db v]
@@ -128,7 +128,7 @@ Here's a solution sketch ...
 Store the `event-ids` for all N handlers in `app-db` itself in a vector off `:tick-handler-ids`. 
 
 Provide a way for tick handler ids to be added:
-```
+```clj
 (register-handler
   :add-tick-handler-id    ;; usage: (dispatch [:add-tick-handler-id :some-id])
   (fn [db [_ tick-handler-id]
@@ -136,7 +136,7 @@ Provide a way for tick handler ids to be added:
 ```
 
 and removed:
-```
+```clj
 (register-handler
   :remove-tick-handler-id   ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
   (fn [db [_  tick-handler-id]
@@ -144,7 +144,7 @@ and removed:
 ```
 
 And finally, this is what happens each tick:
-```
+```clj
 (register-handler
   :next-tick
   (fn [db v]
@@ -154,7 +154,7 @@ And finally, this is what happens each tick:
 ```
 
 Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
-```
+```clj
 (defn re-trigger-timer 
   [] 
   (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
