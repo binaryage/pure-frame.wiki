@@ -129,38 +129,50 @@ Store the `event-ids` for all N handlers in `app-db` itself in a vector off `:ti
 
 Provide a way for tick handler ids to be added:
 ```clj
+;; usage: (dispatch [:add-tick-handler-ids [:some-id :another-id ...]])
 (register-handler
-  :add-tick-handler-id    ;; usage: (dispatch [:add-tick-handler-id :some-id])
-  (fn [db [_ tick-handler-id]]
-    (update db :tick-handler-ids (fnil conj #{}) tick-handler-id)))
+ :add-tick-handler-ids trim-v
+ (fn [db [ids]] (update db :tick-handler-ids (fnil into #{}) ids)))
 ```
 
 and removed:
 ```clj
+;; usage: (dispatch [:remove-tick-handler-ids [:id1 :id2 ...]])
 (register-handler
-  :remove-tick-handler-id   ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
-  (fn [db [_  tick-handler-id]]
-     (update db :tick-handler-ids disj tick-handler-id)))    ;; remove tick-handler-id from :tick-handler-ids
+ :remove-tick-handler-ids trim-v
+ (fn [db [ids]] (update db :tick-handler-ids #(apply disj % ids))))
 ```
 
 And finally, this is what happens each tick:
 ```clj
 (register-handler
-  :next-tick
-  (fn [db v]
-    (let [hs  (map re-frame.handlers/lookup-handler (:tick-handler-ids db))]
-      (re-trigger-timer)               ;; run again in 16 ms, see below
-      (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, updating db
+ :next-tick
+ (fn [db v]
+   (re-trigger-timer)                      ;; run again in 16 ms, see below
+   (transduce                              ;; run all the handlers, updating db
+    (map re-frame.handlers/lookup-handler)
+    (completing (fn [db h] (h db v)))
+    db (:tick-handler-ids db))))
 ```
 
 Use reagent's `next-tick` capability (based on requestAnimationFrame) to dispatch (at 16ms in the future):
+
 ```clj
 (defn re-trigger-timer 
-  [] 
-  (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
+  [] (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
 ```
 
-The only offensive public act here was the use of `re-frame.handlers/lookup-handler` within the `:next-tick` handler. I won't tell if you don't. But if it worries you too much, then you'd go to a bit more trouble and write your own mini registration and lookup infrastructure specifically for these tick handlers. 
+Since `register-handler` automatically injects the `pure` middleware, any of the handlers registered via the `:add-tick-handler-ids` event **must** be registered via the more lower level `re-frame.handlers/register-base` fn instead, like so:
+
+```clj
+(re-frame.handlers/register-base
+  :tick-child1
+  (fn [db _] (info :tick-child1) db))
+```
+
+In this case, the `db` value passed to such an handler already is "pure", since its passed directly via the already pure `:next-tick` handler above. However this too means, that you cannot `dispatch` normal events to such handlers anymore. This should not be an issue in practice, since they're continuously triggered by `:next-tick`...
+
+The only other offensive public act here was the use of `re-frame.handlers/lookup-handler` within the `:next-tick` handler. I won't tell if you don't. But if it worries you too much, then you'd go to a bit more trouble and write your own mini registration and lookup infrastructure specifically for these tick handlers. 
 
 
 ## Some Crazy Hard Requirement
