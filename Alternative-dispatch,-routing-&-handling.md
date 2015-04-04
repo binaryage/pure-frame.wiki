@@ -78,7 +78,7 @@ Whenever an event is dispatched I want two handlers to be called:
 
 Turns out we can do that. 
 
-Again, let's use a variation on dispatch:
+Again, let's use a variation on `dispatch`:
 ```clj
 (defn my-dispatch
   [event-v]
@@ -132,7 +132,7 @@ Provide a way for tick handler ids to be added:
 (register-handler
   :add-tick-handler-id    ;; usage: (dispatch [:add-tick-handler-id :some-id])
   (fn [db [_ tick-handler-id]
-    (update-in db [:tick-handler-ids] conj tick-handler-id)))
+    (update-in db [:tick-handler-ids] conj tick-handler-ids)))
 ```
 
 and removed:
@@ -140,7 +140,7 @@ and removed:
 (register-handler
   :remove-tick-handler-id   ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
   (fn [db [_  tick-handler-id]
-     ...))     ;; remove tick-handler-id from :tick-handlers
+     ...))     ;; remove tick-handler-id from :tick-handler-ids
 ```
 
 And finally, this is what happens each tick:
