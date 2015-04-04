@@ -115,19 +115,19 @@ BTW, you might also be able to do this by putting a piece of middleware on every
 
 ##  Multiple handlers For The One Event
 
-Imagine that you are writing a realtime game. 
+Imagine that you are writing a game. 
 
-To drive the animation side of things, you want to `(dispatch [:next-tick])` at a regular interval (16ms?) and, in response, have N event handlers run. 
+To drive the animations, you want to `(dispatch [:next-tick])` at a regular cadence (16ms?) and, in response, have N different event handlers run. 
 
-Except, re-frame doesn't allow for that.  Only one event handler can be registered for `:next-tick`. 
+Except, re-frame doesn't allow for that.  Only one handler can be registered for an event like `:next-tick`. 
 
-And it gets worse: in our game, the set of N handlers is dynamic. Over time, handlers are being added and removed. And re-frame doesn't allow for de-registration. 
+And there's a further problem: in our game, the set of N different handlers is dynamic. Over time, handlers are being added and removed. And re-frame doesn't allow for de-registration. 
 
-The good news: this is all possible. Here's a sketch ...
+Here's a solution sketch ...
 
-We store the `event-ids` of all N handlers in `app-db` itself, say, in a vector off `:tick-handler-ids`. 
+Store the `event-ids` for all N handlers in `app-db` itself in a vector off `:tick-handler-ids`. 
 
-And we provide a way for tick handler ids to be added:
+Provide a way for tick handler ids to be added:
 ```
 (register-handler
   :add-tick-handler-id    ;; usage: (dispatch [:add-tick-handler-id :some-id])
@@ -149,7 +149,7 @@ And finally, this is what happens each tick:
   :next-tick
   (fn [db v]
     (let [hs  (map re-frame.handlers/lookup-handler (:tick-handler-ids db))]
-      (re-trigger-timer)               ;; run it again in 16 ms, see below
+      (re-trigger-timer)               ;; run again in 16 ms, see below
       (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, updating db
 ```
 
@@ -160,7 +160,7 @@ Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
   (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
 ```
 
-The only potentially offensive public act here was the use of `re-frame.handlers/lookup-handler` within the `:next-tick` handler. I won't tell if you don't. But if it worries you too much, then you'd go to a bit more trouble and write your own little registration and lookup process specifically for these tick handlers. 
+The only offensive public act here was the use of `re-frame.handlers/lookup-handler` within the `:next-tick` handler. I won't tell if you don't. But if it worries you too much, then you'd go to a bit more trouble and write your own mini registration and lookup infrastructure specifically for these tick handlers. 
 
 
 ## Some Crazy Hard Requirement
