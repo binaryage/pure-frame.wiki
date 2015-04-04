@@ -125,7 +125,7 @@ And there's a further problem: in our game, the set of N different handlers is d
 
 Here's a solution sketch ...
 
-Store the `event-ids` for all N handlers in `app-db` itself in a vector off `:tick-handler-ids`. 
+Store the `event-ids` for all N handlers in `app-db` itself in a set of `:tick-handler-ids`. 
 
 Provide a way for tick handler ids to be added:
 ```clj
