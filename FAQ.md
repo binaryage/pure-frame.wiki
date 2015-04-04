@@ -23,7 +23,7 @@ So, if you find yourself needing to query `db` in your event handlers, and wishi
 
 Sketch:
 
-```
+```clojure
 (defn my-query
    [db v]
    .....)   ;; return something interesting value based on db
