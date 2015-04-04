@@ -3,7 +3,7 @@
 There is a trap when writing DOM event handlers. Notice we are talking here about DOM event handlers, not re-frame event handlers. So this page is about reagent, not really about re-frame (except for the bit at the end).
 
 This code looks innocent enough:
-```
+```clojure
   :on-mouse-out  #(reset! my-over-atom false)
 ```
 
@@ -25,7 +25,7 @@ falsy values. So 'nil' is a safe return value.
 Below, 'handler-fn' is a macro which will stop you from inadvertently 
 returning false in a handler.
 
-```
+```clojure
 (defmacro handler-fn
   ([& body]
     `(fn [~'event] ~@body nil)))  ;; force return nil
@@ -33,10 +33,10 @@ returning false in a handler.
 
 
 ### Usage Examples:
-```
+```clojure
   :on-mouse-out  (handler-fn (reset! over-atom false))
 ```
-```
+```clojure
   :on-mouse-out  (handler-fn
                     (reset! over-atom false)   ;; notice: no need for a 'do'
                     (now do something else)
@@ -58,6 +58,6 @@ https://github.com/facebook/react/blob/0.12-stable/src/browser/eventPlugins/Simp
 Re-frame's `dispatch` returns nil, making it safe to use unwrapped by `handler-fn`. 
 
 This is okay:
-```
+```clojure
 :on-mouse-out  #(dispatch [:something]) 
 ```
