@@ -115,24 +115,24 @@ BTW, you might also be able to do this by putting a piece of middleware on every
 
 ##  Multiple handlers For The One Event
 
-Imagine that you are writing a realtime game.  Every "tick" (16ms?) stuff has to happen. 
+Imagine that you are writing a realtime game. 
 
-To drive the animation side of things, you want to `(dispatch [:next-tick])` at a regular interval and, in response, have N event handlers run. 
+To drive the animation side of things, you want to `(dispatch [:next-tick])` at a regular interval (16ms?) and, in response, have N event handlers run. 
 
 Except, re-frame doesn't allow for that.  Only one event handler can be registered for `:next-tick`. 
 
 And it gets worse: in our game, the set of N handlers is dynamic. Over time, handlers are being added and removed. And re-frame doesn't allow for de-registration. 
 
-The good news, is that it is still possible. Here's a sketch ...
+The good news: this is all possible. Here's a sketch ...
 
-We to store the `ids` of all N handlers in `app-db` itself, say, in a vector off `:tick-handlers`. 
+We to store the `event-ids` of all N handlers in `app-db` itself, say, in a vector off `:tick-handler-ids`. 
 
 And we provide a way for tick handler ids to be added:
 ```
 (register-handler
    :add-tick-handler-id         ;; usage:  (dispatch [:add-tick-handler-id :some-other-id])
    (fn [db [_ tick-handler-id]
-     (update-in db [:tick-handlers] conj tick-handler-id)))
+     (update-in db [:tick-handler-ids] conj tick-handler-id)))
 ```
 
 and removed:
@@ -148,7 +148,7 @@ And finally, this is what happens each tick:
 (register-handler
    :next-tick
    (fn [db v]
-     (let [hs  (map re-frame.handlers/lookup-handler (:tick-handlers db))]
+     (let [hs  (map re-frame.handlers/lookup-handler (:tick-handler-ids db))]
        (re-trigger-timer)               ;; run it again in 16 ms, see below
        (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, progressively updating db
 ```
