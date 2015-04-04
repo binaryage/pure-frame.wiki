@@ -138,7 +138,7 @@ And we provide a way for tick handler ids to be added:
 and removed:
 ```
 (register-handler
-  :remove-tick-handler-id    ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
+  :remove-tick-handler-id   ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
   (fn [db [_  tick-handler-id]
      ...))     ;; remove tick-handler-id from :tick-handlers
 ```
