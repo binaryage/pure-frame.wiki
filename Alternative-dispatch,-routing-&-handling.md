@@ -125,7 +125,7 @@ And it gets worse: in our game, the set of N handlers is dynamic. Over time, han
 
 The good news: this is all possible. Here's a sketch ...
 
-We to store the `event-ids` of all N handlers in `app-db` itself, say, in a vector off `:tick-handler-ids`. 
+We store the `event-ids` of all N handlers in `app-db` itself, say, in a vector off `:tick-handler-ids`. 
 
 And we provide a way for tick handler ids to be added:
 ```
