@@ -117,24 +117,17 @@ BTW, you might also be able to do this by putting a piece of middleware on every
 
 Imagine that you are writing a realtime game.  Every "tick" (16ms?) stuff has to happen. 
 
-To drive the animation side of things, you want to do this `(dispatch [:next-tick])` at a regular interval and, in response, have N event handlers run. 
+To drive the animation side of things, you want to `(dispatch [:next-tick])` at a regular interval and, in response, have N event handlers run. 
 
-Except re-frame doesn't allow for that.  Only one event handler can be registered for this `:next-tick` event. 
+Except, re-frame doesn't allow for that.  Only one event handler can be registered for `:next-tick`. 
 
-And it gets worse: the set of N handlers is dynamic. Over time, handlers are being added and removed. And re-frame doesn't allow for de-registration. 
+And it gets worse: in our game, the set of N handlers is dynamic. Over time, handlers are being added and removed. And re-frame doesn't allow for de-registration. 
 
-Here's a solution sketch ...
+The good news, is that it is still possible. Here's a sketch ...
 
-Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
-```
-(defn re-trigger-timer 
-  [] 
-  (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
-```
+We to store the `ids` of all N handlers in `app-db` itself, say, in a vector off `:tick-handlers`. 
 
-Next, we to store the `ids` of all N handlers in app-db itself.  Say in a vector available via `:tick-handlers`. 
-
-And we provide a way for handlers to be added  (via their id):
+And we provide a way for tick handler ids to be added:
 ```
 (register-handler
    :add-tick-handler-id         ;; usage:  (dispatch [:add-tick-handler-id :some-other-id])
@@ -145,7 +138,7 @@ And we provide a way for handlers to be added  (via their id):
 and removed:
 ```
 (register-handler
-   :remove-tick-handler
+   :remove-tick-handler-id         ;; usage:  (dispatch [:remove-tick-handler-id  :an-id])
    (fn [db [_  tick-handler-id]
       ...))     ;; remove tick-handler-id from :tick-handlers
 ```
@@ -156,10 +149,16 @@ And finally, this is what happens each tick:
    :next-tick
    (fn [db v]
      (let [hs  (map re-frame.handlers/lookup-handler (:tick-handlers db))]
-       (re-trigger-timer)               ;; run it again in 16 ms
+       (re-trigger-timer)               ;; run it again in 16 ms, see below
        (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, progressively updating db
 ```
 
+Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
+```
+(defn re-trigger-timer 
+  [] 
+  (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
+```
 
 ## Some Crazy Hard Requirement
 
@@ -190,4 +189,3 @@ Sketch:
 If you go this way, you'll be using very little of re-frame.  The dispatch might looks similar, but the routing and registering is done in whatever advanced/complicated way you need.  But you do it by plugging into re-frame, and building on top of it, rather than replacing it outright. 
 
 In the future, we might try to figure out how to do a "real" plugins API.  The above is as good as we've got for the moment. 
-
