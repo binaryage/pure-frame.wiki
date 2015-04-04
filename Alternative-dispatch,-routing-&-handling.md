@@ -160,6 +160,9 @@ Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
   (reagent/next-tick (fn [] (dispatch [:next-tick])))) 
 ```
 
+The only potentially offensive public act here was the use of `re-frame.handlers/lookup-handler` within the `:next-tick` handler. I won't tell if you don't. But if it worries you too much, then you'd go to a bit more trouble and write your own little registration and lookup process specifically for these tick handlers. 
+
+
 ## Some Crazy Hard Requirement
 
 What happens if the routing requirement is just too different? For example ... 
