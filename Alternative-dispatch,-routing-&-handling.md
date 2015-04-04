@@ -131,16 +131,16 @@ Provide a way for tick handler ids to be added:
 ```clj
 (register-handler
   :add-tick-handler-id    ;; usage: (dispatch [:add-tick-handler-id :some-id])
-  (fn [db [_ tick-handler-id]
-    (update-in db [:tick-handler-ids] conj tick-handler-ids)))
+  (fn [db [_ tick-handler-id]]
+    (update db :tick-handler-ids (fnil conj #{}) tick-handler-id)))
 ```
 
 and removed:
 ```clj
 (register-handler
   :remove-tick-handler-id   ;; usage: (dispatch [:remove-tick-handler-id  :an-id])
-  (fn [db [_  tick-handler-id]
-     ...))     ;; remove tick-handler-id from :tick-handler-ids
+  (fn [db [_  tick-handler-id]]
+     (update db :tick-handler-ids disj tick-handler-id)))    ;; remove tick-handler-id from :tick-handler-ids
 ```
 
 And finally, this is what happens each tick:
@@ -153,7 +153,7 @@ And finally, this is what happens each tick:
       (reduce  #(%2 %1 v) db hs)))     ;; run all the handlers, updating db
 ```
 
-Use reagent's `next-tick` capability to dispatch (at 16ms in the future):
+Use reagent's `next-tick` capability (based on requestAnimationFrame) to dispatch (at 16ms in the future):
 ```clj
 (defn re-trigger-timer 
   [] 
