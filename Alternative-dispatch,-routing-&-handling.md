@@ -170,7 +170,7 @@ Since `register-handler` automatically injects the `pure` middleware, any of the
   (fn [db _] (info :tick-child1) db))
 ```
 
-In this case, the `db` value passed to such an handler already is "pure", since its passed directly via the already pure `:next-tick` handler above. However this too means, that you cannot `dispatch` normal events to such handlers anymore. This should not be an issue in practice, since they're continuously triggered by `:next-tick`...
+In this case, the `db` value passed to such a handler is already "pure", since it's passed directly via the pure `:next-tick` handler above. However, this too means that you cannot `dispatch` normal events to such handlers anymore. This should not be an issue in practice, since they're continuously triggered by `:next-tick`...
 
 The only other offensive public act here was the use of `re-frame.handlers/lookup-handler` within the `:next-tick` handler. I won't tell if you don't. But if it worries you too much, then you'd go to a bit more trouble and write your own mini registration and lookup infrastructure specifically for these tick handlers. 
 
