@@ -15,6 +15,9 @@
   - Testing
   - [[Alternative dispatch, routing & handling]]
   - [[Macros  WIP]]
+
+General:
+ - [[External Resources]]
   - [[FAQ]]
 
 
