@@ -45,7 +45,7 @@ Now `my-query` is available for use by event handlers, free of the `reaction` wr
 
 And, yes, come the revolution, I'm sure we'll be the first ones against the wall. :-)
 
-### 2. Can I access Other Subscriptions In A Subscription Handler
+### 2. Subscriptions In A Subscription Handler?
 
 **Question**
 
