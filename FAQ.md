@@ -49,7 +49,7 @@ And, yes, come the revolution, I'm sure we'll be the first ones against the wall
 
 **Question**
 
-I'd like to use one subscription in another subscription handlers. Is that okay?  If so how should I do it?
+I'd like to use one subscription in another subscription handler. Is that okay?  If so how should I do it?
 
 **Answer**
 
