@@ -77,7 +77,7 @@ Yes, it is fine to do that. Here's how it would look:
     (reaction (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
 
-Notice that the `subscribe` calls are **not** inside a `reaction`.  **The following would be wrong**:
+In the above, notice that `subscribe` calls are **not** inside a `reaction`.  **The following version is wrong**:
 
 ```clojure
 (register-sub
