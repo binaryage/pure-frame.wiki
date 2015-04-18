@@ -83,7 +83,7 @@ In the above, notice that `subscribe` calls are **not** inside a `reaction`.  **
 (register-sub
   :table-data
   (fn [db _] 
-    (reaction                             ;; <---  a reaction wrapping subscribes is wrong
+    (reaction                  ;; <---  a reaction wrapping subscribes is wrong
       (let [data          (subscribe [:data])                
             type-filter   (subscribe [:filter])              
             sort-order    (subscribe [:sort-order])]         
