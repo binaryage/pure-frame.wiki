@@ -45,5 +45,35 @@ Now `my-query` is available for use by event handlers, free of the `reaction` wr
 
 And, yes, come the revolution, I'm sure we'll be the first ones against the wall. :-)
 
+### 2. Can I access Other Subscriptions In A Subscription Handler
 
--------
+**Question**
+
+I'd like to use one subscription in another subscription handlers. Is that okay?  If so how should I do it?
+
+**Answer**
+
+Yes, it is fine to do that. Here's how it would look: 
+
+```
+(register-sub
+  :data
+  (fn [db _] (reaction (:data @db))))
+
+(register-sub
+  :sort-order
+  (fn [db _] (reaction (:sort-order @db))))
+
+(register-sub
+  :filter
+  (fn [db _] (reaction (:filter @db))))
+
+(register-sub
+  :table-data
+  (fn [db _] 
+    (let [data          (subscribe [:data])                ;; <--- 
+          type-filter   (subscribe [:filter])              ;; <--- 
+          sort-order    (subscribe [:sort-order])]         ;; <--- 
+    (reaction (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
+```
+
