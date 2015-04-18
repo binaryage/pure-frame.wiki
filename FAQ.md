@@ -78,7 +78,9 @@ Yes, it is fine to do that. Here's how it would look:
 ```
 
 Notice that the `subscribe` calls are **not** inside a `reaction`.  **This would be wrong**:
-ister-sub
+
+```clojure
+(register-sub
   :table-data
   (fn [db _] 
     (reaction                                          ;; <---  reactionwrapping subscribes is wrong
@@ -86,3 +88,4 @@ ister-sub
             type-filter   (subscribe [:filter])              
             sort-order    (subscribe [:sort-order])]         
       (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
+```
