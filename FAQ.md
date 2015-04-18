@@ -55,7 +55,7 @@ I'd like to use one subscription in another subscription handler. Is that okay? 
 
 Yes, it is fine to do that. Here's how it would look: 
 
-```
+```clojure
 (register-sub
   :data
   (fn [db _] (reaction (:data @db))))
@@ -77,3 +77,12 @@ Yes, it is fine to do that. Here's how it would look:
     (reaction (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
 
+Notice that the `subscribe` calls are **not** inside a `reaction`.  **This would be wrong**:
+ister-sub
+  :table-data
+  (fn [db _] 
+    (reaction                                          ;; <---  reactionwrapping subscribes is wrong
+      (let [data          (subscribe [:data])                
+            type-filter   (subscribe [:filter])              
+            sort-order    (subscribe [:sort-order])]         
+      (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
