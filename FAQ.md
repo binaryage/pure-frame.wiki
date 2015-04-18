@@ -77,13 +77,13 @@ Yes, it is fine to do that. Here's how it would look:
     (reaction (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
 
-Notice that the `subscribe` calls are **not** inside a `reaction`.  **This would be wrong**:
+Notice that the `subscribe` calls are **not** inside a `reaction`.  **The following would be wrong**:
 
 ```clojure
 (register-sub
   :table-data
   (fn [db _] 
-    (reaction                                          ;; <---  reactionwrapping subscribes is wrong
+    (reaction                             ;; <---  a reaction wrapping subscribes is wrong
       (let [data          (subscribe [:data])                
             type-filter   (subscribe [:filter])              
             sort-order    (subscribe [:sort-order])]         
