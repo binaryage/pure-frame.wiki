@@ -93,11 +93,11 @@ In the above, the `subscribe` calls are **not** themselves inside a `reaction`. 
       (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
 
-### N. Can I Add An FAQs?
+### N. Can I Add An FAQ Entry?
 
 **Question**
 
-I'd like to add an FAQ. Can I do that?
+I'd like to add an FAQ question and answer. Can I do that?
 
 **Answer**
 
