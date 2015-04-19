@@ -26,26 +26,25 @@ Sketch:
 ```clojure
 (defn my-query
    [db v]
-   .....)   ;; return something interesting value based on db
+   .....)   ;; return some interesting value based on db
 
 ;; a subscription handler
-;; needs to produce a "stream" of changes, based on the query
+;; needs to produce a "stream" of changes, based on my-query
 (register-sub 
   :some-id
   (fn [app-db v]
-    (reaction (my-query @app-db v))))    ;; using my-query with @app-dp, wrapped in reaction
+    (reaction (my-query @app-db v)))) ;; use my-query with @app-dp, wrapped in reaction
 
 ;; an event handler
 ;; needs to perform the query once, to obtain a value.
 (register-handler
   :h-id
   (fn [db v] 
-    (let [calc   (my-query db v)]        ;; using my-query here
+    (let [calc   (my-query db v)]        ;; use my-query to get a one off value
        .... use calc)))
 ```
 
-Now `my-query` is available for use by event handlers, free of the `reaction` wrapping. 
-
+So now `my-query` is available for use by event handlers, free of the `reaction` wrapping. 
 
 And, yes, come the revolution, I'm sure we'll be the first ones against the wall. :-)
 
@@ -79,18 +78,18 @@ Yes, it is fine to do that. Here's an example:
           type-filter   (subscribe [:filter])              ;; <--- and here
           sort-order    (subscribe [:sort-order])]         ;; <--- and here
 
-    ;; the final returned reaction uses returns from the above
+    ;; the final returned reaction uses returns from the suubscribe calls above
     ;; remember to deref the returned values
     (reaction (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
 
-In the above, the `subscribe` calls are **not** themselves inside a `reaction`. Rather the return of these calls is used in a later reaction.  **The following version is the wrong way to do it:**:
+Note: in the above, the `subscribe` calls are **not** themselves inside a `reaction`. Rather the return of these calls is used in the final reaction.  **The following version is the wrong way to do it:**:
 
 ```clojure
 (register-sub
   :table-data
   (fn [db _] 
-    (reaction                  ;; <---  this reaction wraps subscribe call - WRONG
+    (reaction                  ;; <---  reaction wraps calls to subscribe - IS WRONG
       (let [data          (subscribe [:data])                
             type-filter   (subscribe [:filter])              
             sort-order    (subscribe [:sort-order])]         
