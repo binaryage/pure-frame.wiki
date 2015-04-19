@@ -28,11 +28,15 @@ Sketch:
    [db v]
    .....)   ;; return something interesting value based on db
 
+;; a subscription handler
+;; needs to produce a "stream" of changes, based on the query
 (register-sub 
     :some-id
     (fn [app-db v]
-       (reaction (my-query @app-db v))))     ;; using my-query here with @app-dp
+       (reaction (my-query @app-db v))))    ;; using my-query here with @app-dp, wrapped in reaction
 
+;; an event handler
+;; needs to perform the query once, to obtain a value.
 (register-handler
     :h-id
     (fn [db v] 
