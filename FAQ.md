@@ -31,17 +31,17 @@ Sketch:
 ;; a subscription handler
 ;; needs to produce a "stream" of changes, based on the query
 (register-sub 
-    :some-id
-    (fn [app-db v]
-       (reaction (my-query @app-db v))))    ;; using my-query with @app-dp, wrapped in reaction
+  :some-id
+  (fn [app-db v]
+    (reaction (my-query @app-db v))))    ;; using my-query with @app-dp, wrapped in reaction
 
 ;; an event handler
 ;; needs to perform the query once, to obtain a value.
 (register-handler
-    :h-id
-    (fn [db v] 
-       (let [calc   (my-query db v)]        ;; using my-query here
-           .... use calc)))
+  :h-id
+  (fn [db v] 
+    (let [calc   (my-query db v)]        ;; using my-query here
+       .... use calc)))
 ```
 
 Now `my-query` is available for use by event handlers, free of the `reaction` wrapping. 
