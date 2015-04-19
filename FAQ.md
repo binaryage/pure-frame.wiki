@@ -76,7 +76,7 @@ Yes, it is fine to do that. Here's an example:
 (register-sub
   :table-data
   (fn [db _] 
-    (let [data          (subscribe [:data])           ;; <--- subscribe used here
+    (let [data          (subscribe [:data])          ;; <--- subscribe used here
           type-filter   (subscribe [:filter])        ;; <--- and here
           sort-order    (subscribe [:sort-order])]   ;; <--- and here
 
