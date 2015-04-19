@@ -33,7 +33,7 @@ Sketch:
 (register-sub 
     :some-id
     (fn [app-db v]
-       (reaction (my-query @app-db v))))    ;; using my-query here with @app-dp, wrapped in reaction
+       (reaction (my-query @app-db v))))    ;; using my-query with @app-dp, wrapped in reaction
 
 ;; an event handler
 ;; needs to perform the query once, to obtain a value.
