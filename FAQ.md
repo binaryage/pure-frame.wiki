@@ -45,15 +45,15 @@ Now `my-query` is available for use by event handlers, free of the `reaction` wr
 
 And, yes, come the revolution, I'm sure we'll be the first ones against the wall. :-)
 
-### 2. Subscriptions In A Subscription Handler?
+### 2. Can I Use A Subscribe in A Subscription Handler?
 
 **Question**
 
-I'd like to use one subscription in another subscription handler. Is that okay?  If so how should I do it?
+I'd like to call one subscription in another subscription handler. Is that okay?  If so, how should I do it?
 
 **Answer**
 
-Yes, it is fine to do that. Here's how it would look: 
+Yes, it is fine to do that. Here's an example: 
 
 ```clojure
 (register-sub
@@ -71,21 +71,35 @@ Yes, it is fine to do that. Here's how it would look:
 (register-sub
   :table-data
   (fn [db _] 
-    (let [data          (subscribe [:data])                ;; <--- 
-          type-filter   (subscribe [:filter])              ;; <--- 
-          sort-order    (subscribe [:sort-order])]         ;; <--- 
+    (let [data          (subscribe [:data])                ;; <--- subscribe used here
+          type-filter   (subscribe [:filter])              ;; <--- and here
+          sort-order    (subscribe [:sort-order])]         ;; <--- and here
+
+    ;; the final returned reaction uses returns from the above
+    ;; remember to deref the returned values
     (reaction (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
 
-In the above, notice that `subscribe` calls are **not** inside a `reaction`.  **The following version is wrong**:
+In the above, the `subscribe` calls are **not** themselves inside a `reaction`. Rather the return of these calls is used in a later reaction.  **The following version is the wrong way to do it:**:
 
 ```clojure
 (register-sub
   :table-data
   (fn [db _] 
-    (reaction                  ;; <---  a reaction wrapping subscribes is wrong
+    (reaction                  ;; <---  this reaction wraps subscribe call - WRONG
       (let [data          (subscribe [:data])                
             type-filter   (subscribe [:filter])              
             sort-order    (subscribe [:sort-order])]         
       (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
+
+### N. Can I Add An FAQs?
+
+**Question**
+
+I'd like to add an FAQ. Can I do that?
+
+**Answer**
+
+Yes, please put one here if you think it useful!  Then open an issue to get it reviewed.  Many Thanks!!
+
