@@ -35,7 +35,7 @@ Sketch:
 (register-sub 
   :some-id
   (fn [app-db v]
-    (reaction (my-query @app-db v)))) ;; use my-query with @app-dp, wrapped in reaction
+    (reaction (my-query @app-db v)))) ;; use my-query with @app-dp, in reaction
 
 ;; an event handler
 ;; needs to perform the query once, to obtain a value.
@@ -91,7 +91,7 @@ Note: in the above, the `subscribe` calls are **not** themselves inside a `react
 (register-sub
   :table-data
   (fn [db _] 
-    (reaction                  ;; <---  reaction wraps calls to subscribe - IS WRONG
+    (reaction              ;; <---  reaction wraps calls to subscribe - IS WRONG
       (let [data          (subscribe [:data])                
             type-filter   (subscribe [:filter])              
             sort-order    (subscribe [:sort-order])]         
