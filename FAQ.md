@@ -1,8 +1,10 @@
-### 1. Why Can't I access Subscriptions From Event Handlers
+### 1. Why Can't I access Subscriptions From Event Handlers?
 
 **Question**
 
-Those pesky re-frame "rules" say I can only access subscriptions in components, and not in event handlers. But, in my event handlers, I need to use the same query. Why can't I use a subscription in there?  I am the Che Guevara  of the reagent world, and I will not be oppressed by their filthy capitalist, pig dog rules!!!
+Those pesky re-frame "rules" say I can only access subscriptions in components, and not in event handlers. But, in my event handlers, I need to use the same query. Why can't I use a subscription in there?  
+
+I am the Che Guevara  of the reagent world, and I will not be oppressed by their filthy capitalist, pig dog rules!!!
 
 **Answer**
 
@@ -48,7 +50,7 @@ So now `my-query` is available for use by event handlers, free of the `reaction`
 
 And, yes, come the revolution, I'm sure we'll be the first ones against the wall. :-)
 
-### 2. Can I Use A Subscribe in A Subscription Handler?
+### 2. Can I Subscribe in A Subscription Handler?
 
 **Question**
 
