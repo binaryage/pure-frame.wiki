@@ -6,7 +6,7 @@ Those pesky re-frame "rules" say I can only access subscriptions in components, 
 
 **Answer**
 
-Think about a subscription handler as: 
+Think about a subscription handler as having two parts: 
    1.  A query function  `(db) -> val`. 
    2.  some `reaction` wrapping around the outside 
 
