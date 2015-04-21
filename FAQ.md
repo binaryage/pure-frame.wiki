@@ -109,7 +109,7 @@ In an event handler, I'm allowed to `dispatch` further events. But I'm not allow
 
 > As a general rule, you should always use `dispatch`.  Only use `dispatch-sync` if you specifically need it but, as this FAQ explains, never try to in an event handler.
 
-`dispatch` and `dispatch-sync` differ in terms of when the event handler is run:
+`dispatch` and `dispatch-sync` are identical in intent, but they differ in terms of when the event's handler is run:
    - `dispatch` queues the event for handling "later"
    - `dispatch-sync` runs the associated event handler RIGHT NOW. 
 
@@ -139,17 +139,17 @@ and then, afterwards, inspect `app-db` we'd see:
    - `:b` with a value of `5`
    - no change `:a` - surprisingly it doesn't have the value `100`
 
-It is as if that `(dispatch-sync [:a])` never happened. Its modification to `:a` is lost.
+It is as if `(dispatch-sync [:a])` never happened. Its modification to `:a` is lost.
 
-Here's why.  Because `dispatch-sync` is used, the sequence would be: 
+Here's why.  Because `dispatch-sync` is used, the process is:
    1. event handler for [:a] called with db snapshot
    2. event handler for [:b] called, with db snapshot
-   3. event handler [:b] returns modified db which is put into `app-db`
-   4. event handler [:a] returns modified db which is put into `app-db`
+   3. event handler for [:b] returns modified db which is put into `app-db`
+   4. event handler for [:a] returns modified db which is put into `app-db`
 
 Step 4 overwrites step 3, which means that step 2 is lost.
 
-re-frame detects nested handler calls and will produce a warning if it occurs. This entry is mostly to explain why you got the error. 
+re-frame detects nested handler calls and will produce a warning if it occurs. This entry is mostly here to explain why you got that error. 
 
 
 ### N. Can I Add An FAQ Entry?
