@@ -98,6 +98,60 @@ Note: in the above, the `subscribe` calls are **not** themselves inside a `react
       (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
 
+
+### 3. Why Can't I Call dispatch-sync In An Event Handler?
+
+**Question**
+
+In an event handler, I'm allowed to `dispatch` further events. But I'm not allowed to use `dispatch-sync`.  Why?  Aren't they pretty much the same?
+
+**Answer**
+
+> As a general rule, you should always use `dispatch`.  Only use `dispatch-sync` if you specifically need it but, as this FAQ explains, never try to in an event handler.
+
+`dispatch` and `dispatch-sync` differ in terms of when the event handler is run:
+   - `dispatch` queues the event for handling "later"
+   - `dispatch-sync` runs the associated event handler RIGHT NOW. 
+
+This "later" vs "right now" difference is the key.
+
+If we are currently halfway through running one event handler, and we:
+   1.  `dispatch` an event - it will be handled sometime AFTER the current handler completes. 
+   2. `dispatch-sync` an event - it will be handled immediately, before the current handler completes. 
+
+To illustrate, assume we have these two simple event handlers: 
+```clojure
+(register-handler
+  :a
+  (fn [db _]
+    (assoc db :a 100)))
+
+(register-handler
+  :b
+  (fn [db _]
+    (dispatch-sync [:a])      ;; <-- dispatch-sync used here
+    (assoc db :b 5)))
+```
+
+If we were to:
+    `(dispatch [:b])`
+and then, afterwards, inspect `app-db` we'd see:
+   - `:b` with a value of `5`
+   - no change `:a` - surprisingly it doesn't have the value `100`
+
+It is as if that `(dispatch-sync [:a])` never happened. Its modification to `:a` is lost.
+
+Here's why.  Because `dispatch-sync` is used, the sequence would be: 
+   1. event handler for [:a] called with db snapshot
+   2. event handler for [:b] called, with db snapshot
+   3. event handler [:b] returns modified db which is put into `app-db`
+   4. event handler [:a] returns modified db which is put into `app-db`
+
+Step 4 overwrites step 3, which means that step 2 is lost.
+
+re-frame detects nested handler calls and will produce a warning if it occurs. This entry is mostly to explain why you got the error. 
+
+
 ### N. Can I Add An FAQ Entry?
 
 **Question**
@@ -107,4 +161,3 @@ I'd like to add an FAQ question and answer. Can I do that?
 **Answer**
 
 Yes, please put one here if you think it useful!  Then open an issue to get it reviewed.  Many Thanks!!
-
