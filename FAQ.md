@@ -149,7 +149,7 @@ Here's why.  Because `dispatch-sync` is used, the process is:
 
 Step 4 overwrites step 3, which means that step 2 is lost.
 
-re-frame detects nested handler calls and will produce a warning if it occurs. This entry is mostly here to explain why you got that error. 
+re-frame detects nested handler calls and will produce a warning if it occurs. This FAQ entry is here mostly to explain why you got that error. 
 
 
 ### N. Can I Add An FAQ Entry?
