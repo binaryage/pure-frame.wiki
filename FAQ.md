@@ -80,7 +80,7 @@ Yes, it is fine to do that. Here's an example:
           type-filter   (subscribe [:filter])        ;; <--- and here
           sort-order    (subscribe [:sort-order])]   ;; <--- and here
 
-    ;; the final returned reaction uses returns from the suubscribe calls above
+    ;; the final returned reaction uses returns from the subscribe calls above
     ;; remember to deref the returned values
     (reaction (sort-by @sort-order (filter #(= (:type %) @filter) @data)))))
 ```
