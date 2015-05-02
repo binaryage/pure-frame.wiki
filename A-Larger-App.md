@@ -55,7 +55,7 @@ A high level reagent view has a subscription to :active-panel and will switch to
 ```clj
 (defn panel1
    []
-   [:div  {:on-click #(dispatch [::set-active-panel :panel2])}
+   [:div  {:on-click #(dispatch [:set-active-panel :panel2])}
           "Here" ])
 
 (defn panel2
