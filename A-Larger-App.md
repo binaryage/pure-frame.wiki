@@ -6,7 +6,7 @@ To build a re-frame app, you:
   - write Reagent component functions (view layer)
   - write and register event handler functions (control layer and/or state transition layer)
 
-Simpler apps will put code for each layer into separate files:
+For simpler apps, you should put code for each layer into separate files:
 ```
 src
 ├── core.cljs         <--- entry point, plus history
@@ -16,8 +16,7 @@ src
 └── handlers.cljs     <--- event handlers (control/update layer)
 ```
 
-The [todomvc example](https://github.com/Day8/re-frame/tree/master/examples/todomvc) follows this pattern, and you should look at it for guidance. 
-
+For further guidance, look at the [todomvc example](https://github.com/Day8/re-frame/tree/master/examples/todomvc) .
 
 ## Larger Apps
 
@@ -42,19 +41,26 @@ src
 
 ## What About Navigation?
 
-How do I switch between different panels of the app?
+How do I switch between different panels of a larger app?
 
 Your app-db could have `:active-panel` key containing an id for the panel being displayed.
 
 When the user does something navigation-ish (selects a tab, a dropdown or something which changes the active panel), then the associated dispatch looks like this:
 
+```clj
 (dispatch [:set-active-panel :panel1])
+```
 
-A high level reagent view has a subscription to :active-panel and will switch the associated view.
+A high level reagent view has a subscription to :active-panel and will switch to the associated panel.
 ```clj
 (defn panel1
    []
-   .....)
+   [:div  {:on-click #(dispatch [::set-active-panel :panel2])}
+          "Here" ])
+
+(defn panel2
+   []
+   [:div "There"])
 
 (defn high-level-view
    []
