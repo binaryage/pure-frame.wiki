@@ -10,6 +10,7 @@ Patterns:
  - [[Bootstrap An Application]]
  - [[Debugging Event Handlers]]
  - [[Alternative dispatch, routing & handling]]
+ - [[A Larger App]]
  - [[Macros  WIP]]
 
 General:
