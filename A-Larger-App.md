@@ -10,7 +10,7 @@ For simpler apps, you should put code for each layer into separate files:
 ```
 src
 ├── core.cljs         <--- entry point, plus history
-├── db.cljs           <--- data related - schema, validation, etc  (data layer)
+├── db.cljs           <--- schema, validation, etc  (data layer)
 ├── subs.cljs         <--- subscription handlers  (query layer)
 ├── views.cljs        <--- reagent components (view layer)
 └── handlers.cljs     <--- event handlers (control/update layer)
