@@ -152,6 +152,32 @@ Step 4 overwrites step 3, which means that step 2 is lost.
 re-frame detects nested handler calls and will produce a warning if it occurs. This FAQ entry is here mostly to explain why you got that error. 
 
 
+### 3. Can re-frame use my logging functions?
+
+**Question**
+
+I use logging technique X, how do I make re-frame use my method? 
+
+**Answer**
+
+re-frame makes use of the logging functions: `warn`, `log`, `error`, `group` and `groupEnd`.  
+
+By default, these functions map directly to the js/console implementations, but you can 
+override that by providing your own set or subset of these functions. 
+
+Use `re-frame.core/set-loggers!` like this:
+```clj
+(defn my-warn
+   [text]       ;; text is a string
+   .... I'll warn about 'text' in here)
+
+(defn my-log
+   [text]
+   ....)
+
+(set-loggers!  {:warn  my-warn   :log  my-looger ...})
+```
+
 ### N. Can I Add An FAQ Entry?
 
 **Question**
