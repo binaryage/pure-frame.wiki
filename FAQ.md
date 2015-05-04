@@ -8,20 +8,18 @@ I am the Che Guevara  of the reagent world, and I will not be oppressed by their
 
 **Answer**
 
-Think about a subscription handler as having two parts: 
+You should think about a subscription handler as having two parts: 
    1.  A query function  `(db) -> val`. 
    2.  some `reaction` wrapping around the outside 
 
-That `reaction` wrapping part is for when you need "a stream" of updates over time. Components need to be told when "app-db" changes (so they can rerender).
+That `reaction` wrapping part is for when you need "a stream" of updates over time. For when, you want the query run many times, over time. For when, Components need to be told when "app-db" changes (so they can rerender).
 
-But event handlers don't need a stream. They need a one-off value, based off the db param supplied.
-
-In fact, if you do try to use a subscription in an event handler, you'll get a memory leak.  The `reaction` won't get properly `disposed` (which is automatically done for you when a Signal chain feeds through into a component). 
+But event handlers don't need any of that. They need to do a one-off query, and get a one-off return value, based off the db param supplied. They don't need a stream of query results.
 
 So, if you find yourself needing to query `db` in your event handlers, and wishing you could use a subscription:
    - factor out the reusable query into a function
-   - within your subscription, use that function, and wrap it in a reaction
-   - within your event handlers, call the function directly.
+   - within your subscription, use that function, and wrap it in a reaction (to get a stream of values)
+   - within your event handlers, call the function directly (to get a single value).
 
 Sketch:
 
