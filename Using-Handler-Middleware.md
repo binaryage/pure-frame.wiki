@@ -81,7 +81,7 @@ Say our components need to do this kind of thing:
 So, we write a handler:
 ```clj
 (defn delete-handler
-  [db [_  key-to-delete]]      ;;  2nd param is destructuring something like [:delete-item 42]
+  [db [_  key-to-delete]]  ;;  2nd param is destructuring like [:delete-item 42]
   (dissoc db key-to-delete))
 ```
 
