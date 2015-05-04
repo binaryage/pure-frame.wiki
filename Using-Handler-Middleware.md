@@ -10,15 +10,15 @@ In response, we might wonder "What is Middleware?" and "Why do I need it"?
 
 We want simple event handlers, right?  As simple as possible.  Middleware helps deliver this goal.
 
-Middleware can factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story promoted by re-frame.
+Middleware are useful for handling "cross-cutting" concerns like undoing, tracing and validation. They can factor out commonality, hide complexity and introduce further steps into the "Derived Data, Flowing" story promoted by re-frame.
 
 ### What's Middleware?
 
 I could tell you this:
 
-> The term Middleware refers to a set of conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
+> The term Middleware refers to a set of endomorphic conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
 
-Terse, accurate - and completely useless ... unless you __already__ know what Middleware is.
+Terse, accurate, marvelous - and completely useless ... unless you __already__ know what Middleware is.
 
 I think the best way to understand Middleware is to first see it __used__. Only then, look at how it is written. This page deals with usage, and there's another page on writing them.
 
