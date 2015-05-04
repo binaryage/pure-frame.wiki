@@ -16,11 +16,11 @@ src
 └── handlers.cljs     <--- event handlers (control/update layer)
 ```
 
-For further guidance, look at the [todomvc example](https://github.com/Day8/re-frame/tree/master/examples/todomvc) .
+For a living example of this approach, look at the [todomvc example](https://github.com/Day8/re-frame/tree/master/examples/todomvc).
 
 ## Larger Apps
 
-Assuming your larger apps has multiple "panels" or "views" which are relatively independent, you might use this structure:
+Assuming your larger apps has multiple "panels" (or "views") which are relatively independent, you might use this structure:
 
 ```
 src
