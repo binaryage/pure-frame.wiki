@@ -16,6 +16,11 @@ Middleware are useful for handling "cross-cutting" concerns like undoing, tracin
 
 I could tell you this:
 
+
+> Middleware are monoids.
+
+or maybe
+
 > The term Middleware refers to a set of endomorphic conventions that programmers adhere to so that they can flexibly create domain-specific function pipelines. 
 
 Terse, accurate, marvelous - and completely useless ... unless you __already__ know what Middleware is.
