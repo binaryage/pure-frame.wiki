@@ -236,7 +236,7 @@ Which means ... when later it comes to time for us to eat this sandwich which br
 
 So at "pipeline use time" (sandwich eating time) it is the leftmost middleware that happens first, rather than "building pipeline time" (sandwich making time) when it is the rightmost middleware which is put closest to the ham.  
 
-Confused.  Sure.  Me too. Don't even try to work it out.  Just remember it.  The leftmost middleware happens first when an event is being processed.
+Confused?  Sure.  Me too. Don't even try to work it out.  Just remember it.  The leftmost middleware happens first when an event is being processed.
 
 That's about 90% of battle. 
 
