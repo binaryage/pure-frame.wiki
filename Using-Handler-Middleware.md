@@ -62,12 +62,12 @@ To use them, require them like this:
 
 They are functions which turn handlers, into handlers.
 ```
-handler -> handler  ;; more accurately: (db -> event -> db) -> (db -> event -> db)
+(db -> event -> db) -> (db -> event -> db)
 ```
 
-You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
+You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a tweaked version of the handler you passed in. 
 
-You could supply this returned handler to `register-handler` if you wanted to.  It looks like a handler, it quacks like a handler. Yep, its a regular handler. 
+You could supply this tweaked handler to `register-handler` if you wanted to.  It looks like a handler, it quacks like a handler. Yep, its a regular handler. 
 
 #### 3. See An Example
 
