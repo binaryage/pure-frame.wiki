@@ -111,7 +111,7 @@ But how?  The re-frame router calls handlers with the entire event vector and th
 
 Middleware to the rescue. We do this:
 ```clj
-(register-handler :delete-item (trim-v delete-handler))    ;; <== trim-v used here !!
+(register-handler :delete-item (trim-v delete-handler))    ;; <== trim-v used here
 ```
 
 `trim-v` is Middleware, right?  Which means:
