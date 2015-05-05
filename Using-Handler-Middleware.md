@@ -62,7 +62,7 @@ To use them, require them like this:
 
 They are functions which turn handlers, into handlers.
 ```
-handler -> handler  ;; more accurately:  (db -> event -> db) -> (db -> event -> db)
+handler -> handler  ;; more accurately: (db -> event -> db) -> (db -> event -> db)
 ```
 
 You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a new version of the handler you passed in. 
