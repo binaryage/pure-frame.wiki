@@ -48,7 +48,7 @@ So our registration might look like this:
 ```clj
 (register-handler 
     :my-event-id
-    (if goog.DEBUG log-ex log-ex-to-airbrake)     ;; alternative middleware
+    (if ^boolean goog.DEBUG log-ex log-ex-to-airbrake)     ;; alternative middleware
     my-handler-fn)
 ```
 
@@ -85,8 +85,8 @@ No, wait. I don't want this `debug` middleware hanging about in my production ve
 
 So now, we make it:
 ```clj
-(def standard-middlewares [ (if goog.DEBUG log-ex log-ex-to-airbrake) 
-                            (when goog.DEBUG debug)]) 
+(def standard-middlewares [ (if ^boolean goog.DEBUG log-ex log-ex-to-airbrake) 
+                            (when ^boolean goog.DEBUG debug)]) 
 ```
 
 Ha! I see a problem, you say.  In production, that `when` is going to leave a `nil` in the vector.  No problem. re-frame filters out nils. 
@@ -145,14 +145,14 @@ Let's start with a schema and a way to validate a db against that schema. I woul
 
 Now, let's organise for our `app-db` to be validated against the schema after every handler. We'll use the built-in  `after` middleware factory:
 ```clj
-(def standard-middlewares [(if goog.DEBUG log-ex log-ex-to-airbrake) 
-                           (when goog.DEBUG debug)
-                           (when goog.DEBUG (after db/valid-schema?))]) ;; <-- new
+(def standard-middlewares [(if ^boolean goog.DEBUG log-ex log-ex-to-airbrake) 
+                           (when ^boolean goog.DEBUG debug)
+                           (when ^boolean goog.DEBUG (after db/valid-schema?))]) ;; <-- new
 ```
 
 BTW, we could have written it without vectors, using `comp`: 
 ```clj
-(def standard-middlewares (if goog.DEBUG               ;; not a vector
+(def standard-middlewares (if ^boolean goog.DEBUG               ;; not a vector
                             (comp log-ex debug (after db/valid-schema?))  ;; comp used
                             log-ex-to-airbrake))
 ```
