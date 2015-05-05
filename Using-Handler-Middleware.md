@@ -157,7 +157,7 @@ Middleware composes via `comp`
 ```Clojure
 (register-handler
    :delete-item
-   (trim-debug delete-handler))    ;; <== we're using it just like we used "trim-v"
+   (trim-debug delete-handler))    ;; <== used like "trim-v"
 
 (register-handler
    :delete-item
