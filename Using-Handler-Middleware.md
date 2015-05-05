@@ -187,7 +187,7 @@ In fact,  `register-handler` will `flatten` the middleware before it does a `com
 
 Sometimes you need to parameterise the actions of a Middleware. 
 
-`trim-v` and `debug` are Middleware but so is this:  `(path [:some :path])`. Oooohh look, parameters.
+`trim-v` and `debug` are Middleware but so is this:  `(path [:some :where])`. Oooohh look, parameters.
 
 `path` is known as a `Middleware Factory`.  A function which returns Middleware, once you give it some parameters. If you must know, it works a bit like `update-in` but that's not important right now. Just know it is factory function which produces middleware. 
 
