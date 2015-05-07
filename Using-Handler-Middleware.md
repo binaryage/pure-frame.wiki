@@ -224,7 +224,7 @@ Wait, what?  Can that be right? Look at this:
 ;; => 3
 ```
 
-So why am I tell you that the more left middleware will run first?  Why am I saying this:
+So why am I telling you that the left-most middleware will run first?  Why am I saying this:
 ```
 (comp debug trim-v)    ;; debug runs first, then trim-v
 ```
@@ -232,7 +232,7 @@ Well, I'm saying that because I'm talking about the "running" of the pipeline, n
 
 Yes, when the pipeline is being built by `comp`, `trim-v` is applied first, and that means it will be the closest bread wrapping that hamy handler.  And then `debug` will be the outside layer of bread again.  
 
-Which means ... when later it comes to time for us to eat this sandwich which bread do our teeth hit first?  The outside most bread wrapping. The last wrapping which was applied. The one left most in the `comp`.
+Which means... when later it comes time for us to eat this sandwich, which layer of bread does our teeth hit first?  The outside most bread wrapping. The last wrapping which was applied. The one left most in the `comp`.
 
 So at "pipeline use time" (sandwich eating time) it is the leftmost middleware that happens first, rather than "building pipeline time" (sandwich making time) when it is the rightmost middleware which is put closest to the ham.  
 
