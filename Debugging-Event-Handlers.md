@@ -11,11 +11,15 @@ Approx three kinds of bugs happen in event handlers:
 
 ## 1. An Exception Is Thrown
 
-Under the covers, re-frame uses `core.async` and, while it is wonderful, core.async produces a special kind of hell when it comes to stacktraces.  By the time an exception has passed through a `go-loop` its stack is mangled beyond repair and you'll have no idea where the exception was thrown.
+Under the covers, re-frame uses a `core.async` `go-loop` when handling events, and that poses a problem. 
 
-So, to get an informative stack, you'll need to intercept any exception thrown within an event handler, and report it **before** it disappears into the core.async sausage machine.
+If an event handler throws an exception, it will bubble up through the go-loop on its way to the unhandled exception handler.  So it can perform cleanup, the `go-loop` catches the exception catches the exception and then rethrows it.
 
-Here's some helpful middleware `log-ex` (will be built-in in v0.3.0):
+This catch and rethrow business causes mayhem when it comes to the correct reporting of stacktraces. Chrome 44 does a good job, but Chrome 22 is hopeless. 
+
+So, to get an informative stack on Chrome 42, you'll need to intercept any exception thrown within an event handler, and report it **before** it disappears into the core.async sausage machine.
+
+Here's some helpful middleware `log-ex`:
 ```clj
 (defn log-ex
   [handler]
@@ -53,6 +57,8 @@ So our registration might look like this:
 ```
 
 `goog.DEBUG` is a compile time constant, set to `false` when `:optimizations` is `:advanced`, otherwise `true`.  It is supplied by the Google Closure compiler.
+
+>  Although `log-ex` is no longer really needed (post Chrome 42), I've left it in because doing so helps the narrative (of having multiple middlewares) below. So take this first step with a grain of salt, and move on. 
 
 ## 2. Updating Incorrectly
 
