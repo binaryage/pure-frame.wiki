@@ -28,9 +28,9 @@ I think the best way to understand Middlewares is to first see how to __use them
 
 ### The Name "Middleware"
 
-The name `Middleware` is misleading. It is the exact opposite of what it should be.
+The name `Middleware` is misleading. 
 
-`Middleware` has nothing to do with the middle, and everything to do with the outside. Seriously, it should be called `Outsideware`.  Unfortunately I don't have enough seniority to change the entire software industry (yet!), so we'll stick with this annoying name for the moment. 
+It is the exact opposite of what it should be because `Middleware` has nothing to do with the middle, and everything to do with the outside. Seriously, it should be called `Outsideware`.  Unfortunately I don't have enough seniority to change the entire software industry (yet!), so we'll stick with this annoying name for the moment. 
 
 Think about it this way:  you have written a `handler`, which is like a piece of ham. And if you use a `Middleware`, it will be like bread either side of your ham, which makes the sandwich.  
 
