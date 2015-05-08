@@ -16,18 +16,17 @@ Middleware are useful for handling "cross-cutting" concerns like undoing, tracin
 
 I could tell you this:
 
+> The term Middleware refers to a set of conventions that programmers adhere to so as to flexibly create domain-specific function pipelines. 
 
-> Middleware are monoids.
+or if I you were clearly a mathematical masochist:
 
-or maybe
-
-> The term Middleware refers to endomorphic conventions that programmers adhere to so as to flexibly create domain-specific function pipelines. 
+> A collection of Middleware and `comp` is a monoid.
 
 Terse, accurate, marvelous - and completely useless ... unless you __already__ know what Middleware is.
 
-I think the best way to understand Middleware is to first see them __used__. And second, see how they are __written__. This page deals with "used", and there's another page on "written".
+I think the best way to understand Middleware is to first see how to __use them__. And second, see how to  __write them__. This page deals with "using them", and there's a follow up page on "writing them".
 
-### Unpacking "Middleware"
+### The Name "Middleware"
 
 The name `Middleware` is misleading. It is the exact opposite of what it should be.
 
@@ -236,7 +235,7 @@ Which means... when later it comes time for us to eat this sandwich, which layer
 
 So at "pipeline use time" (sandwich eating time) it is the leftmost middleware that happens first, rather than "building pipeline time" (sandwich making time) when it is the rightmost middleware which is put closest to the ham.  
 
-Confused?  Sure.  Me too. Don't even try to work it out.  Just remember it.  The leftmost middleware happens first when an event is being processed.
+Confused? Slightly hungry? Sure.  Me too. Don't even try to work it out.  Just remember it.  The leftmost middleware happens first when an event is being processed.
 
 That's about 90% of battle. 
 
