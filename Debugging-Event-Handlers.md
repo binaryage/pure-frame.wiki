@@ -13,28 +13,28 @@ Approx three kinds of bugs happen in event handlers:
 
 Under the covers, re-frame uses a `core.async` `go-loop` when handling events, and that poses a problem. 
 
-If an event handler throws an exception, it will bubble up through the go-loop on its way to the unhandled exception handler.  So it can perform cleanup, the `go-loop` catches the exception catches the exception and then rethrows it.
+If an event handler throws an exception, it will bubble up through the go-loop on its way to the unhandled exception handler.  The `go-loop` catches the exception, performs some cleanup, and then rethrows it.
 
-This catch and rethrow business causes mayhem when it comes to the correct reporting of stacktraces. Chrome 44 does a good job, but Chrome 22 is hopeless. 
+This catch and rethrow business causes mayhem when it comes to the correct reporting of stacktraces. Chrome 44 does a good job, but Chrome 22 is hopeless at showing rethrown exceptions. 
 
 So, to get an informative stack on Chrome 42, you'll need to intercept any exception thrown within an event handler, and report it **before** it disappears into the core.async sausage machine.
 
-Here's some helpful middleware `log-ex`:
+To that end, here's some helpful middleware `log-ex`:
 ```clj
 (defn log-ex
   [handler]
   (fn log-ex-handler
     [db v]
     (try
-        (handler db v)     ;; call the handler with a wrapping try
+        (handler db v)        ;; call the handler with a wrapping try
         (catch :default e     ;; ooops
           (do
-            (.error js/console e.stack)
+            (.error js/console e.stack)   ;; print a sane stacktrace
             (throw e))))))
 ```
-If this is complete double dutch to you, then there are other Wiki pages which show how to use and write middleware.
+If this is complete double dutch to you, then there are other Wiki pages that show how to use and write middlewares.
 
-How do I add this `log-ex` middleware?
+How do I add this `log-ex` middleware to a handler?
 
 Use the 3-arity version of register-handler:
 ```clj
@@ -58,7 +58,7 @@ So our registration might look like this:
 
 `goog.DEBUG` is a compile time constant, set to `false` when `:optimizations` is `:advanced`, otherwise `true`.  It is supplied by the Google Closure compiler.
 
->  Although `log-ex` is no longer really needed (post Chrome 42), I've left it in because doing so helps the narrative (of having multiple middlewares) below. So take this first step with a grain of salt, and move on. 
+>  Although `log-ex` is no longer really needed (post Chrome 42), I've left it in here because doing so helps the narrative (of having multiple middlewares) below. So take this first step with a grain of salt, and move on. 
 
 ## 2. Updating Incorrectly
 
