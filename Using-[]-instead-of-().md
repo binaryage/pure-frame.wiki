@@ -62,7 +62,7 @@ How about we call `greet` in another function:
     (greet member3)])  ;; and again
 ```
 
-`greet-family-1` will return a vector with 4 elements. The first is the keyword `:div`.  The second value will be the result of calling `greet` with `member1`.  Similar with the third and fourth values.
+`greet-family-1` will return a vector with 4 elements. The first is the keyword `:div`.  The second element value will be the result of calling `greet` with `member1`.  Similar with the third and fourth elements.
 
 So, what will the following call return?
 ```cljs
@@ -76,7 +76,7 @@ Answer: a four element vector. First element is the keyword `:div` and the next 
     [:div  "Hello " "Dad"]          ;; and again 
     [:div  "Hello " "Aunt Edith"]]  ;; and again
 ```
-Because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector. 
+Because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector.
 
 We can drive that point home with this re-write: 
 ```clj
@@ -92,7 +92,7 @@ With 3 parameters, the two versions will produce the same vectors:
 ;; => true
 ```
 
-So far we have been "calling" `greet`.  We've been treating it as a plain function. 
+So far we have been "calling" `greet`.  We've been treating it as a plain function.  Notice that there's no sign of `greet` in the returned data structures.
 
 ## Introduce []
 
@@ -106,7 +106,7 @@ Let's keep `greet` the same, but change the way it is **used**:
     [greet member3]])  
 ```
 
-And, what would this call to `greet-family-3` return?
+And, what would the following call return?
 ```cljs
 (greet-family-3 "Mum" "Dad" "Aunt Edith")  
 ```
@@ -121,29 +121,28 @@ Answer:
 
 `greet` is not called inside of `greet-family-3`. Instead it is simply **used** as the first element in some vectors.
 
-Whereas `greet` is not in the value returned by `greet-family-1`, it does appear in the value returned by `greet-family-3`. Different use.
+`greet` is not in the value returned by `greet-family-1`, it does appear in the value returned by `greet-family-3`. Different use.
 
 It is this second form of use which results in `greet` becoming a Component. 
 
 ## Interpretation
 
-When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. 
+When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. It has to interpret the returned value.
 
-When the hiccup is being interpreted, if Reagent sees a vector, and the first element is a function, it interprets that functions as a render **and it builds a React component around that renderer**. 
+When hiccup is being interpreted, if Reagent sees a vector, and the first element is a function, it interprets that functions as a render **and it builds a React component around that renderer**. 
 
 Let's pause a remember that a renderer is the key, mandatory, central part of a Component. In addition, they can have other React lifecycle functions, but they **must** have a renderer. 
 
-The other elements of vector are interpreted as parameters to the renderer (in React terms, props). 
+The other elements of the vector are interpreted as parameters to the renderer (in React terms, props). 
 
 ## So Similar 
 
 This whole area can be puzzling when you are new to Reagent because:
   1. The use of `[]` comes across as similar in outcome to `()`
-  2. In fact, often, you'll end up with the same DOM 
-  3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `()`. 
+  2. In fact, often, you'll end up with the same final DOM 
+  3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `()` because the call is made in the parent function. 
 
-So mastering this distinction is important if you want to accurately control how the different parts of your DOM are updated.
-
+So mastering this distinction, and understanding how to end up with different Components is important if you want to update seperate parts of your DOM independently.
 
 
 
