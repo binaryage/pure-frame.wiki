@@ -130,7 +130,7 @@ Let's make that clear by doing another kind of re-write:
   (vec (concat [:div] (map (partial vector greet) members)))
 ```
 
-These re-write are very unnecessary, other than to show you that it is all about returning a data structure (in hiccup form). There's different ways to do it.
+These re-writes are all very unnecessary, other than to show you that it is all about returning a data structure (in hiccup form). There's different ways to do it.
 ```
 (= (greet-family-3 "Mum" "Dad" "Aunt Edith") 
    (greet-family-4 "Mum" "Dad" "Aunt Edith"))
@@ -139,7 +139,7 @@ These re-write are very unnecessary, other than to show you that it is all about
 
 While `greet` was not in the value returned by `greet-family-1`, it is present in the data structure returned by `greet-family-3`. It is used differently. 
 
-It is this second form of **use** which results in `greet` becoming a Component. 
+It is this second form of **use** (involving surounding `[]`) which results in `greet` becoming a Component. 
 
 ## Interpretation
 
