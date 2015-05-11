@@ -106,6 +106,8 @@ Let's keep `greet` the same, but change the way it is **used**:
     [greet member3]])  
 ```
 
+Let's be crystal clear:  `[greet member1]` is a two element vector, just like `[1 2]`, except it has two different values.
+
 And, what would the following call return?
 ```cljs
 (greet-family-3 "Mum" "Dad" "Aunt Edith")  
