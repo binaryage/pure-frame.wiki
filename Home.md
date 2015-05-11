@@ -24,7 +24,7 @@
 
 #### Reagent Tutorials
 
-  - 1. [[Creating Reagent Components]]
-  - 2. [[Beware Returning False]]  
-  - 3. [[Using [] instead of ()]]
+  - [[Creating Reagent Components]]
+  - [[Using [] instead of ()]]
   - when and why do components update ?
+  - [[Beware Returning False]]  
