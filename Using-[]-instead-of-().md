@@ -8,6 +8,8 @@ Reagent can feel so natural and obvious that you don't even notice the magic. Un
 
 This tutorial is to help you through one of those dark moments and back to clear-eyed enjoyment.
 
+It is pitched a bit above beginner level.
+
 ## Three Forms Of Components
 
 In the earlier tutorial [[Creating Reagent Components]] , we saw how:
