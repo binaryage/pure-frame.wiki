@@ -16,7 +16,7 @@ In the earlier tutorial [[Creating Reagent Components]] , we saw how:
   - there's 3 ways of creating Reagent components (ingenuously named `Form-1`, `Form-2` and `Form-3`).
   - Reagent components are React components
   - the centerpiece of a Reagent/React component is a **renderer** function. Optionally, there might be other lifecycle functions, but the renderer function is central and mandatory.
-  - the 3 ways of creating Reagent components amount to 3 different ways of packaging up a renderer functions.
+  - the 3 ways of creating Reagent components amount to 3 different ways of packaging up renderer functions.
 
 ## Renderer Functions
 
