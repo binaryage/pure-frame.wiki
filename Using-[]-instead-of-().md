@@ -144,7 +144,7 @@ This whole area can be puzzling when you are new to Reagent because:
   2. In fact, often, you'll end up with the same final DOM 
   3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `()` because the call is made in the parent function. 
 
-So mastering this distinction, and understanding how to end up with different Components is important if you want to update seperate parts of your DOM independently.
+Mastering this distinction, and understanding how to end up with different Components is important if you want to update separate parts of your DOM independently.
 
 
 
