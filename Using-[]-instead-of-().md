@@ -37,7 +37,7 @@ No, wait, what? That's not a component, that's a function!
 
 Yes, indeed it is. Right there we have the nub of the issue. 
 
-It is only when that `greet` function is **used* in a particular way, that it becomes a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
+It is only when that `greet` function is **used** in a particular way, that it becomes a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
 
 Right. So given **use** is important, let's look at that now ...
 
