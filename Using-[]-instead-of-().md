@@ -11,15 +11,15 @@ This tutorial is to help you through one of those dark moments and back to clear
 ## Three Forms Of Components
 
 In [[Creating Reagent Components]] , we saw how:
-  - there's 3 ways of creating Reagent components (ingenously named `Form-1`, `Form-2` and `Form-3`).
+  - there's 3 ways of creating Reagent components (ingenuously named `Form-1`, `Form-2` and `Form-3`).
   - Reagent components are React components
   - the centerpiece of a Reagent/React component is a **renderer** function. Optionally, there might be other lifecycle functions, but the renderer function is central and mandatory.
-  - the 3 ways of creating Reagent components amount to 3 different ways of packaging up a renderer fucntions.
+  - the 3 ways of creating Reagent components amount to 3 different ways of packaging up a renderer functions.
 
 
-## Renderer Fucntions
+## Renderer Functions
 
-Reagent render fucntions turn data into hiccup.
+Reagent render functions turn data into hiccup.
 
 They take data as parameters, and they return ClojureScript data structures, which are interpreted as hiccup, and turned into DOM. 
 
@@ -38,7 +38,7 @@ No, wait, what? That's not a component, that's a function!
 
 Yes, indeed it is. Right there we have the nub of the issue. 
 
-It is only when that `greet` fucntion is **used* in a particular way, that it becomes a Component. Unless you are paying attention to the magic, you might not even realise it has happened (or not happened).
+It is only when that `greet` function is **used* in a particular way, that it becomes a Component. Unless you are paying attention to the magic, you might not even realise it has happened (or not happened).
 
 Given **use** is important, let's look at that ...
 
@@ -53,7 +53,7 @@ If you call `greet`, it returns a vector (very standard stuff):
 
 So simply calling a function, does not make it a Reagent Component. 
 
-How about we call `greet` in another fucntion: 
+How about we call `greet` in another function: 
 ```clj
 (defn greet-family-1
   [member1 member2 member3]
@@ -63,7 +63,7 @@ How about we call `greet` in another fucntion:
     (greet member3)])  ;; and again
 ```
 
-Pretty clearly, `greet-family-1` will return a vector with 4 elements. The first is the keyword `:div`.  The second value is the result of calling greet with a parameter. Same with the thierd and fourth values.
+Pretty clearly, `greet-family-1` will return a vector with 4 elements. The first is the keyword `:div`.  The second value is the result of calling greet with a parameter. Same with the third and fourth values.
 
 Question: what will the following call to `greet-family-1` return?
 ```cljs
@@ -125,4 +125,4 @@ Answer:
 
 In `greet-family-3`,  `greet` is not called. Instead it is simply **used** as the first element in some vectors.
 
-It is this form of use which results in `greet` becoming a Component. When the returned datastrcture is being processed, Reagent will interpret a fucntion in the first element of a vector as being a render function. 
+It is this form of use which results in `greet` becoming a Component. When the returned datastrcture is being processed, Reagent will interpret a function in the first element of a vector as being a render function. 
