@@ -4,13 +4,13 @@ This is a quick tutorial around the use of `()` and  `[]` in Reagent renderers.
 
 Reagent is a terrific library.  You get going fast and everything just works.
 
-Reagent can feel so natural and obvious that you don't even notice what you are doing. Until one day you run into a more complex case, and suddenly you come down to earth with a thump and suddenly you need to spend some time catching up on how the magic happens.  A short and annoying episode of how-the-hell-has-this-ever-worked-itis will then intrude on your joy.  
+Reagent can feel so natural and obvious that you don't even notice what you are doing. Until one day you run into a more complex case, and suddenly you come down to earth with a thud and find that you need to spend some time catching up on how the magic happens.  A short and annoying episode of how-the-hell-has-this-ever-worked-itis will then intrude on your joy.  
 
 This tutorial is to help you through one of those dark moments and back to clear-eyed enjoyment.
 
 ## Three Forms Of Components
 
-In an earlier tutorial, we saw how:
+In an [[Creating Reagent Components] earlier tutorial] , we saw how:
   - there's 3 ways of creating Reagent components (ingenously named `Form-1`, `Form-2` and `Form-3`).
   - Reagent components are React components
   - the centerpiece of a Reagent/React component is a **renderer** function. Optionally, there might be other lifecycle functions, but the renderer function is central and mandatory.
