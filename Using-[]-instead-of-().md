@@ -127,9 +127,9 @@ It is this second form of use which results in `greet` becoming a Component.
 
 ## Interpretation
 
-When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. It has to interpret the returned value.
+When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. It has to interpret the returned hiccup. 
 
-When hiccup is being interpreted, if Reagent sees a vector, and the first element is a function, it interprets that functions as a render **and it builds a React component around that renderer**. 
+When hiccup is being interpreted, if Reagent sees a vector, and the first element of it is a function, it interprets that functions as a render **and it builds a React component around that renderer**. 
 
 Let's pause a remember that a renderer is the key, mandatory, central part of a Component. In addition, they can have other React lifecycle functions, but they **must** have a renderer. 
 
