@@ -92,7 +92,7 @@ With 3 parameters, the two versions will produce the same vectors:
 ;; => true
 ```
 
-So far we have been "calling" `greet`.  We've been treating it as a plain function.
+So far we have been "calling" `greet`.  We've been treating it as a plain function. 
 
 ## Introduce []
 
@@ -121,11 +121,15 @@ Answer:
 
 `greet` is not called inside of `greet-family-3`. Instead it is simply **used** as the first element in some vectors.
 
-It is this form of use which results in `greet` becoming a Component. 
+Whereas `greet` is not in the value returned by `greet-family-1`, it does appear in the value returned by `greet-family-3`. Different use.
+
+It is this second form of use which results in `greet` becoming a Component. 
 
 ## Interpretation
 
-When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. When it sees a vector, where the first element is a function it interprets that functions as a render **and it builds a React component around it**. 
+When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. 
+
+When the hiccup is being interpreted, if Reagent sees a vector, and the first element is a function, it interprets that functions as a render **and it builds a React component around that renderer**. 
 
 Let's pause a remember that a renderer is the key, mandatory, central part of a Component. In addition, they can have other React lifecycle functions, but they **must** have a renderer. 
 
@@ -133,10 +137,15 @@ The other elements of vector are interpreted as parameters to the renderer (in R
 
 ## So Similar 
 
-This whole area can be puzzling because:
+This whole area can be puzzling when you are new to Reagent because:
   1. The use of `[]` comes across as similar in outcome to `()`
   2. In fact, often, you'll end up with the same DOM 
-  3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `(). 
+  3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `()`. 
+
+So mastering this distinction is important if you want to accurately control how the different parts of your DOM are updated.
+
+
+
 
 
 
