@@ -18,7 +18,7 @@ In the earlier tutorial [[Creating Reagent Components]] , we saw how:
 
 ## Renderer Functions
 
-Reagent render functions turn data into hiccup.
+Reagent render functions turn data into hiccup:   data -> hiccup
 
 They take data as parameters, and they return ClojureScript data structures, which are interpreted as hiccup, and turned into DOM. 
 
@@ -37,17 +37,17 @@ No, wait, what? That's not a component, that's a function!
 
 Yes, indeed it is. Right there we have the nub of the issue. 
 
-It is only when that `greet` function is **used* in a particular way, that it becomes a Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
+It is only when that `greet` function is **used* in a particular way, that it becomes a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
 
-Given **use** is important, let's look at that now ...
+Right. So given **use** is important, let's look at that now ...
 
 ## Using Greet
 
 If you call `greet`, it returns a vector with 3 elements: 
 ```cljs
-(greet "Me")
+(greet "You")
 
-;; => [:div  "Hello " "Me"]   ;; a vector of a keyword and two strings
+;; => [:div  "Hello " "You"]   ;; a vector of a keyword and two strings
 ```
 
 Standard stuff. So simply calling a function, does not make a Reagent Component. 
@@ -69,7 +69,7 @@ So, what will the following call return?
 (greet-family-1 "Mum" "Dad" "Aunt Edith")
 ```
 
-Answer: a four element vector. First element is the keyword `:div` and the next 3 are vectors.
+Answer: a four element vector. First element is the keyword `:div` and the next 3 are vectors (all returned by calls to `greet`).
 ```cljs
  [:div
     [:div  "Hello " "Mum"]          ;; the return value of greet put in here
@@ -80,12 +80,12 @@ Because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's the 
 
 We can drive that point home with this re-write: 
 ```clj
-(defn greet-family-2
+(defn greet-family-2       ;; a re-write of greet-family-1
   [& members]
   (into [:div] (map greet members)))
 ```
 
-The two version will produce the same vectors:
+With 3 parameters, the two versions will produce the same vectors:
 ```clj
 (= (greet-family-1 "Mum" "Dad" "Aunt Edith") 
    (greet-family-2 "Mum" "Dad" "Aunt Edith"))
@@ -123,7 +123,22 @@ Answer:
 
 It is this form of use which results in `greet` becoming a Component. 
 
-## Interpretation 
-When 
+## Interpretation
 
-When the returned datastrcture is being processed, Reagent will interpret a function in the first element of a vector as being a render function. 
+When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. When it sees a vector, where the first element is a function it interprets that functions as a render **and it builds a React component around it**. 
+
+Let's pause a remember that a renderer is the key, mandatory, central part of a Component. In addition, they can have other React lifecycle functions, but they **must** have a renderer. 
+
+The other elements of vector are interpreted as parameters to the renderer (in React terms, props). 
+
+## So Similar 
+
+This whole area can be puzzling because:
+  1. The use of `[]` comes across as similar in outcome to `()`
+  2. In fact, often, you'll end up with the same DOM 
+  3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `(). 
+
+
+
+
+
