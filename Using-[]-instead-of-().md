@@ -149,7 +149,7 @@ When a Reagent render function returns hiccup, Reagent turns that hiccup into Re
 
 When hiccup is being interpreted, if Reagent sees a vector, and the first element of it is a function, like say ` [greet "Mum"]`, it interprets that function as a render **and it builds a React component around that renderer**. 
 
-Let's pause a remember that a renderer is the key, mandatory, central part of a Component. They can have other React lifecycle functions, but they **must** have a renderer. 
+Let's pause a remember that a renderer is the key, mandatory, central part of a Component. They can have other React lifecycle functions (defaults can be provided), but they **must** have a renderer. 
 
 The other elements of the vector are interpreted as parameters to the renderer (in React terms, props). 
 
