@@ -123,7 +123,21 @@ Answer:
 
 `greet` is not called inside of `greet-family-3`. Instead it is simply **used** as the first element in some vectors.
 
-`greet` is not in the value returned by `greet-family-1`, it does appear in the value returned by `greet-family-3`. Different use.
+Let's make that clear by doing another kind of re-write: 
+```
+(defn greet-family-4
+  [& members]
+  (vec (concat [:div] (map (partial vector greet) members)))
+```
+
+Thes re-write are unnecessary, other than to show you that its all about returning a data structure (in hiccup form). There's different ways to do it.
+```
+(= (greet-family-3 "Mum" "Dad" "Aunt Edith") 
+   (greet-family-4 "Mum" "Dad" "Aunt Edith"))
+;; => true
+```
+
+`greet` is not in the value returned by `greet-family-1`, but it does appear in the value returned by `greet-family-3`. It is used differently. 
 
 It is this second form of use which results in `greet` becoming a Component. 
 
@@ -145,7 +159,6 @@ This whole area can be puzzling when you are new to Reagent because:
   3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `()` because the call is made in the parent function. 
 
 Mastering this distinction, and understanding how to end up with different Components is important if you want to update separate parts of your DOM independently.
-
 
 
 
