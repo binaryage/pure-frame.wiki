@@ -43,7 +43,7 @@ Right. So given **use** is important, let's look at that now ...
 
 ## Using Greet
 
-If you **use** `greet` in a function call, it returns a vector with 3 elements: 
+If you **use** `greet` in a function call using `()`, it returns a vector with 3 elements: 
 ```cljs
 (greet "You")
 
