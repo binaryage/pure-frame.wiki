@@ -85,14 +85,14 @@ We can drive that point home with this re-write:
   (into [:div] (map greet members)))
 ```
 
-With 3 parameters, the two versions will produce the same vectors:
+With 3 parameters, the two versions will produce the same data structure:
 ```clj
 (= (greet-family-1 "Mum" "Dad" "Aunt Edith") 
    (greet-family-2 "Mum" "Dad" "Aunt Edith"))
 ;; => true
 ```
 
-So far we have been "calling" `greet`.  We've been treating it as a plain function.  Notice that there's no sign of `greet` in the returned data structures.
+So far we have been "calling" `greet` using `()`. There's no sign of `greet` in the returned data structures.
 
 ## Introduce []
 
@@ -125,21 +125,21 @@ Answer:
 
 Let's make that clear by doing another kind of re-write: 
 ```
-(defn greet-family-4
+(defn greet-family-4    ;; a rewrite of greet-family-3
   [& members]
   (vec (concat [:div] (map (partial vector greet) members)))
 ```
 
-Thes re-write are unnecessary, other than to show you that its all about returning a data structure (in hiccup form). There's different ways to do it.
+These re-write are very unnecessary, other than to show you that it is all about returning a data structure (in hiccup form). There's different ways to do it.
 ```
 (= (greet-family-3 "Mum" "Dad" "Aunt Edith") 
    (greet-family-4 "Mum" "Dad" "Aunt Edith"))
 ;; => true
 ```
 
-`greet` is not in the value returned by `greet-family-1`, but it does appear in the value returned by `greet-family-3`. It is used differently. 
+While `greet` was not in the value returned by `greet-family-1`, it is present in the data structure returned by `greet-family-3`. It is used differently. 
 
-It is this second form of use which results in `greet` becoming a Component. 
+It is this second form of **use** which results in `greet` becoming a Component. 
 
 ## Interpretation
 
