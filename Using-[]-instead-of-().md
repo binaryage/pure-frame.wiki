@@ -124,14 +124,14 @@ Answer:
 `greet` is not called inside of `greet-family-3`. Instead it is simply **used** as the first element in some vectors.
 
 Let's make that clear by doing another kind of re-write: 
-```
+```clj
 (defn greet-family-4    ;; a rewrite of greet-family-3
   [& members]
   (vec (concat [:div] (map (partial vector greet) members)))
 ```
 
 These re-writes are all very unnecessary, other than to show you that it is all about returning a data structure (in hiccup form). There's different ways to do it.
-```
+```clj
 (= (greet-family-3 "Mum" "Dad" "Aunt Edith") 
    (greet-family-4 "Mum" "Dad" "Aunt Edith"))
 ;; => true
