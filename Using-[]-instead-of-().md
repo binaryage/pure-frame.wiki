@@ -4,11 +4,11 @@ This is a quick tutorial around the use of `()` and  `[]` in Reagent renderers.
 
 Reagent is a terrific library.  You get going fast and everything just works.
 
-Reagent can feel so natural and obvious that you don't even notice the magic. Until, suddenly, one day you run into a more complex case, and you come down to earth with a thud and find that you need to spend some time catching up on how the magic happens.  A short and annoying episode of how-the-hell-has-this-ever-worked-itis will then intrude on your joy.  
+It feels so natural and obvious that you don't even notice the magic. Until the day you bump into a more complex case, and you come down to earth with a thud, and you find that you need to spend some time catching up on how the magic happens.  A short and annoying episode of how-the-hell-has-this-ever-worked-itis will then intrude on your day.  
 
 This tutorial is to help you through one of those dark moments and back to clear-eyed enjoyment.
 
-It is pitched somewhere between the beginner and intermediate levels.
+It is pitched between the beginner and intermediate levels.
 
 ## Three Forms Of Components
 
@@ -20,7 +20,7 @@ In the earlier tutorial [[Creating Reagent Components]] , we saw how:
 
 ## Renderer Functions
 
-Reagent render functions turn data into hiccup:   data -> hiccup
+Reagent render functions turn data into hiccup:   data --> hiccup
 
 They take data as parameters, and they return ClojureScript data structures, which are interpreted as hiccup, and turned into React components, which in turn produce DOM.  
 
