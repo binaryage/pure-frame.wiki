@@ -143,7 +143,7 @@ Note:
   - references to `greet` do **not** appear in what `greet-family-1` returns
   - references to `greet` do appear in what `greet-family-3` returns
 
-It is this second form of **use** (involving surounding `[]`) which results in `greet` references appearing the in the returned hiccup ... and thus becoming a Component. 
+It is this second form of **use** (involving surounding `[]`) which results in `greet` references appearing in the returned hiccup ... and thus becoming a Component. 
 
 ## Interpretation
 
