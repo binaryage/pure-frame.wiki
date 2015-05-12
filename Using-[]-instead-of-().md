@@ -4,7 +4,7 @@ This is a quick tutorial around the use of `()` and  `[]` in Reagent renderers.
 
 Reagent is a terrific library.  You get going fast and everything just kinda works. 
 
-But sooner or later, you'll need to understand how the magic happens. This tutorial lifts the covers on an area that often puzzles beginners. 
+But sooner or later, you'll need to understand how the magic happens. This tutorial discusses an area that often puzzles beginners.
 
 ## Components
 
@@ -25,9 +25,9 @@ Here's an example Component:
 
 No, wait, what? That's not a Component, that's a function!
 
-Yes, indeed it is. Right there we have the nub of the issue. 
+Yes, indeed it is. And, right there, we have the nub of the issue. 
 
-It is only when this `greet` function is **used** in a particular way, that it becomes a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
+It is only when this `greet` function is **used** in a particular way, that it is "promoted" to become the renderer for a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
 
 Right. So given **use** is king, let's look at that now ...
 
@@ -40,7 +40,7 @@ If you **use** `greet` in a function call via `()`, it returns a vector with 3 e
 ;; => [:div  "Hello " "You"]   ;; a vector of a keyword and two strings
 ```
 
-Simply calling a function does not make a Reagent Component. 
+Simply calling a function does not cause it to be promoted to a Reagent Component. 
 
 How about we call `greet` in another function: 
 ```clj
@@ -54,21 +54,21 @@ How about we call `greet` in another function:
 
 `greet-family-1` will returns a 4 element vector. 
 
-So, what will the following call return?
+What would the following call return?
 ```cljs
 (greet-family-1 "Mum" "Dad" "Aunt Edith")
 ```
 
-Answer: a four element vector. First element is the keyword `:div` and the next 3 are vectors (all returned by calls to `greet`).
+Answer: a four element vector. First element is the keyword `:div` and the next 3 elements are vectors (all returned by those calls to `greet`).
 ```cljs
  [:div
     [:div  "Hello " "Mum"]          ;; the return value of greet put in here
     [:div  "Hello " "Dad"]          ;; and again 
     [:div  "Hello " "Aunt Edith"]]  ;; and again
 ```
-Because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector.
+Because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector. And so on.
 
-We can drive that point home with this re-write: 
+We could rewrite: 
 ```clj
 (defn greet-family-1b       ;; a re-write of greet-family-1
   [& members]
@@ -91,7 +91,7 @@ Let's keep `greet` the same, but change the way it is **used**:
 (defn greet-family-2
   [member1 member2 member3]
   [:div
-    [greet member1]      ;; greet not called. Just an element of a vector.
+    [greet member1]      ;; greet not called via ().
     [greet member2]     
     [greet member3]])  
 ```
@@ -113,19 +113,20 @@ Answer:
 
 `greet` is not called inside of `greet-family-2`. Instead it is simply **used** as the first element in some vectors.
 
-Let's make that clear by doing another kind of rewrite: 
+Let's make that clear by doing a rewrite: 
 ```clj
 (defn greet-family-2b    ;; a rewrite of greet-family-2
   [& members]
   (vec (concat [:div] (map (partial vector greet) members)))
 ```
 
-These rewrites are all very contrived, and only serve to show that the returned hiccup need not be via vector literals - it can be created like any data structure: 
+These rewrites are all very contrived, but they show that hiccup can be built up like any normal data structure: 
 ```clj
 (= (greet-family-2  "Mum" "Dad" "Aunt Edith") 
    (greet-family-2b "Mum" "Dad" "Aunt Edith"))
 ;; => true
 ```
+
 ## The Critical Difference
 
 There are no references to `greet` in the hiccup returned by `greet-family-1`.
@@ -165,10 +166,10 @@ The other elements of the vector are interpreted as parameters to the renderer (
 This whole area can be puzzling when you are new to Reagent because:
   1. The use of `[]` comes across as similar in outcome to `()`
   2. In fact, often, you'll end up with the same final DOM 
-  3. But the `[]` version means you get a distinct React component which can be updated independently from its siblings. That doesn't happen if you use `()`.
+  3. But the `[]` version means you get a distinct React component which can be updated independently of its siblings. That doesn't happen if you use `()`.
 
 Mastering this distinction, and understanding how to end up with Components is important if you want to update separate parts of your DOM independently.
 
-## Next 
+## Next Up
 
-We've seen how we can use functions and `[]` to create components. In the next tutorial, we'll understand how and when these components update. 
+We've now seen how we can use functions and `[]` to create Components. In the next tutorial, we'll understand how and when these Components update. 
