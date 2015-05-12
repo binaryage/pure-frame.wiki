@@ -36,13 +36,18 @@ Right. So given **use** is king, let's look at that now ...
 If you **use** `greet` in a function call via `()`, it returns a vector with 3 elements: 
 ```cljs
 (greet "You")
-
 ;; => [:div  "Hello " "You"]   ;; a vector of a keyword and two strings
+
+(first (greet "You"))
+;; => :div
+
+(second (greet "You"))
+;; => "Hello"
 ```
 
-Simply calling a function does not cause it to be promoted to a Reagent Component. 
+Just calling a function does not cause it to be promoted to a Reagent Component. 
 
-How about we call `greet` in another function: 
+Hmm. So, how about we call `greet` in another function: 
 ```clj
 (defn greet-family-1
   [member1 member2 member3]
@@ -52,21 +57,18 @@ How about we call `greet` in another function:
     (greet member3)])  ;; and again
 ```
 
-`greet-family-1` will returns a 4 element vector. 
-
-What would the following call return?
+Clearly, `greet-family-1` will return a 4 element vector. What's in the vector if we call it like this:
 ```cljs
 (greet-family-1 "Mum" "Dad" "Aunt Edith")
 ```
 
-Answer: a four element vector. First element is the keyword `:div` and the next 3 elements are vectors (all returned by those calls to `greet`).
+Well, because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's what will be the 2nd element in the vector. And so on.
 ```cljs
  [:div
-    [:div  "Hello " "Mum"]          ;; the return value of greet put in here
+    [:div  "Hello " "Mum"]          ;; <-- return of (greet "Mum") put in here
     [:div  "Hello " "Dad"]          ;; and again 
     [:div  "Hello " "Aunt Edith"]]  ;; and again
 ```
-Because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector. And so on.
 
 We could rewrite: 
 ```clj
@@ -98,7 +100,7 @@ Let's keep `greet` the same, but change the way it is **used**:
 
 Let's be crystal clear:  `[greet member1]` is a two element vector, just like `[1 2]`. 
 
-And, what would the following call return?
+And, what would this call return?
 ```cljs
 (greet-family-2 "Mum" "Dad" "Aunt Edith")  
 ```
@@ -127,7 +129,7 @@ These rewrites are all very contrived, but they show that hiccup can be built up
 ;; => true
 ```
 
-## The Critical Difference
+## The Key Difference
 
 There are no references to `greet` in the hiccup returned by `greet-family-1`.
 ```cljs
@@ -151,13 +153,11 @@ Using `()` instead of `[]` results in different hiccup.
 
 After renderers return hiccup, Reagent interprets it. 
 
-As it is interpreting hiccup, if Reagent sees a vector where the first element is a function, for example  
-  `[greet "Mum"]`, 
-it interprets that function as a renderer **and it builds a React component around that renderer**. 
+As it is interpreting hiccup, if Reagent sees a vector where the first element is a function, for example `[greet "Mum"]`, it interprets that function as a renderer **and it builds a React component around that renderer**. 
 
 Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. They can have other React lifecycle functions (defaults can be provided), but they **must** have a renderer.  
 
-So `greet` is a function and if it is found in the right place, within some hiccup, Reagent will promote it to be a full React/Reagent Component. 
+So `greet` is a candidate renderer function and if it is found in the right place, within some hiccup, Reagent will promote it to be a full React/Reagent Component. 
 
 The other elements of the vector are interpreted as parameters to the renderer (in React terms, props). 
 
