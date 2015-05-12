@@ -8,7 +8,7 @@ Reagent can feel so natural and obvious that you don't even notice the magic. Un
 
 This tutorial is to help you through one of those dark moments and back to clear-eyed enjoyment.
 
-It is pitched a bit above beginner level.
+It is pitched somewhere between the beginner and intermediate levels.
 
 ## Three Forms Of Components
 
@@ -132,22 +132,24 @@ Let's make that clear by doing another kind of re-write:
   (vec (concat [:div] (map (partial vector greet) members)))
 ```
 
-These re-writes are all very unnecessary, other than to show you that it is all about returning a data structure (in hiccup form). There's different ways to do it.
+These re-writes are all very contrived, and only here to show that hiccup need not be via vector literals, it can be created like any data structure: 
 ```clj
 (= (greet-family-3 "Mum" "Dad" "Aunt Edith") 
    (greet-family-4 "Mum" "Dad" "Aunt Edith"))
 ;; => true
 ```
 
-While `greet` was not in the value returned by `greet-family-1`, it is present in the data structure returned by `greet-family-3`. It is used differently. 
+Note:
+  - references to `greet` do **not** appear in what `greet-family-1` returns
+  - references to `greet` do appear in what `greet-family-3` returns
 
-It is this second form of **use** (involving surounding `[]`) which results in `greet` becoming a Component. 
+It is this second form of **use** (involving surounding `[]`) which results in `greet` references appearing the in the returned hiccup ... and thus becoming a Component. 
 
 ## Interpretation
 
-When a Reagent render function returns hiccup, Reagent turns that hiccup into React Components. It has to interpret the returned hiccup. 
+When a render function returns hiccup, Reagent has to interpret that returned hiccup and create the React Components it specifies.
 
-When hiccup is being interpreted, if Reagent sees a vector, and the first element of it is a function, like say ` [greet "Mum"]`, it interprets that function as a render **and it builds a React component around that renderer**. 
+As the hiccup is being interpreted, if Reagent sees a vector where the first element is a function, like say ` [greet "Mum"]`, it interprets that function as a render **and it builds a React component around that renderer**. 
 
 Let's pause a remember that a renderer is the key, mandatory, central part of a Component. They can have other React lifecycle functions (defaults can be provided), but they **must** have a renderer. 
 
@@ -161,7 +163,6 @@ This whole area can be puzzling when you are new to Reagent because:
   3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `()` because the call is made in the parent function. 
 
 Mastering this distinction, and understanding how to end up with different Components is important if you want to update separate parts of your DOM independently.
-
 
 
 
