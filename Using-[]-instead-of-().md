@@ -160,10 +160,9 @@ The other elements of the vector are interpreted as parameters to the renderer (
 This whole area can be puzzling when you are new to Reagent because:
   1. The use of `[]` comes across as similar in outcome to `()`
   2. In fact, often, you'll end up with the same final DOM 
-  3. But the `[]` version means you get an independent React component which can be updated independently to siblings. That doesn't happen if you use `()` because the call is made in the parent function. 
+  3. But the `[]` version means you get an independent React component which can be updated independently from its siblings. That doesn't happen if you use `()` because then Reagent would never even see references to greet, it would see only what `greet` returned, and no separate React component is created. .
 
 Mastering this distinction, and understanding how to end up with different Components is important if you want to update separate parts of your DOM independently.
-
 
 
 
