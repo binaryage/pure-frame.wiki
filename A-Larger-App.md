@@ -22,7 +22,7 @@ For a living example of this approach, look at the [todomvc example](https://git
 
 If you adopt this structure there's a gotcha. 
 
-The registration of your event handlers and subs happen in namespaces (handlers and subs) which are never required by any other namespaces. To the Google Closure dependency mechanism it appears as if these two namespaces are not needed and it doesn't load them.
+The registration of your event handlers and subs happen in namespaces (handlers.cljs and subs.cljs) which are never required by any other namespaces. To the Google Closure dependency mechanism it appears as if these two namespaces are not needed and it doesn't load them.
 
 And, of course, if the code in these namespaces does not get loaded, the registrations never happen. You'll be baffled as to why none of your handlers are registered.
 
