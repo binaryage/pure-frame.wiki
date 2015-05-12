@@ -20,7 +20,7 @@ In the earlier tutorial [[Creating Reagent Components]] , we saw how:
 
 ## Renderer Functions
 
-Reagent render functions turn data into hiccup:   data --> hiccup
+Reagent render functions turn data into hiccup:   `data -> hiccup`
 
 They take data as parameters, and they return ClojureScript data structures, which are interpreted as hiccup, and turned into React components, which in turn produce DOM.  
 
