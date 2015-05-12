@@ -108,7 +108,7 @@ Let's keep `greet` the same, but change the way it is **used**:
     [greet member3]])  
 ```
 
-Let's be crystal clear:  `[greet member1]` is a two element vector, just like `[1 2]`, except it has two different values.
+Let's be crystal clear:  `[greet member1]` is a two element vector, just like `[1 2]`. 
 
 And, what would the following call return?
 ```cljs
@@ -132,30 +132,43 @@ Let's make that clear by doing another kind of re-write:
   (vec (concat [:div] (map (partial vector greet) members)))
 ```
 
-These re-writes are all very contrived, and only here to show that hiccup need not be via vector literals, it can be created like any data structure: 
+These rewrites are all very contrived, and only serve to show that the returned hiccup need not be via vector literals - it can be created like any data structure: 
 ```clj
 (= (greet-family-3 "Mum" "Dad" "Aunt Edith") 
    (greet-family-4 "Mum" "Dad" "Aunt Edith"))
 ;; => true
 ```
+## The Critical Difference
 
-## That Was Generation
+There are no references to `greet` in the hiccup returned by `greet-family-1`.
+```cljs
+ [:div
+    [:div  "Hello " "Mum"]          ;; the return value of greet put in here
+    [:div  "Hello " "Dad"]          ;; and again 
+    [:div  "Hello " "Aunt Edith"]]  ;; and again
+```
 
-So renderers generate, and return, hiccup. 
+On the other hand, there **are** references to `greet` in the hiccup returned by `greet-family-3
+```cljs
+ [:div
+    [greet "Mum"]         
+    [greet "Dad"]
+    [greet "Aunt Edith"]]
+```
 
-We've noted:
-  - references to `greet` do **not** appear in what `greet-family-1` returns
-  - references to `greet` do appear in what `greet-family-3` returns
+Using `()` instead of `[]` results in different hiccup.  
 
-It is this second form of **use** (involving surounding `[]`) which results in `greet` references appearing the in the returned hiccup ... and thus becoming a Component. 
+## Interpretation Of Hiccup
 
-## Interpretation
+After renderers return hiccup, Reagent interprets it. 
 
-When a render function returns hiccup, Reagent has to interpret that returned hiccup and create the React Components it specifies.
+As it is interpreting hiccup, if Reagent sees a vector where the first element is a function, for example  
+  `[greet "Mum"]`, 
+it interprets that function as a renderer **and it builds a React component around that renderer**. 
 
-As the hiccup is being interpreted, if Reagent sees a vector where the first element is a function, like say ` [greet "Mum"]`, it interprets that function as a render **and it builds a React component around that renderer**. 
+Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. They can have other React lifecycle functions (defaults can be provided), but they **must** have a renderer.  
 
-Let's pause a remember that a renderer is the key, mandatory, central part of a Component. They can have other React lifecycle functions (defaults can be provided), but they **must** have a renderer. 
+So `greet` is a function and if it is found in the right place, within some hiccup, Reagent will turn that function into a React/Reagent Component. 
 
 The other elements of the vector are interpreted as parameters to the renderer (in React terms, props). 
 
@@ -164,10 +177,11 @@ The other elements of the vector are interpreted as parameters to the renderer (
 This whole area can be puzzling when you are new to Reagent because:
   1. The use of `[]` comes across as similar in outcome to `()`
   2. In fact, often, you'll end up with the same final DOM 
-  3. But the `[]` version means you get an independent React component which can be updated independently from its siblings. That doesn't happen if you use `()` because then Reagent would never even see references to greet, it would see only what `greet` returned, and no separate React component is created. .
+  3. But the `[]` version means you get a distinct React component which can be updated independently from its siblings. That doesn't happen if you use `()`.
 
 Mastering this distinction, and understanding how to end up with different Components is important if you want to update separate parts of your DOM independently.
 
+## Next 
 
-
+We've seen how we can use functions and `[]` to create components. In the next tutorial, we'll understand how and when components update. 
 
