@@ -2,13 +2,13 @@ This is a quick tutorial around the use of `()` and  `[]` in Reagent renderers.
 
 ## Why?
 
-Reagent is a terrific library.  You get going fast and everything just works.
+Reagent is a terrific library.  You get going fast and everything just works. 
 
-It feels so natural and obvious that you don't even notice the magic. Until the day you bump into a more complex case, and you come down to earth with a thud, and you find that you need to spend some time catching up on how the magic happens.  A short and annoying episode of how-the-hell-has-this-ever-worked-itis will then intrude on your day.  
+There's a certain amount of magic happening, but it feels natural.  But one day you'll stub your toe on a more complex case and you'll realise you'd better understand the underlying magic a bit better. A short and annoying episode of how-the-hell-has-this-ever-worked-itis will ensue.  
 
 This tutorial is to help you through one of those dark moments and back to clear-eyed enjoyment.
 
-It is pitched between the beginner and intermediate levels.
+It is pitched at an intermediate level.
 
 ## Three Forms Of Components
 
@@ -22,7 +22,7 @@ In the earlier tutorial [[Creating Reagent Components]] , we saw how:
 
 Reagent render functions turn data into hiccup:   `data -> hiccup`
 
-They take data as parameters, and they return ClojureScript data structures, which are interpreted as hiccup, and turned into React components, which in turn produce DOM.  
+They take data as parameters, and they return ClojureScript data structures, which are interpreted as hiccup, and turned into React components which, in turn, produce DOM.  
 
 ## Super Simple
 
@@ -64,7 +64,7 @@ How about we call `greet` in another function:
     (greet member3)])  ;; and again
 ```
 
-`greet-family-1` will return a vector with 4 elements. The first is the keyword `:div`.  The second element value will be the result of calling `greet` with `member1`.  Similar with the third and fourth elements.
+`greet-family-1` will return a vector with 4 elements.
 
 So, what will the following call return?
 ```cljs
@@ -139,11 +139,15 @@ These re-writes are all very contrived, and only here to show that hiccup need n
 ;; => true
 ```
 
-Note:
+## That Was Generation
+
+So renderers generate, and return, hiccup. 
+
+We've noted:
   - references to `greet` do **not** appear in what `greet-family-1` returns
   - references to `greet` do appear in what `greet-family-3` returns
 
-It is this second form of **use** (involving surounding `[]`) which results in `greet` references appearing in the returned hiccup ... and thus becoming a Component. 
+It is this second form of **use** (involving surounding `[]`) which results in `greet` references appearing the in the returned hiccup ... and thus becoming a Component. 
 
 ## Interpretation
 
