@@ -161,13 +161,10 @@ The other elements of the vector are interpreted as parameters to the renderer (
 
 ## So Similar 
 
-This whole area can be puzzling when you are new to Reagent because:
-  1. The use of `[]` comes across as similar in outcome to `()`
-  2. In fact, often, you'll end up with the same final DOM 
-  3. But the `[]` version means you get a distinct React component which will have its own React lifecycle, and can be updated independently of its siblings. That doesn't happen if you use `()`.
+This whole area can be puzzling when you are new to Reagent because either way, you'll often end up with the same final DOM. 
 
-Mastering this distinction, and understanding how to end up with Components is important if you want to update separate parts of your DOM independently.
+The difference is subtle at first:  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be updated independently of its siblings. And that doesn't happen if you use `()`.
 
 ## Next Up
 
-We've now seen how we can use functions and `[]` to create Components. In the next tutorial, we'll understand how and when these Components update. 
+We've now seen how we can use functions and `[]` to create Components. In the next tutorial (yet to be written), we'll understand how and when these Components update. 
