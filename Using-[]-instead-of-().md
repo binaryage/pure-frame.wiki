@@ -60,7 +60,7 @@ Clearly, `greet-family-1` will return a 4 element vector. What's in the vector i
 (greet-family-1 "Mum" "Dad" "Aunt Edith")
 ```
 
-Well, because `(greet "Mum")` returns the vector `[:div  "Hello " "Mum"]`, that's what will be the 2nd element in the vector. And so on.
+Because `(greet "Mum")` returns `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector. And so on.
 ```cljs
  [:div
     [:div  "Hello " "Mum"]          ;; <-- return of (greet "Mum") put in here
