@@ -125,22 +125,22 @@ So Reagent sees `greet` is a candidate renderer function and if it is found in t
 
 The other elements of the vector, after greet, are interpreted as parameters to the renderer (in React terms, props). 
 
-## So Similar 
+## Same DOM 
 
-This whole area can be puzzling because either way, you'll often end up with the same final DOM. 
+But both approaches will result in the same final DOM!!  So why favour one over the other?
 
-So the difference is subtle at first:  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be updated independently of its siblings. And that doesn't happen if you use `()`.
+The difference is subtle (but important):  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be updated (new VDOM) independently of its siblings. And that doesn't happen if you use `()`.
 
 ## Next Up
 
 We've now seen how we can use functions and `[]` to create Components. In the next tutorial (yet to be written), we'll understand how and when these Components update. 
 
 
-### Aside #1
+### Appendix #1
 
-`hiccup` can be built up like any normal data structure. You don't have to use literals.
+`hiccup` can be created like any normal cljs data structure. You don't have to use literals.
 
-As written above, `greet-family-1` returns something of a four element vector literal:
+Our version of `greet-family-1` from above returns something of a 4 element vector literal:
 ```clj
 (defn greet-family-1
   [member1 member2 member3]
@@ -164,17 +164,17 @@ When called with 3 parameters, the two versions return the same hiccup:
 ;; => true
 ```
 
-### Aside #2
+### Appendix #2
 
-When interpreting hiccup, Reagent regards vectors as special, and it has some demands about their first element.
+When interpreting hiccup, Reagent regards vectors as special, and it has some demands about their 1st element.
 
-The first element of a vector **must always** be something it can use to build a Component. 
+In Reagent hiccup, the 1st element of a vector **must always** be something it can use to build a Component. 
 
-It can use `greet` to build a Component, so that works.  So does `:div` because Reagent knows what you mean. There are other options.
+Reagent can use `greet` to build a Component, so that works.  So does `:div` because Reagent knows what Component you mean. And there are a few other options.
 
-**But** if your hiccup contains a vector like this:  `[1 2 3]`, then you'll see an error because Reagent can't use `1` to build a Component. 
+**But** if your hiccup contains a vector like `[1 2 3]`, then you'll get an error because Reagent can't use `1` to build a Component. 
 
-So this is a problem:
+So this code has a problem:
 ```clj 
 (defn greet-v
    [v]
@@ -185,4 +185,4 @@ So this is a problem:
    [greet-v ["Mum" "Dad" "Aunt Edith"]])  ;; <-- error here
 ```
 
-Notice the vector `["Mum" "Dad" "Aunt Edith"]` in the hiccup.  Reagent will try to build a Component using "Mum" and, when that doesn't work, you'll see an error.  
+Notice the vector `["Mum" "Dad" "Aunt Edith"]` in the hiccup.  Reagent will try to build a Component using "Mum" (1st element in a vector) and, when that doesn't work, it will report an error.  
