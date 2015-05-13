@@ -27,9 +27,9 @@ Yes, indeed it is. And, right there, we have the nub of the issue.
 
 It is only when this `greet` function is **used in a particular way**, that it is "promoted" to become the renderer for a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
 
-Right. So given **use is king**, let's look at that now ...
+Right. So given **use is king**, let's look at two forms of it ...
 
-## Using Greet
+## Using Greet Via ()
 
 If you **use** `greet` in a function call via `()`, it returns a vector with 3 elements: 
 ```cljs
@@ -85,7 +85,7 @@ With 3 parameters, the two versions will produce the same data hiccup:
 
 So far we have been "calling" `greet` using `()`. There's no sign of `greet` in the returned data structures.
 
-## Introduce []
+## Using Greet Via []
 
 Let's keep `greet` the same, but change the way it is **used**: 
 ```clj
