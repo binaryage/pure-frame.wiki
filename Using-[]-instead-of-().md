@@ -6,7 +6,7 @@ But sooner or later, you'll need to understand how some of that magic happens. T
 
 ## Components
 
-In the earlier tutorial [[Creating Reagent Components]] , we saw that the centerpiece of a Reagent/React component is a **renderer** function. Optionally, a Component might be other lifecycle functions, but a renderer function is central and mandatory.
+In the earlier tutorial [[Creating Reagent Components]] , we saw that the centerpiece of a Reagent/React component is a **renderer** function. Optionally, a Component might have other lifecycle functions, but a renderer function is central and mandatory.
 
 We also saw that Reagent render functions turn data into hiccup:   `data -> hiccup`
 
@@ -73,7 +73,7 @@ Let's keep `greet` the same, but change the way it is **used**:
 (defn greet-family-2
   [member1 member2 member3]
   [:div
-    [greet member1]      ;; greet not called via ().
+    [greet member1]      ;; not using ()
     [greet member2]     
     [greet member3]])  
 ```
@@ -123,9 +123,9 @@ As it is interpreting hiccup, if Reagent sees a vector where the first element i
 
 Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. Defaults can easily be supplied for the other React lifecycle functions, but a renderer **must** be supplied.
 
-So Reagent sees `greet` is a candidate renderer function and if it is found in the right place (1st element of a vector), within some hiccup, Reagent will mix it with other default lifecycle functions to form a full React/Reagent Component. `greet` gets promoted.
+So Reagent sees `greet` is a candidate renderer function and if it is found in the right place (1st element of a vector), Reagent will mix it with other default lifecycle functions to form a full React/Reagent Component. `greet` gets a promotion.
 
-The other elements of the vector are interpreted as parameters to the renderer (in React terms, props). 
+The other elements of the vector, after greet, are interpreted as parameters to the renderer (in React terms, props). 
 
 ## So Similar 
 
@@ -152,28 +152,40 @@ As written above, `greet-family-1` returns something of a four element vector li
     (greet member3)]) 
 ```
 
-Here's a rewrite in which the return value is built up: 
+Here's a rewrite in which the hiccup is more generated: 
 ```clj
 (defn greet-family-1b       ;; a re-write of greet-family-1
   [& members]
   (into [:div] (map greet members)))
 ```
 
-When called with 3 parameters, the two versions will produce the same data hiccup:
+When called with 3 parameters, the two versions will return the same hiccup:
 ```clj
 (= (greet-family-1  "Mum" "Dad" "Aunt Edith") 
    (greet-family-1b "Mum" "Dad" "Aunt Edith"))
 ;; => true
 ```
 
-
 ### Aside #2
 
-When interpreting hiccup, Reagent treats vectors as special. 
+When interpreting hiccup, Reagent regards vectors as special, and it has some demands about their first element.
 
-When it sees a vector, it expects that the first element will:
-  1. a keyword like `:div` 
-  2. a function like `greet`
-  3. a map 
+The first element of a vector **must always** be something that it can use to build a Component. 
 
+It can use something like `greet` to build a Component, so that works.  So does `:div` because Reagent knows what you mean. There are other options.
+
+**But** if your hiccup contains a vector like this:  `[1 2 3]`, then you'll see an error because Reagent can't use `1` to build a Component. 
+
+So this is a problem:
+```clj 
+(defn greet-v
+   [v]
+   (into [:div] (map greet v)))
+
+(defn greet-family
+   []
+   [greet-v ["Mum" "Dad" "Aunt Edith"]])  ;; <-- error here
+```
+
+Notice the vector `["Mum" "Dad" "Aunt Edith"]` in the hiccup.  Reagent will try to interpret "Mum" as something which can be turned into a Component, and when that doesn't work you'll see an error.  
 
