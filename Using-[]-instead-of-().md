@@ -150,14 +150,14 @@ As written above, `greet-family-1` returns something of a four element vector li
     (greet member3)]) 
 ```
 
-Here's a rewrite in which the hiccup is more generated: 
+Here's a rewrite in which the hiccup is less literal and more generated: 
 ```clj
 (defn greet-family-1b       ;; a re-write of greet-family-1
   [& members]
   (into [:div] (map greet members)))
 ```
 
-When called with 3 parameters, the two versions will return the same hiccup:
+When called with 3 parameters, the two versions return the same hiccup:
 ```clj
 (= (greet-family-1  "Mum" "Dad" "Aunt Edith") 
    (greet-family-1b "Mum" "Dad" "Aunt Edith"))
@@ -168,9 +168,9 @@ When called with 3 parameters, the two versions will return the same hiccup:
 
 When interpreting hiccup, Reagent regards vectors as special, and it has some demands about their first element.
 
-The first element of a vector **must always** be something that it can use to build a Component. 
+The first element of a vector **must always** be something it can use to build a Component. 
 
-It can use something like `greet` to build a Component, so that works.  So does `:div` because Reagent knows what you mean. There are other options.
+It can use `greet` to build a Component, so that works.  So does `:div` because Reagent knows what you mean. There are other options.
 
 **But** if your hiccup contains a vector like this:  `[1 2 3]`, then you'll see an error because Reagent can't use `1` to build a Component. 
 
@@ -185,5 +185,4 @@ So this is a problem:
    [greet-v ["Mum" "Dad" "Aunt Edith"]])  ;; <-- error here
 ```
 
-Notice the vector `["Mum" "Dad" "Aunt Edith"]` in the hiccup.  Reagent will try to interpret "Mum" as something which can be turned into a Component, and when that doesn't work you'll see an error.  
-
+Notice the vector `["Mum" "Dad" "Aunt Edith"]` in the hiccup.  Reagent will try to build a Component using "Mum" and, when that doesn't work, you'll see an error.  
