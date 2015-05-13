@@ -105,15 +105,13 @@ There are no references to `greet` in the hiccup returned by `greet-family-1`.
     [:div  "Hello " "Aunt Edith"]]  ;; and again
 ```
 
-On the other hand, there **are** references to `greet` in the hiccup returned by `greet-family-2
+On the other hand, there **are** references to `greet` in the hiccup returned by `greet-family-2`
 ```cljs
  [:div
     [greet "Mum"]         
     [greet "Dad"]
     [greet "Aunt Edith"]]
 ```
-
-Different hiccup.
 
 ## Interpretation Of Hiccup
 
