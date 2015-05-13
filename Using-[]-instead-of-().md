@@ -74,8 +74,9 @@ We could rewrite:
   [& members]
   (into [:div] (map greet members)))
 ```
+This rewrite is a bit contrived, but it does show that hiccup can be built up like any normal data structure: 
 
-With 3 parameters, the two versions will produce the same data structure:
+With 3 parameters, the two versions will produce the same data hiccup:
 ```clj
 (= (greet-family-1  "Mum" "Dad" "Aunt Edith") 
    (greet-family-1b "Mum" "Dad" "Aunt Edith"))
@@ -111,21 +112,7 @@ Answer:
     [greet "Aunt Edith"]]
 ```
 
-`greet` is not called inside of `greet-family-2`. Instead it is simply **used** as the first element in some vectors.
-
-Let's make that clear by doing a rewrite: 
-```clj
-(defn greet-family-2b    ;; a rewrite of greet-family-2
-  [& members]
-  (vec (concat [:div] (map (partial vector greet) members)))
-```
-
-These rewrites are all very contrived, but they show that hiccup can be built up like any normal data structure: 
-```clj
-(= (greet-family-2  "Mum" "Dad" "Aunt Edith") 
-   (greet-family-2b "Mum" "Dad" "Aunt Edith"))
-;; => true
-```
+`greet` is not called inside of `greet-family-2`. Instead it is just placed into a vector. 
 
 ## The Key Difference
 
