@@ -43,7 +43,7 @@ If you **use** `greet` in a function call via `()`, it returns a vector with 3 e
 ;; => "Hello"
 ```
 
-Just calling a function does not cause it to be promoted to a Reagent Component. 
+Just calling a function certainly doesn't create a Reagent Component. 
 
 Hmm. So, how about we call `greet` in another function: 
 ```clj
