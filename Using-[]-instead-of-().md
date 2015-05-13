@@ -1,18 +1,16 @@
 This is a quick tutorial around the use of `()` and  `[]` in Reagent renderers.
 
-## Why?
-
 Reagent is a terrific library.  You get going fast and everything just kinda works. 
 
-But sooner or later, you'll need to understand how the magic happens. This tutorial discusses an area that often puzzles beginners.
+But sooner or later, you'll need to understand how some of that magic happens. This tutorial discusses an area that sometimes puzzles beginners.
 
 ## Components
 
-In the earlier tutorial [[Creating Reagent Components]] , we saw that the centerpiece of a Reagent/React component is a **renderer** function. Optionally, there might be other lifecycle functions, but a renderer function is central and mandatory.
+In the earlier tutorial [[Creating Reagent Components]] , we saw that the centerpiece of a Reagent/React component is a **renderer** function. Optionally, a Component might be other lifecycle functions, but a renderer function is central and mandatory.
 
 We also saw that Reagent render functions turn data into hiccup:   `data -> hiccup`
 
-## Super Simple
+## Meet greet
 
 Here's an example Component:
 ```clj
@@ -21,11 +19,11 @@ Here's an example Component:
   [:div  "Hello " name])
 ```
 
-No, wait, what? That's not a Component, that's a function!
+No, wait, what? That's not a Component, that's a function.
 
 Yes, indeed it is. And, right there, we have the nub of the issue. 
 
-It is only when this `greet` function is **used in a particular way**, that it is "promoted" to become the renderer for a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
+It is only when `greet` is **used in a particular way**, that it is "promoted" to become the renderer for a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening, and not happening. 
 
 Right. So given **use is king**, let's look at two forms of it ...
 
@@ -43,9 +41,9 @@ If you **use** `greet` in a function call via `()`, it returns a vector with 3 e
 ;; => "Hello"
 ```
 
-Just calling a function certainly doesn't create a Reagent Component. 
+But simply calling a function certainly doesn't create a Reagent Component. 
 
-Hmm. So, how about we call `greet` in another function: 
+Hmmm. How about we call `greet` within another function: 
 ```clj
 (defn greet-family-1
   [member1 member2 member3]
@@ -55,7 +53,7 @@ Hmm. So, how about we call `greet` in another function:
     (greet member3)])  ;; and again
 ```
 
-Clearly, `greet-family-1` will return a 4 element vector. What's in the vector if we call it like this:
+Clearly, `greet-family-1` returns a 4 element vector. What's in that vector if we call it like this?
 ```cljs
 (greet-family-1 "Mum" "Dad" "Aunt Edith")
 ```
@@ -63,27 +61,10 @@ Clearly, `greet-family-1` will return a 4 element vector. What's in the vector i
 Because `(greet "Mum")` returns `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector. And so on.
 ```cljs
  [:div
-    [:div  "Hello " "Mum"]          ;; <-- return of (greet "Mum") put in here
-    [:div  "Hello " "Dad"]          ;; and again 
-    [:div  "Hello " "Aunt Edith"]]  ;; and again
+    [:div  "Hello " "Mum"]          ;; <-- (greet "Mum") 
+    [:div  "Hello " "Dad"]          ;; <-- (greet "Dad") 
+    [:div  "Hello " "Aunt Edith"]]  ;; <-- (greet "Aunt Edith") 
 ```
-
-We could rewrite: 
-```clj
-(defn greet-family-1b       ;; a re-write of greet-family-1
-  [& members]
-  (into [:div] (map greet members)))
-```
-This rewrite is a bit contrived, but it does show that hiccup can be built up like any normal data structure: 
-
-With 3 parameters, the two versions will produce the same data hiccup:
-```clj
-(= (greet-family-1  "Mum" "Dad" "Aunt Edith") 
-   (greet-family-1b "Mum" "Dad" "Aunt Edith"))
-;; => true
-```
-
-So far we have been "calling" `greet` using `()`. There's no sign of `greet` in the returned data structures.
 
 ## Using Greet Via []
 
@@ -112,9 +93,9 @@ Answer:
     [greet "Aunt Edith"]]
 ```
 
-`greet` is not called inside of `greet-family-2`. Instead it is just placed into a vector. 
+So, `greet` is not called inside of `greet-family-2`. It is instead just placed into a vector. 
 
-## The Key Difference
+## The Key Difference Between () and []
 
 There are no references to `greet` in the hiccup returned by `greet-family-1`.
 ```cljs
@@ -132,7 +113,7 @@ On the other hand, there **are** references to `greet` in the hiccup returned by
     [greet "Aunt Edith"]]
 ```
 
-Using `()` instead of `[]` results in different hiccup.  
+Different hiccup.
 
 ## Interpretation Of Hiccup
 
@@ -140,18 +121,59 @@ After renderers return hiccup, Reagent interprets it.
 
 As it is interpreting hiccup, if Reagent sees a vector where the first element is a function, for example `[greet "Mum"]`, it interprets that function as a renderer **and it builds a React component around that renderer**. 
 
-Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. They can have other React lifecycle functions (defaults can be provided), but they **must** have a renderer.  
+Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. Defaults can easily be supplied for the other React lifecycle functions, but a renderer **must** be supplied.
 
-So `greet` is a candidate renderer function and if it is found in the right place, within some hiccup, Reagent will promote it to be a full React/Reagent Component. 
+So Reagent sees `greet` is a candidate renderer function and if it is found in the right place (1st element of a vector), within some hiccup, Reagent will mix it with other default lifecycle functions to form a full React/Reagent Component. `greet` gets promoted.
 
 The other elements of the vector are interpreted as parameters to the renderer (in React terms, props). 
 
 ## So Similar 
 
-This whole area can be puzzling when you are new to Reagent because either way, you'll often end up with the same final DOM. 
+This whole area can be puzzling because either way, you'll often end up with the same final DOM. 
 
-The difference is subtle at first:  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be updated independently of its siblings. And that doesn't happen if you use `()`.
+So the difference is subtle at first:  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be updated independently of its siblings. And that doesn't happen if you use `()`.
 
 ## Next Up
 
 We've now seen how we can use functions and `[]` to create Components. In the next tutorial (yet to be written), we'll understand how and when these Components update. 
+
+
+### Aside #1
+
+`hiccup` can be built up like any normal data structure. You don't have to use literals.
+
+As written above, `greet-family-1` returns something of a four element vector literal:
+```clj
+(defn greet-family-1
+  [member1 member2 member3]
+  [:div
+    (greet member1)    
+    (greet member2)  
+    (greet member3)]) 
+```
+
+Here's a rewrite in which the return value is built up: 
+```clj
+(defn greet-family-1b       ;; a re-write of greet-family-1
+  [& members]
+  (into [:div] (map greet members)))
+```
+
+When called with 3 parameters, the two versions will produce the same data hiccup:
+```clj
+(= (greet-family-1  "Mum" "Dad" "Aunt Edith") 
+   (greet-family-1b "Mum" "Dad" "Aunt Edith"))
+;; => true
+```
+
+
+### Aside #2
+
+When interpreting hiccup, Reagent treats vectors as special. 
+
+When it sees a vector, it expects that the first element will:
+  1. a keyword like `:div` 
+  2. a function like `greet`
+  3. a map 
+
+
