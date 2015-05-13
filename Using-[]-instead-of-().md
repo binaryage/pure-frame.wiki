@@ -12,8 +12,6 @@ In the earlier tutorial [[Creating Reagent Components]] , we saw that the center
 
 We also saw that Reagent render functions turn data into hiccup:   `data -> hiccup`
 
-They take data as parameters, and they return ClojureScript data structures in hiccup format.
-
 ## Super Simple
 
 Here's an example Component:
