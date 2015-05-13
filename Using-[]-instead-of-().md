@@ -25,7 +25,7 @@ No, wait, what? That's not a Component, that's a function!
 
 Yes, indeed it is. And, right there, we have the nub of the issue. 
 
-It is only when this `greet` function is **used** in a particular way, that it is "promoted" to become the renderer for a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
+It is only when this `greet` function is **used in a particular way**, that it is "promoted" to become the renderer for a Reagent Component. Unless you are paying attention, you might not even realise when that magic is happening and not happening. 
 
 Right. So given **use** is king, let's look at that now ...
 
