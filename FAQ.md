@@ -2,19 +2,19 @@
 
 **Question**
 
-Those pesky re-frame "rules" say I can only access subscriptions in components, and not in event handlers. But, in my event handlers, I need to use the same query. Why can't I use a subscription in there?  
+Those pesky re-frame "rules" say I can only use subscriptions in Components. But, in my event handlers, I need to use the same query. Why can't I use a subscription there too?  
 
-I am the Che Guevara  of the reagent world, and I will not be oppressed by their filthy capitalist, pig dog rules!!!
+I am the Che Guevara  of the Reagent world, and I will not be oppressed by their filthy capitalist, pig dog rules!!!
 
 **Answer**
 
 You should think about a subscription handler as having two parts: 
-   1.  A query function  `(db) -> val`. 
-   2.  some `reaction` wrapping around the outside 
+   1.  A query function  `db -> val`. 
+   2.  a `reaction` wrapping
 
-That `reaction` wrapping part is for when you need "a stream" of updates over time. For when, you want the query run many times, over time. For when, Components need to be told when "app-db" changes (so they can rerender).
+The `reaction` wrapping delivers "a stream" of updates over time. The means the query will be rerun whenever "app-db" changes, and that's perfect for Components which, in response, might need to rerender
 
-But event handlers don't need any of that. They need to do a one-off query, and get a one-off return value, based off the db param supplied. They don't need a stream of query results.
+But event handlers don't need that. They need to do a one query, which yields one result, all based off the `db` param supplied. They don't need a stream of query results.
 
 So, if you find yourself needing to query `db` in your event handlers, and wishing you could use a subscription:
    - factor out the reusable query into a function
