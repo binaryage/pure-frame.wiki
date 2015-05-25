@@ -28,3 +28,4 @@
   - [[Using [] instead of ()]]
   - when and why do components update ?
   - [[Beware Returning False]]  
+  - [[More advanced Reagent techniques]]
