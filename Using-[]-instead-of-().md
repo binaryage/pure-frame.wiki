@@ -6,7 +6,7 @@ But sooner or later, you'll need to understand how some of that magic happens. T
 
 ## Components
 
-In the earlier tutorial [[Creating Reagent Components]] , we saw that the centerpiece of a Reagent/React component is a **renderer** function. Optionally, a Component might have other lifecycle functions, but a renderer function is central and mandatory.
+In an earlier tutorial [[Creating Reagent Components]] , we saw that the centerpiece of a Reagent/React component is a **renderer** function. Optionally, a Component might have other lifecycle functions, but a renderer function is central and mandatory.
 
 We also saw that Reagent render functions turn data into hiccup:   `data -> hiccup`
 
@@ -41,7 +41,7 @@ If you **use** `greet` in a function call via `()`, it returns a vector with 3 e
 ;; => "Hello"
 ```
 
-But simply calling a function certainly doesn't create a Reagent Component. 
+So, simply calling such function certainly doesn't magically create a Reagent Component. It just returns a vector.
 
 Hmmm. How about we call `greet` within another function: 
 ```clj
@@ -53,7 +53,7 @@ Hmmm. How about we call `greet` within another function:
     (greet member3)])  ;; and again
 ```
 
-Clearly, `greet-family-1` returns a 4 element vector. What's in that vector if we call it like this?
+`greet-family-1` returns a 4 element vector. And what's in that vector if we call it like this?
 ```cljs
 (greet-family-1 "Mum" "Dad" "Aunt Edith")
 ```
@@ -93,7 +93,7 @@ Answer:
     [greet "Aunt Edith"]]
 ```
 
-So, `greet` is not called inside of `greet-family-2`. It is instead just placed into a vector. 
+So, `greet` is not called inside of `greet-family-2`. Instead, it is placed into a vector. 
 
 ## The Key Difference Between () and []
 
@@ -113,23 +113,23 @@ On the other hand, there **are** references to `greet` in the hiccup returned by
     [greet "Aunt Edith"]]
 ```
 
-## Interpretation Of Hiccup
+## The Interpretation Of Hiccup
 
 After renderers return hiccup, Reagent interprets it. 
 
 As it is interpreting hiccup, if Reagent sees a vector where the first element is a function, for example `[greet "Mum"]`, it interprets that function as a renderer **and it builds a React component around that renderer**. 
 
-Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. Defaults can easily be supplied for the other React lifecycle functions, but a renderer **must** be supplied.
+Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. Defaults can be supplied for the other React lifecycle functions, like `component-should-update`, but a renderer **must** be supplied.
 
-So Reagent sees `greet` is a candidate renderer function and if it is found in the right place (1st element of a vector), Reagent will mix it with other default lifecycle functions to form a full React/Reagent Component. `greet` gets a promotion.
+So Reagent recognises `greet` as a candidate renderer function and, if it is found in the right place (1st element of a vector), Reagent will mix it with other default lifecycle functions to form a full React/Reagent Component. It gives `greet` a promotion.
 
-The other elements of the vector, after greet, are interpreted as parameters to the renderer (in React terms, props). 
+The other elements of the vector, after `greet`, are interpreted as parameters to the renderer (in React terms, props). 
 
 ## Same DOM 
 
-But both approaches will result in the same final DOM!!  So why favour one over the other?
+**But both approaches will result in the same final DOM!!**  So why favour one over the other?
 
-The difference is subtle (but important):  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be updated (new VDOM) independently of its siblings. And that doesn't happen if you use `()`.
+The difference is subtle (but important):  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be rerendered (new VDOM) independently of its siblings. And that doesn't happen if you use `()`.
 
 ## Next Up
 
