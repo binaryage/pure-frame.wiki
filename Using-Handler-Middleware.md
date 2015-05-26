@@ -18,9 +18,9 @@ I could tell you this:
 
 > The term Middleware refers to a set of conventions that programmers adhere to so as to flexibly create domain-specific function pipelines. 
 
-or if I you were clearly a mathematical masochist:
+or if I you were clearly a masochist:
 
-> A collection of Middleware and `comp` is a monoid.
+> A Middleware is an Endofunctor, and a collection of Middleware with `clojure.core/comp` is a Monoid.
 
 Terse, accurate, marvelous - and completely useless ... unless you __already__ know what Middleware is.
 
