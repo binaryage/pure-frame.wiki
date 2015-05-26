@@ -178,7 +178,7 @@ Realise also that we believe in [`data` > `functions` > `macros`](https://www.yo
 ```Clojure
 (register-handler
    :delete-item
-    [trim-v  (when goog.DEBUG debug)]     ;; middleware supplied as data
+    [trim-v  (when ^boolean goog.DEBUG debug)]  ;; middleware supplied as data
    delete-handler-2) ;; <== handler here
 ```
 
