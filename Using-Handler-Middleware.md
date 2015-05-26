@@ -60,20 +60,25 @@ To use them, require them like this:
 #### 2. Realise Middleware Are Functions
 
 They are functions which turn handlers, into handlers.
+
+You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a tweaked version of the handler you passed in.
+
+You could supply this tweaked handler to `re-frame.core/register-handler` if you wanted to.  It looks like a handler, it quacks like a handler. Yep, its a regular handler. 
+
+So middleware is:
 ```
+handler -> handler
+
+;; which expands to
 (db -> event -> db) -> (db -> event -> db)
 ```
-
-You give a `handler` as a parameter to `Middleware`, and it will return a `handler` - a tweaked version of the handler you passed in. 
-
-You could supply this tweaked handler to `register-handler` if you wanted to.  It looks like a handler, it quacks like a handler. Yep, its a regular handler. 
 
 #### 3. See An Example
 
 We'll start with a middleware called `trim-v` which is useful if you are easily offended by underscores. 
 
-Say our components need to do this kind of thing:
-```
+Say our Components need to do this kind of thing:
+```clj
 (dispatch [:delete-item 42])
 ```
 
