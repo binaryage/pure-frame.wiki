@@ -24,6 +24,6 @@
 
   - [[Creating Reagent Components]]
   - [[Using [] instead of ()]]
-  - when and why do components update ?
+  - [[When Do components update?]]
   - [[Beware Returning False]]  
   - [[More advanced Reagent techniques]]
