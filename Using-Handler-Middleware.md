@@ -151,7 +151,7 @@ The nice thing about `Middleware` is that multiple of them can be composed into 
 
 Each individual piece of `Middleware` can do one simple job, but multiple of them can be combined in myriad ways.
 
-Middleware composes via `comp`
+Middleware composes via `clojure.core/comp`
 ```Clojure
 (def trim-debug   (comp trim-v debug))     ;; comp is given two middleware
 ```
