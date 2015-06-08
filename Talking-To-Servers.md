@@ -1,11 +1,11 @@
 This page describes a pattern which re-frame apps can use when "talking" to backend services.
 
-For explanation purposes, let's assume there's a server endpoint at the URL  "http://json.my-endpoint.com/blah"  which will return json.  Our job is to GET json from that endpoint and put a processed version of it into `app-db`. 
+Let's assume a joson-returning server endpoint at "http://json.my-endpoint.com/blah". We want to GET from that endpoint and put a processed version of the json into `app-db`. 
 
 ## Making the request
 
-Some user initiated event will often trigger the process. Let's imagine the trigger is simply a button click: 
-```clojure
+Some user initiated event will often trigger the process. Perhaps a button click: 
+```clj
 (defn request-it-button
   []
   [:div {:class "button-class"
@@ -17,11 +17,12 @@ Notice the `on-click` handler - it does a `dispatch` to kickstart the process.
 
 ## The Event Handler
 
-That `:request-it` event will need a handler. When we write it, let's use [cljs-ajax](https://github.com/JulianBirch/cljs-ajax) as the HTTP workhorse.
+That `:request-it` event will need a handler. When we write it, we'll use [cljs-ajax](https://github.com/JulianBirch/cljs-ajax) as the HTTP workhorse.
 
 We want the handler to:
   1. Initiate the HTTP GET
   2. Update some flag in `app-db` which will trigger a modal "Loading ..." message to show in the UI.
+  3. Every event handler has to return an updated `app-db`!!
 
 ```clojure
 (ns my.app.handlers
@@ -45,7 +46,7 @@ We want the handler to:
 
 Notice that the GET callbacks issue a further `dispatch`.
 
-Such callbacks should not attempt to close over `db` themselves, or make any changes to it, because, by the time these callbacks happen, the value in `app-db` may have changed.  Whereas, if they `dispatch`, then the event handlers looking after their dispatch will be given the latest copy of the db.
+Such callbacks should not attempt to close over `db` themselves, or make any changes to it because, by the time these callbacks happen, the value in `app-db` may have changed.  Whereas, if they `dispatch`, then the event handlers looking after their dispatch will be given the latest copy of the db.
 
 ### Successful GET 
 
