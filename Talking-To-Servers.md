@@ -1,10 +1,10 @@
-This page describes a pattern which re-frame apps can use when "talking" to backend services.
+This page describes how a re-frame app might "talk" to backend servers.
 
-Let's assume a joson-returning server endpoint at "http://json.my-endpoint.com/blah". We want to GET from that endpoint and put a processed version of the json into `app-db`. 
+Let's assume there's a json-returning server endpoint at "http://json.my-endpoint.com/blah". We want to GET from that endpoint and put a processed version of the returned json into `app-db`. 
 
 ## Making the request
 
-Some user initiated event will often trigger the process. Perhaps a button click: 
+Some user initiated event will normally trigger the process. Perhaps a button click: 
 ```clj
 (defn request-it-button
   []
@@ -17,12 +17,11 @@ Notice the `on-click` handler - it does a `dispatch` to kickstart the process.
 
 ## The Event Handler
 
-That `:request-it` event will need a handler. When we write it, we'll use [cljs-ajax](https://github.com/JulianBirch/cljs-ajax) as the HTTP workhorse.
+That `:request-it` event will need an event handler. 
 
 We want the handler to:
-  1. Initiate the HTTP GET
-  2. Update some flag in `app-db` which will trigger a modal "Loading ..." message to show in the UI.
-  3. Every event handler has to return an updated `app-db`!!
+  1. Initiate the HTTP GET. We'll use [cljs-ajax](https://github.com/JulianBirch/cljs-ajax) as the HTTP workhorse
+  2. Update a flag in `app-db` which will trigger a modal "Loading ..." message to show in the UI.
 
 ```clojure
 (ns my.app.handlers
@@ -46,9 +45,9 @@ We want the handler to:
 
 Notice that the GET callbacks issue a further `dispatch`.
 
-Such callbacks should not attempt to close over `db` themselves, or make any changes to it because, by the time these callbacks happen, the value in `app-db` may have changed.  Whereas, if they `dispatch`, then the event handlers looking after their dispatch will be given the latest copy of the db.
+Such callbacks should never attempt to close over `db` themselves, or make any changes to it because, by the time these callbacks happen, the value in `app-db` may have changed.  Whereas, if they `dispatch`, then the event handlers looking after their dispatch will be given the latest copy of the db.
 
-### Successful GET 
+### Successful GET
 
 The GET success handler:
 ```clojure
