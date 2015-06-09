@@ -188,4 +188,4 @@ The `:bad-response` failure handler is left as an exercise for the reader.
 
 ## A Cheat 
 
-In simple cases, you can simplify matters by using `(dispatch-sync [:initialize-db])` in the main entry point function.  The TodoMVC example contains this cheat.
+In simple cases, you can simplify matters by using `(dispatch-sync [:initialize-db])` in the main entry point function.  The TodoMVC example contains this cheat.  (The cheat is using `dispatch-sync` instead of `dispatch`). 
