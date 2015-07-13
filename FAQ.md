@@ -173,7 +173,7 @@ Use `re-frame.core/set-loggers!` like this:
    [text]
    ....)
 
-(set-loggers!  {:warn  my-warn   :log  my-looger ...})
+(set-loggers!  {:warn  my-warn   :log  my-log ...})
 ```
 
 ### N. Can I Add An FAQ Entry?
