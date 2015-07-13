@@ -15,7 +15,7 @@ Under the covers, re-frame uses a `core.async` `go-loop` when handling events, a
 
 If an event handler throws an exception, it will bubble up through the go-loop on its way to the unhandled exception handler.  The `go-loop` catches the exception, performs some cleanup, and then rethrows it.
 
-This catch and rethrow business causes mayhem when it comes to the correct reporting of stacktraces. Chrome 44 does a good job, but Chrome 22 is hopeless at showing rethrown exceptions. 
+This catch and rethrow business causes mayhem when it comes to the correct reporting of stacktraces. Chrome 44 does a good job, but Chrome 42 is hopeless at showing rethrown exceptions. 
 
 So, to get an informative stack on Chrome 42, you'll need to intercept any exception thrown within an event handler, and report it **before** it disappears into the core.async sausage machine.
 
