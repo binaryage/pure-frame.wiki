@@ -21,22 +21,22 @@ Then, register it in a separate step:
 
 With this setup, `my-handler` is available for direct testing. 
 
-Your unittests will pass in certain values for `db` and `v`, and then ensure it returns the right (changed) `db`. 
+Your unittests will pass in certain values for `db` and `v`, and then ensure it returns the right (modified version of) `db`. 
 
 ## Event Handlers - Part 2
 
-Event handlers mutate app state - that's their job. 
+Event handlers mutate the value in `app-db` - that's their job.  
 
-I'd strongly recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the structure in `app-db` and checking it after every, single event handler. Every single one. Then you'll have a certain kind of testing/debugging happening for free.
+I'd recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the structure in `app-db` and then checking it after every, single event handler. Every single one.
 
-Via middleware, this is easy to implement.  A complete example is in the todomvc example:
+Via middleware, this is easy to arrange.  A complete example can be found in the todomvc example:
   - [define a Schema](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/db.cljs#L6-L28) for the value in `app-db`
   - [create some middleware](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/handlers.cljs#L11-L19)
   - [add the middleware](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/handlers.cljs#L46) to your event handlers 
 
 ## Subscription Handlers 
 
-Let's consider this subscription handler taken from [the todomvc example](https://github.com/Day8/re-frame/blob/master/examples/todomvc/src/todomvc/subs.cljs):
+Here's a subscription handler from [the todomvc example](https://github.com/Day8/re-frame/blob/master/examples/todomvc/src/todomvc/subs.cljs):
 
 ```
 (register-sub
@@ -45,7 +45,9 @@ Let's consider this subscription handler taken from [the todomvc example](https:
       (reaction (completed-count (:todos @db)))))
 ```
 
-How do we test this?  We can split the handler functions from registration, like this: 
+How do we test this?  
+
+We could split the handler functions from registration, like this: 
 ```
 (defn get-completed-count
   [app-db _]
@@ -56,11 +58,11 @@ How do we test this?  We can split the handler functions from registration, like
   get-completed-count)
 ```
 
-But `get-completed-count` isn't a pure function. Yes, there's stuff in, stuff out, but it isn't values in, values out.  It takes an reagent/atom (`app-db`) parameter, and returns another (via that `reaction`).
+That makes `get-completed-count` available for direct testing.  But you'll note that it isn't a pure function. It isn't values in, values out. Instead, it takes an reagent/atom (`app-db`) parameter, and returns another (via that `reaction`).
 
 If this function was on a paint chart, they'd call in "Arctic Fusion" to indicate its proximity to white, while hinting at taints.
 
-We can accept this. We could create tests by passing in `reagent/atoms` holding the right values and then checking the values in what's returned. That would work.  The more pragmatic among us might even approve. 
+We could accept this. We could create tests by passing in a `reagent/atom` holding the right values and then checking the values in what's returned. That would work.  The more pragmatic among us might even approve. 
 
 But let's assume that's not good enough. Let's refactor for pureness:
 
