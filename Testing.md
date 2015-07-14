@@ -115,6 +115,8 @@ But what if the View has a subscription (via a [Form-2](https://github.com/Day8/
 
 At this point, I don't have any tricks up my sleeve.  I don't have a "pure" way to test this.  
 
-My only suggestion is to first setup  `app-db` ... then, in your test, call the `my-view` (twice because it is a function returning a function), and then check the value returned. Which is all possible by messy.
+My only suggestion is to first setup  `app-db` ... then, in your test, call the `my-view` (twice because it is a function returning a function), and then check the value returned. Which is all possible but messy.
+
+So we've stumbled at the last hurdle, but prior to this, the story was good.
 
 
