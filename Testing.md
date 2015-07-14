@@ -94,7 +94,7 @@ If a View has a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-
 
 You pass in parameter values to the function and check the data structure returned (hiccup) for correctness. 
 
-How would you test hiccup for correctness?  Remember it is just a clojure data structure - vectors containing vectors and map, and stuff.  Perhaps you'd use https://github.com/nathanmarz/specter. Maybe.
+How would you test hiccup for correctness?  Remember it is just a clojure data structure - vectors containing vectors and maps, and stuff.  Perhaps you'd use https://github.com/nathanmarz/specter to check on the presence of certain values and structures? Maybe.
 
 
 ## Views - Part 2
