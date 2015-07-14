@@ -75,7 +75,7 @@ Second step in refactor, register using a reaction wrapper which passes in the v
 ```
 (register-sub  
   :completed-count  
-   (fn [db-atom v]  (reaction (completed-count-handler @db v))))
+   (fn [db-atom v]  (reaction (completed-count-handler @db-atom v))))
 ```
 
 Now we have a nice clean, pure `completed-count-handler`.  And testing becomes easy. 
