@@ -5,7 +5,7 @@ With a re-frame app, there's three things to test:
 
 ## Event Handlers - Part 1
 
-We'll start with Event handlers because they are the easiest to test. They are nice pure functions.    
+We'll start with Event Handlers. They are easy to test because they are pure functions.    
 
 First, create an event handler like this:
 ```
@@ -19,17 +19,17 @@ Then, register it in a separate step:
 (register-handler  :some-id   [some-middleware]   my-handler)
 ```
 
-With this setup, the testing process for `my-handler` is straightforward because it is a pure function.  
+With this setup, `my-handler` is available for direct testing. 
 
-Your tests will pass in certain values for `db` and `v`, and then test that it returns the right (changed) `db`.  Fairly standard stuff.
+Your unittests will pass in certain values for `db` and `v`, and then ensure it returns the right (changed) `db`. 
 
 ## Event Handlers - Part 2
 
-Event handlers mutate app state. In fact, they are the **only** way that state can be changed.  But are they doing it correctly? 
+Event handlers mutate app state - that's their job. 
 
-I'd strongly recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the structure in `app-db` and then checking it after every, single event handler. Every single one. Then you'll have a certain kind of testing/debugging happening for free. All the time.
+I'd strongly recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the structure in `app-db` and checking it after every, single event handler. Every single one. Then you'll have a certain kind of testing/debugging happening for free.
 
-If you use middleware, this is easy to implement.  For a complete example, look at the todomvc example:
+Via middleware, this is easy to implement.  A complete example is in the todomvc example:
   - [define a Schema](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/db.cljs#L6-L28) for the value in `app-db`
   - [create some middleware](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/handlers.cljs#L11-L19)
   - [add the middleware](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/handlers.cljs#L46) to your event handlers 
@@ -45,7 +45,7 @@ Let's consider this subscription handler taken from [the todomvc example](https:
       (reaction (completed-count (:todos @db)))))
 ```
 
-How do we test this sucker?  Let's first try the trick of splitting into a function and registration. 
+How do we test this?  We can split the handler functions from registration, like this: 
 ```
 (defn get-completed-count
   [app-db _]
@@ -56,11 +56,11 @@ How do we test this sucker?  Let's first try the trick of splitting into a funct
   get-completed-count)
 ```
 
-Hmm. `get-completed-count` isn't a pure function. It takes an reagent/atom (`app-db`) as a parameter, and returns another (via that `reaction`).  So, yes, there's stuff in, stuff out.  But they aren't values, they are atoms.
+But `get-completed-count` isn't a pure function. Yes, there's stuff in, stuff out, but it isn't values in, values out.  It takes an reagent/atom (`app-db`) parameter, and returns another (via that `reaction`).
 
-Kinda pure, in an off-white sort of way. If it was on a paint chart, they'd call in "Arctic Fusion" to indicate its proximity to white, while hinting at taints. Not nearly as tainted as "Corinthian Column", of course. But definitely not "white".
+If this function was on a paint chart, they'd call in "Arctic Fusion" to indicate its proximity to white, while hinting at taints.
 
-Okay, fine, we could create tests by passing in `reagent/atoms` holding the right values and then checking the values in what's returned. That would work.  Some pragmatic types may approve. 
+We can accept this. We could create tests by passing in `reagent/atoms` holding the right values and then checking the values in what's returned. That would work.  The more pragmatic among us might even approve. 
 
 But let's assume that's not good enough. Let's refactor for pureness:
 
@@ -118,5 +118,4 @@ At this point, I don't have any tricks up my sleeve.  I don't have a "pure" way 
 My only suggestion is to first setup  `app-db` ... then, in your test, call the `my-view` (twice because it is a function returning a function), and then check the value returned. Which is all possible but messy.
 
 So we've stumbled at the last hurdle, but prior to this, the story was good.
-
 
