@@ -58,36 +58,38 @@ We could split the handler functions from registration, like this:
   get-completed-count)
 ```
 
-That makes `get-completed-count` available for direct testing.  But you'll note that it isn't a pure function. It isn't values in, values out. Instead, it takes an reagent/atom (`app-db`) parameter, and returns another (via that `reaction`).
+That makes `get-completed-count` available for direct testing.  But you'll note it isn't a pure function. It isn't values in, values out. Instead, it takes an reagent/atom (`app-db`) parameter, and returns another (via that `reaction`).
 
 If this function was on a paint chart, they'd call in "Arctic Fusion" to indicate its proximity to white, while hinting at taints.
 
-We could accept this. We could create tests by passing in a `reagent/atom` holding the right values and then checking the values in what's returned. That would work.  The more pragmatic among us might even approve. 
+We could accept this. We could create tests by passing in a `reagent/atom` holding the certain values and then checking the values in what's returned. That would work.  The more pragmatic among us might even approve. 
 
 But let's assume that's not good enough. Let's refactor for pureness:
 
-First step in refactor, create a pure function which does the work ... 
+First step in this refactor, is to create a pure function which actually does the work ... 
 ```
 (defn completed-count-handler
    [db v]           ;; db is a value, not an atom
    ..... return a value here based on the values db and v)
 ```
 
-Second step in refactor, register using a reaction wrapper which passes in the value inside `app-db`. 
+The second step in the refactor, register using a reaction wrapper:
 ```
 (register-sub  
   :completed-count  
-   (fn [db-atom v]  (reaction (completed-count-handler @db-atom v))))
+   (fn [app-db v]  
+     (reaction (completed-count-handler @app-db v))))
 ```
 
-Now we have a nice clean, pure `completed-count-handler`.  And testing becomes easy. 
+`completed-count-handler` is now doing all the work.  That's what we'll want to test.  And it is a pure function. 
 
 ## Views - Part 1
 
-Okay, so Views can be the trickiest. 
+Views are the trickiest. 
 
 If a View has a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure then it is fairly easy to test because it will be a pure function.  
 
+A trivial example:
 ```
 (defn greet
    [name]
@@ -98,7 +100,7 @@ If a View has a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-
 
 ```
 
-You pass in parameter values to the function and check the data structure returned for correctness. 
+testing involves passing values into the function and checking the data structure returned for correctness. 
 
 What's returned is hiccup, of course. So how do you test hiccup for correctness?  Remember it is just a clojure data structure - vectors containing other vectors and maps, etc.  Perhaps you'd use https://github.com/nathanmarz/specter to check on the presence of certain values and structures? Maybe.
 
