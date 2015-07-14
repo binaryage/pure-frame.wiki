@@ -58,7 +58,7 @@ We could split the handler function from its registration, like this:
   get-completed-count)
 ```
 
-That makes `get-completed-count` available for direct testing.  But you'll note it isn't a pure function. It isn't values in, values out. Instead, it takes an reagent/atom (`app-db`) parameter, and returns another (via that `reaction`).
+That makes `get-completed-count` available for direct testing.  But you'll note it isn't a pure function. It isn't values in, values out. Instead, it is atoms in, atoms out. 
 
 If this function was on a paint chart, they'd call in "Arctic Fusion" to indicate its proximity to pure white, while hinting at taints.
 
