@@ -1,4 +1,4 @@
-To bootstrap a reframe application, you need to:
+To bootstrap a re-frame application, you need to:
   1. register handlers (subscription and event handlers)
   2. kickstart reagent (views)
   3. get the right data into `app-db` which might be a `merge` of:
