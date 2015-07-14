@@ -19,7 +19,9 @@ Then, register it in a separate step:
 (register-handler  :some-id   [some-middleware]   my-handler)
 ```
 
-With this setup, the testing process for `my-handler` is straightforward because it is a pure function.  Your tests will give certain values for `db` and `v`, and then test that it returns the right (new) `db`.  Fairly standard stuff.
+With this setup, the testing process for `my-handler` is straightforward because it is a pure function.  
+
+Your tests will pass in certain values for `db` and `v`, and then test that it returns the right (changed) `db`.  Fairly standard stuff.
 
 ## Event Handlers - Part 2
 
@@ -58,7 +60,7 @@ Hmm. `get-completed-count` isn't a pure function. It takes an reagent/atom (`app
 
 Kinda pure, in an off-white sort of way. If it was on a paint chart, they'd call in "Arctic Fusion" to indicate its proximity to white, while hinting at taints. Not nearly as tainted as "Corinthian Column", of course. But definitely not "white".
 
-Okay, fine, we could create test by passing in `reagent/atoms` holding the right values and then checking the values in what's returned. That would work.  Some pragmatic types may approve. 
+Okay, fine, we could create tests by passing in `reagent/atoms` holding the right values and then checking the values in what's returned. That would work.  Some pragmatic types may approve. 
 
 But let's assume that's not good enough. Let's refactor for pureness:
 
@@ -66,32 +68,38 @@ First step in refactor, create a pure function which does the work ...
 ```
 (defn completed-count-handler
    [db v]           ;; db is a value, not an atom
-   ..... return a value here based on the values db and v])
+   ..... return a value here based on the values db and v)
 ```
 
-Second step in refactor, register using a reaction wrapper. 
+Second step in refactor, register using a reaction wrapper which passes in the value inside `app-db`. 
 ```
 (register-sub  
   :completed-count  
    (fn [db-atom v]  (reaction (completed-count-handler @db v))))
 ```
 
-Now we have a nice clean, pure `completed-count-handler`.  And testing is easy. 
+Now we have a nice clean, pure `completed-count-handler`.  And testing becomes easy. 
 
 ## Views - Part 1
 
 Okay, so Views can be the trickiest. 
 
-If a View only takes parameters -- it isn't Form-2, with subscriptions -- then it is fairly easy to test because it will be a pure function.  
+If a View has a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure then it is fairly easy to test because it will be a pure function.  
+
+```
+(defn greet
+   [name]
+   [:div "Hello " name])
+```
 
 You pass in parameter values to the function and check the data structure returned (hiccup) for correctness. 
 
-How would you test hiccup for correctness?  Perhaps you'd use https://github.com/nathanmarz/specter 
+How would you test hiccup for correctness?  Remember it is just a clojure data structure - vectors containing vectors and map, and stuff.  Perhaps you'd use https://github.com/nathanmarz/specter. Maybe.
 
 
 ## Views - Part 2
 
-But what if the View has a subscription (via a Form2 structure)? 
+But what if the View has a subscription (via a [Form-2](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-2--a-function-returning-a-function) structure)? 
 
 ```
 (defn my-view
@@ -103,7 +111,6 @@ But what if the View has a subscription (via a Form2 structure)?
 
 At this point, I don't have any tricks up my sleeve.  I don't have a "pure" way to test this.  
 
-My only suggestion is to first setup  `app-db` ... then, in your test, call the `my-view` twice because it is a function returning a function, and check the value returned. Which is all possible by messy.
-
+My only suggestion is to first setup  `app-db` ... then, in your test, call the `my-view` (twice because it is a function returning a function), and then check the value returned. Which is all possible by messy.
 
 
