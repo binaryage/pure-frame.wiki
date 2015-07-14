@@ -19,13 +19,13 @@ Then, register it in a separate step:
 (register-handler  :some-id   [some-middleware]   my-handler)
 ```
 
-With this setup, the testing process for `my-handler` is straightforward because it is a pure function.  Given parameters `db` and `v`, we test that it returns the right (new) `db`.  Fairly standard stuff.
+With this setup, the testing process for `my-handler` is straightforward because it is a pure function.  Your tests will give certain values for `db` and `v`, and then test that it returns the right (new) `db`.  Fairly standard stuff.
 
 ## Event Handlers - Part 2
 
-Event handlers mutate app state. They are the **only** way that state can be changed.  But did they do it correctly? 
+Event handlers mutate app state. In fact, they are the **only** way that state can be changed.  But are they doing it correctly? 
 
-I'd strongly recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the structure in `app-db` and then checking it after every, single event handler. Then you'll have testing/debugging for free. All the time.
+I'd strongly recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the structure in `app-db` and then checking it after every, single event handler. Every single one. Then you'll have a certain kind of testing/debugging happening for free. All the time.
 
 If you use middleware, this is easy to implement.  For a complete example, look at the todomvc example:
   - [define a Schema](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/db.cljs#L6-L28) for the value in `app-db`
