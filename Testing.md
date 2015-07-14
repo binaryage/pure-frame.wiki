@@ -60,9 +60,7 @@ Kinda pure, in an off-white sort of way. If it was on a paint chart, they'd call
 
 Okay, fine, we could create test by passing in `reagent/atoms` holding the right values and then checking the values in what's returned. That would work.  Some pragmatic types may approve. 
 
-But let's assume that's not good enough 
-
-Ir with a small refactor we get get back to pure functions and it all becomes much easier. 
+But let's assume that's not good enough. Let's refactor for pureness:
 
 First step in refactor, create a pure function which does the work ... 
 ```
@@ -82,15 +80,30 @@ Now we have a nice clean, pure `completed-count-handler`.  And testing is easy.
 
 ## Views - Part 1
 
-Views are the trickiest. 
+Okay, so Views can be the trickiest. 
 
-If the view only takes parameters (has no subscriptions) then it is fairly easy to test because it will be a pure function.  
+If a View only takes parameters -- it isn't Form-2, with subscriptions -- then it is fairly easy to test because it will be a pure function.  
 
-You just pass in values to the function and check the data structure returned (hiccup). 
+You pass in parameter values to the function and check the data structure returned (hiccup) for correctness. 
 
-But if the view has a subscription,  then I don't have a "pure" way to test.  Currently, you'll have to first setup  `app-db` ... which is possible by messy.
-That means:
-   - check that your `app-db` is always in a correct state.  We want correctly structured data please. 
-   - check that your 
+How would you test hiccup for correctness?  Perhaps you'd use https://github.com/nathanmarz/specter 
 
-So the testing process involves Testing a re-frame app 
+
+## Views - Part 2
+
+But what if the View has a subscription (via a Form2 structure)? 
+
+```
+(defn my-view
+   [something] 
+   (let [val  (subscribe [:query-id])]        <--- a reactive value, prone to change
+      (fn [something]                         <--- Form2 views return the render function
+         [:div .... using @val in here])))
+```
+
+At this point, I don't have any tricks up my sleeve.  I don't have a "pure" way to test this.  
+
+My only suggestion is to first setup  `app-db` ... then, in your test, call the `my-view` twice because it is a function returning a function, and check the value returned. Which is all possible by messy.
+
+
+
