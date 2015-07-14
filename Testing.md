@@ -5,7 +5,7 @@ With a re-frame app, there's three things to test:
 
 ## Event Handlers - Part 1
 
-Event handlers are the easiest to test. They are nice pure functions.    
+We'll start with Event handlers because they are the easiest to test. They are nice pure functions.    
 
 First, create an event handler like this:
 ```
