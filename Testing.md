@@ -43,7 +43,24 @@ Let's consider this subscription handler taken from [the todomvc example](https:
       (reaction (completed-count (:todos @db)))))
 ```
 
-How do we test it?  After all that doesn't appear to be a pure function. It takes an reagent/atom (`app-db`) as a parameter, and returns another.  Okay, our tests could test by passing in atoms and checking results, i guess. 
+How do we test this sucker?  Let's first try the trick of splitting into a function and registration. 
+```
+(defn get-completed-count
+  [app-db _]
+  (reaction (completed-count (:todos @db))))
+
+(register-sub
+  :completed-count
+  get-completed-count)
+```
+
+Hmm. `get-completed-count` isn't a pure function. It takes an reagent/atom (`app-db`) as a parameter, and returns another (via that `reaction`).  So, yes, there's stuff in, stuff out.  But they aren't values, they are atoms.
+
+Kinda pure, in an off-white sort of way. If it was on a paint chart, they'd call in "Arctic Fusion" to indicate its proximity to white, while hinting at taints. Not nearly as tainted as "Corinthian Column", of course. But definitely not "white".
+
+Okay, fine, we could create test by passing in `reagent/atoms` holding the right values and then checking the values in what's returned. That would work.  Some pragmatic types may approve. 
+
+But let's assume that's not good enough 
 
 Ir with a small refactor we get get back to pure functions and it all becomes much easier. 
 
