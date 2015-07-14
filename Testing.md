@@ -29,7 +29,7 @@ Event handlers mutate the value in `app-db` - that's their job.
 
 I'd recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the value in `app-db` and then checking for correctness after every, single event handler. Every single one.
 
-Using `after` middleware, this is easy to arrange.  A complete example can be found in the todomvc example:
+Using `after` middleware, this is easy to arrange. The todomvc example shows how:
   - [define a Schema](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/db.cljs#L6-L28) for the value in `app-db`
   - [create some middleware](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/handlers.cljs#L11-L19)
   - [add the middleware](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/handlers.cljs#L46) to your event handlers 
