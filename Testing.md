@@ -27,7 +27,7 @@ Your unittests will pass in certain values for `db` and `v`, and then ensure it 
 
 Event handlers mutate the value in `app-db` - that's their job.  
 
-I'd recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the structure in `app-db` and then checking it after every, single event handler. Every single one.
+I'd recommend defining a [Prismatic Schema](https://github.com/Prismatic/schema) for the value in `app-db` and then checking for correctness after every, single event handler. Every single one.
 
 Via middleware, this is easy to arrange.  A complete example can be found in the todomvc example:
   - [define a Schema](https://github.com/Day8/re-frame/blob/2ba8914d8dd5f0cf2b09d6f3942823a798c2ef5c/examples/todomvc/src/todomvc/db.cljs#L6-L28) for the value in `app-db`
