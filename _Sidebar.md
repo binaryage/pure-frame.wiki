@@ -9,6 +9,7 @@ Patterns:
  - [[Talking To Servers]]
  - [[Bootstrap An Application]]
  - [[Debugging Event Handlers]]
+ - [[Testing]]
  - [[Alternative dispatch, routing & handling]]
  - [[A Larger App]]
  - [[Macros  WIP]]
