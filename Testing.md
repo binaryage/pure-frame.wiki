@@ -1,21 +1,21 @@
 With a re-frame app, there's three things to test:
- 1.  event handlers
- 2.  subscription handlers
- 3.  views
+ 1.  Event handlers
+ 2.  Subscription handlers
+ 3.  Components
 
 ## Event Handlers - Part 1
 
 Event Handlers are the easiest of the three because they are pure functions.    
 
 First, create an event handler like this:
-```
+```clj
 (defn my-handler
     [db v]
     ... return a modified version of db)
 ```
 
 Then, register it in a separate step:
-```
+```clj
 (register-handler  :some-id   [some-middleware]   my-handler)
 ```
 
@@ -38,7 +38,7 @@ Using `after` middleware, this is easy to arrange. The todomvc example shows how
 
 Here's a subscription handler from [the todomvc example](https://github.com/Day8/re-frame/blob/master/examples/todomvc/src/todomvc/subs.cljs):
 
-```
+```clj
 (register-sub
   :completed-count
   (fn [app-db _]
@@ -48,7 +48,7 @@ Here's a subscription handler from [the todomvc example](https://github.com/Day8
 How do we test this?  
 
 We could split the handler function from its registration, like this: 
-```
+```clj
 (defn get-completed-count
   [app-db _]
   (reaction (completed-count (:todos @db))))
@@ -67,14 +67,14 @@ We could accept this. We could create tests by passing in a `reagent/atom` holdi
 But let's assume that's not good enough. Let's refactor for pureness:
 
 The 1st step in this refactor is to create a pure function which actually does ALL the hard work ... 
-```
+```clj
 (defn completed-count-handler
    [db v]           ;; db is a value, not an atom
    ..... return a value here based on the values db and v)
 ```
 
 The 2nd step in the refactor is to register using a thin `reaction` wrapper:
-```
+```clj
 (register-sub  
   :completed-count  
    (fn [app-db v]  
@@ -83,14 +83,14 @@ The 2nd step in the refactor is to register using a thin `reaction` wrapper:
 
 Because `completed-count-handler` is now doing all the work, it is the thing we want to test, and it is now a pure function.  So I think we are there. 
 
-## Views - Part 1
+## Components- Part 1
 
-Views are the trickiest. I don't tend to write tests for mine, so the description that follows is theoretical and not based in practice ... 
+Components are the trickiest. I don't tend to write tests for mine, so the description that follows is theoretical and not based in practice ... 
 
-If a View has a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure, then it is fairly easy to test.  
+If a Components is a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure, then it is fairly easy to test.  
 
 A trivial example:
-```
+```clj
 (defn greet
    [name]
    [:div "Hello " name])
@@ -103,14 +103,14 @@ So, here, testing involves passing values into the function and checking the dat
 
 What's returned is hiccup, of course. So how do you test hiccup for correctness?  
 
-Remember hiccup is just a clojure data structure - vectors containing keywords, and maps, and other vectors, etc.  Perhaps you'd use https://github.com/nathanmarz/specter to declaratively check on the presence of certain values and structures? Or do it more manually. 
+hiccup is just a clojure data structure - vectors containing keywords, and maps, and other vectors, etc.  Perhaps you'd use https://github.com/nathanmarz/specter to declaratively check on the presence of certain values and structures? Or do it more manually. 
 
 
-## Views - Part 2
+## Components - Part 2
 
-But what if the View has a subscription (via a [Form-2](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-2--a-function-returning-a-function) structure)? 
+But what if the Component has a subscription (via a [Form-2](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-2--a-function-returning-a-function) structure)? 
 
-```
+```clj
 (defn my-view
    [something] 
    (let [val  (subscribe [:query-id])]     <-- reactive subscritpion
@@ -118,9 +118,9 @@ But what if the View has a subscription (via a [Form-2](https://github.com/Day8/
          [:div .... using @val in here])))
 ```
 
-At this point, I don't have any tricks up my sleeve.  I don't have a "pure" way to test this.  
+At this point, sorry, I don't have any tricks up my sleeve.  I don't have a "pure" way to test this.  
 
-My only testing plan would be: 
+Of course, less pure ways are very possible. For example, my plan might be: 
   1. setup  `app-db` with some values in the right places  (for the subscription)
   2. call `my-view` (with a parameter) which will return `the renderer`
   3. call `the renderer` (with a parameter) which will return hiccup
@@ -131,8 +131,8 @@ Continuing on, in a second phase you could then:
   6. call `the renderer` again (hiccup returned). 
   7. check that the hiccup 
 
-Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next annimationFrame.  And the next animation Frame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. 
+Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next animationFrame.  And the next animationFrame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. 
 
 ## Summary
 
-So, we stumbled a bit at the final hurdle with Form-2 Views. But prior to this, the testing story for re-frame was as good as it gets: you are testing a bunch of simple, pure functions.  No dependency injection in sight!
+So, we stumbled a bit at the final hurdle with Form-2 Components. But prior to this, the testing story for re-frame was as good as it gets: you are testing a bunch of simple, pure functions.  No dependency injection in sight!
