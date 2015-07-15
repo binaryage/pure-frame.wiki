@@ -66,14 +66,14 @@ We could accept this. We could create tests by passing in a `reagent/atom` holdi
 
 But let's assume that's not good enough. Let's refactor for pureness:
 
-First step in this refactor, is to create a pure function which actually does ALL the hard work ... 
+The 1st step in this refactor is to create a pure function which actually does ALL the hard work ... 
 ```
 (defn completed-count-handler
    [db v]           ;; db is a value, not an atom
    ..... return a value here based on the values db and v)
 ```
 
-The second step in the refactor, register using a thin `reaction` wrapper:
+The 2nd step in the refactor is to register using a thin `reaction` wrapper:
 ```
 (register-sub  
   :completed-count  
@@ -81,11 +81,11 @@ The second step in the refactor, register using a thin `reaction` wrapper:
      (reaction (completed-count-handler @app-db v))))
 ```
 
-`completed-count-handler` is now doing all the work.  That's what we'll want to test.  And it is a pure function. I think we are there. 
+Because `completed-count-handler` is now doing all the work, it is the thing we want to test, and it is now a pure function.  So I think we are there. 
 
 ## Views - Part 1
 
-Views are the trickiest. 
+Views are the trickiest. I don't tend to write tests for mine, so the description that follows is theoretical and not based in practice ... 
 
 If a View has a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure, then it is fairly easy to test.  
 
@@ -97,12 +97,13 @@ A trivial example:
 
 (greet "Wiki")
 ;;=> [:div "Hello " "Wiki"]
-
 ```
 
 So, here, testing involves passing values into the function and checking the data structure returned for correctness. 
 
-What's returned is hiccup, of course. So how do you test hiccup for correctness?  Remember it is just a clojure data structure - vectors containing other vectors and maps, etc.  Perhaps you'd use https://github.com/nathanmarz/specter to check on the presence of certain values and structures? Maybe.
+What's returned is hiccup, of course. So how do you test hiccup for correctness?  
+
+Remember hiccup is just a clojure data structure - vectors containing keywords, and maps, and other vectors, etc.  Perhaps you'd use https://github.com/nathanmarz/specter to declaratively check on the presence of certain values and structures? Or do it more manually. 
 
 
 ## Views - Part 2
@@ -112,16 +113,24 @@ But what if the View has a subscription (via a [Form-2](https://github.com/Day8/
 ```
 (defn my-view
    [something] 
-   (let [val  (subscribe [:query-id])]     <-- reactive
+   (let [val  (subscribe [:query-id])]     <-- reactive subscritpion
       (fn [something]                      <-- returns the render function
          [:div .... using @val in here])))
 ```
 
 At this point, I don't have any tricks up my sleeve.  I don't have a "pure" way to test this.  
 
-My only suggestion is to first setup  `app-db` ... then, in your test, call `my-view`, and then call the returned value (because my-view is a function returning a function), and then check the value returned. 
+My only testing plan would be: 
+  1. setup  `app-db` with some values in the right places  (for the subscription)
+  2. call `my-view` (with a parameter) which will return `the renderer`
+  3. call `the renderer` (with a parameter) which will return hiccup
+  4. check the hiccup structure for correctness. 
+   
+Continuing on, in a second phase you could then:
+  5. change the value in `app-db`  (which will cause the subscription to fire)
+  6. call `the renderer` again (hiccup returned). 
+  7. check that the hiccup 
 
-Which is all possible, but messy.
+Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next annimationFrame.  And the next animation Frame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. 
 
-So we've stumbled a bit at this final hurdle, but prior to this, the story was good.
-
+So, we've stumbled a bit at this final hurdle, but prior to this, the testing story for re-frame was pretty good.
