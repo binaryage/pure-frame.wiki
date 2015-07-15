@@ -135,4 +135,4 @@ Which is all possible, but messy, and with one gotcha. After you change the valu
 
 ## Summary
 
-So, we stumbled a bit at the final hurdle with Form-2 Views. But prior to this, the testing story for re-frame was pretty good: you are testing pure functions. Nothing is simpler than that.
+So, we stumbled a bit at the final hurdle with Form-2 Views. But prior to this, the testing story for re-frame was as good as it gets: you are testing a bunch of simple, pure functions.  No dependency injection in sight!
