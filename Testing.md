@@ -133,4 +133,6 @@ Continuing on, in a second phase you could then:
 
 Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next annimationFrame.  And the next animation Frame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. 
 
-So, we've stumbled a bit at this final hurdle, but prior to this, the testing story for re-frame was pretty good.
+## Summary
+
+So, we stumbled a bit at the final hurdle with Form-2 Views. But prior to this, the testing story for re-frame was pretty good: you are testing pure functions. Nothing is simpler than that.
