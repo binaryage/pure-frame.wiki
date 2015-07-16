@@ -13,12 +13,12 @@ re-frame apps are *event driven*. So we'll be debugging this loop:
 ## The re-frame Beast
 
 re-frame provides a clear timeline and structure for each iteration of this event loop: 
-  - your app is in some quiescent state
-  - a `dispatch` happens  (that's how events are initiated in re-frame)
-  - an `Event Handler` is run, along with <s>outsideware</s> middleware. This will change the value in `app-db`.
-  - one or more `subscriptions` fire (because of the changes to `app-db`)
-  - `components` rerender (because their subscriptions fired)
-  - your app returns to a quiescent state
+  1. your app is in some quiescent state, waiting patiently for an event
+  2. a `dispatch` happens  (that's how events are initiated in re-frame)
+  3. an `Event Handler` is run, along with <s>outsideware</s> middleware. This will change the value in `app-db`.
+  4. one or more `subscriptions` fire (because of the changes to `app-db`)
+  5. `components` rerender (because their subscriptions fired)
+  6. Goto 1
 
 All very orderly!  Dwell for a second on it.  Every single time, the same timeline. 
 
