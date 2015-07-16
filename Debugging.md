@@ -4,27 +4,33 @@ This page describes how to debug re-frame apps.
 
 ## Event Driven
 
-re-frame apps are event driven. They sit there executing this loop perpetually:
+re-frame apps are event driven. 
+
+They execute this loop perpetually:
    - your app is in some quiescent state
    - an event arrives (user presses a button, a websocket gets data, etc)
    - computation/processing follows, leading to changes in the state of the app and the UI etc. 
-   - the app goes back into a quiescent state, waiting for the next event to happen. 
+   - the app goes back into a quiescent state, patiently waiting for the next event to happen. 
 
-## The re-frame Loop
+## The re-frame Event Loop
 
-re-frame provides a clear timeline and structure to each iteration: 
+re-frame provides a clear timeline and structure to each iteration of this loop: 
   - your app is in some quiescent state
-  - a `dispatch` happens  (that's how events happen in re-frame)
+  - a `dispatch` happens  (that's how events are initiated in re-frame)
   - an `Event Handler` is run, along with middleware. This will change the value in `app-db`.
-  - subscriptions fire (because of the changes to `app-db`)
-  - components rerender (because their subscriptions fired)
+  - one or more `subscriptions` fire (because of the changes to `app-db`)
+  - `components` rerender (because their subscriptions fired)
   - your app returns to a quiescent state
 
-All very orderly!
+All very orderly!  
 
-Wouldn't it be nice to observe that orderly process?  To see how it unfolded, in something of a timeline. What value did the subscription deliver?  Did some Reagent component rerender when that wasn't expected - it might indicate an unexpected performance hit?   
+In re-frame data flows around a loop, in and out of relatively simple, pure functions. 
 
-Brett Victor and Chris Granger have confronted us with the need for observability.  Now before you get too existed, the approach we're about to explore is NOTHING like as good as what proposed by either.
+Wouldn't it be nice to observe that orderly process?  To see what data flowed, as something of a timeline? What changes to values did the event handler make?  What value did the subscription deliver when it fired?  Did some Reagent component rerender expectedly? Why? Etc.
+
+Brett Victor and Chris Granger made clear to us the need for observability.  Now before you get too excited, the approach we're about to explore is NOTHING like as good as what proposed by either of them.  
+
+It is a very simple version.  Your job is to take the simple approach proposed here and make it into a StrangeLoop presentation :-)
 
 ## Debugging It 
 
