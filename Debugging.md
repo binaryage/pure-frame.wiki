@@ -1,12 +1,16 @@
 > Don't read this yet.  It is a work in progress
 
-re-frame apps are event driven, which means they execute this loop perpetually:
+One this page we're going to describe how to debug re-frame apps. 
+
+re-frame apps are event driven. They sit there executing this loop perpetually:
    - your app is in some quiescent state
    - an event arrives (user presses a button, a websocket gets data, etc)
    - computation/processing follows, leading to changes in the state of the app and the UI etc. 
    - the app goes back into a quiescent state, waiting for the next event to happen. 
 
-re-frame provides a clear timeline and structure to the process: 
+## The re-frame Loop
+
+re-frame provides a clear timeline and structure to each iteration: 
   - your app is in some quiescent state
   - a `dispatch` happens  (that's how events happen in re-frame)
   - an `Event Handler` is run, along with middleware. This will change the value in `app-db`.
@@ -14,7 +18,15 @@ re-frame provides a clear timeline and structure to the process:
   - components rerender (because their subscriptions fired)
   - your app returns to a quiescent state
 
-All very orderly. 
+All very orderly!
+
+## Debugging It 
+
+Invariably, when you are coding and debugging, you are looking at a specific event. 
+
+You wonder:  when I press this button, does the right thing happen? Does application state change correctly? Is the UI correctly rerendered afterwards? Etc. 
+
+
 
 So when you are debugging, the 
 The debug process starts off with your app in a "quiet" state. Nothing is happening. It is event driven, right. 
