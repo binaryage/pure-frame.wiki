@@ -1,4 +1,4 @@
-> *Don't read this yet.  It is a work in progress.*
+> *Don't read this yet.  It is a work in progress.  It contains lies.*
 
 This page describes a simple but effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools.  It also explains how to become an exalted speaker at the next StrangeLoop conference.
 
@@ -22,27 +22,29 @@ re-frame has a particular timeline and structure for each iteration of this even
   5. `components` rerender (because their subscriptions fired)
   6. Goto 1
 
-All very orderly!  
+All very orderly!
 
-Dwell on that for a second. Every event, the same timeline. Every event we are debugging the same process (with small variations).
+Every event, the same timeline. Every event we are debugging, the same steps in the same order (with small variations).
 
-Typically, you'll be debugging your app one iteration at the time.  You'll be clicking on that button, and trying to make the right thing happen - the right state changes, or the right subscription or the right rendering.  Then tweaking your code.  And then clicking on that same button again, perhaps after hitting the undo button, to return to begin from an known state. 
+Typically, you'll be debugging your app one iteration at the time.  You'll be clicking on that button, and trying to make the right thing happen - the right state changes, or the right subscription value or the right rendering.  Then tweaking your code.  And then clicking on that same button again, perhaps after hitting the undo button, to return to begin from an known state. 
 
 ## Observe The Beast
 
 Brett Victor has compellingly made the case for *observability*.
 
-Good. So what can we learn from that?  In the case of re-frame, when we are debugging a single iteration of the event loop, what would observability look like (see what I did there? Bang! Stack full. Damn.)?
+Good. So what can we learn from that?  In the case of re-frame, when we are debugging a single iteration of the event loop, what would observability look like (Bang! Stack full. Damn.)?
 
 What do we want to see about the timeline?  What would help us to debug?
 
-In re-frame, *data values flow in a loop*, in and out of relatively simple, pure functions. So pretty clearly we want to see which functions got called, and what data flowed in and out of them. 
+In re-frame, *data values flow in a loop*, in and out of relatively simple, pure functions. So we'll want to be observing:
+  - which functions are called
+  - what data flowed in and out of them. 
 
-Luckily ClojureScript is a lisp and, via macros, it is readily **traceable**.  Almost for free, we can get a log of what functions where called, what parameters were supplied and what value returned.
+Luckily for us, ClojureScript is a lisp and it is readily **traceable**.  We'll be using a library called clairvoyant to log of what functions where called, what parameter values were supplied and what value returned. Details below. 
 
-This is seriously cool. 
-
-But there is a trick - we'll need to get trace data out, but not be overwhelmed in it. 
+In addition, we'll be using a library called cljs-devtools so the values logged are not just  that can be hierarchically inspected.  Luckily for us ClojureScript has clj-devtools. You'll need to be running Chrome and do the necessary tweaks. 
+   - we don't want to be drowned in data. So we'll need to be using the power of `console.group` and `clj-devtools`
+   - we want colours. We want to stimulate and harness our over-sized visual cortex by adding some helpful colour coding. 
 
 ## Tweak By Tweak
 
