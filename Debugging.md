@@ -1,10 +1,10 @@
 > Don't read this yet.  It is a work in progress
 
-This page describes a simple but effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools.  It provides a clear path for presenting at the StrangeLoop conference.
+This page describes a simple but effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools.  It also provides a clear path for presenting at the next StrangeLoop conference.
 
 ## Know The Beast!
 
-re-frame apps are *event driven*. 
+re-frame apps are *event driven*.
 
 So debugging a re-frame app means debugging this loop: 
    - your app is in some quiescent state
@@ -14,7 +14,7 @@ So debugging a re-frame app means debugging this loop:
 
 ## The re-frame Beast
 
-re-frame has a certain timeline and structure for each iteration of this event loop: 
+re-frame has a particular timeline and structure for each iteration of this event loop: 
   1. your app is in some quiescent state, waiting patiently for an event
   2. a `dispatch` happens  (that's how events are initiated in re-frame)
   3. an `Event Handler` is run, along with <s>outsideware</s> middleware. This will change the value in `app-db`.
@@ -28,15 +28,13 @@ All very orderly!  Dwell for a second on it.  Every single time, the same timeli
 
 Brett Victor has compellingly made the case for *observability*. 
 
-In the case of re-frame, when we are debugging, what would observability look like? What do we want to see?  What would help us to debug?
+So, in the case of re-frame, when we are debugging, what would observability look like? What do we want to see?  What would help us to debug?
 
 In re-frame, data values flow around a loop, in and out of relatively simple, pure functions.
 
 Wouldn't it be nice to observe this flow?  What data flowed into and out of the functions in the timeline? What changes to values did the event handler make?  What value did the subscription deliver when it fired?  To see that some Reagent component rerender expectedly? Why? Etc.
 
-Brett Victor and Chris Granger have forcefully explained why observability critical. Wait!  Before you get too excited, the approach we're about to explore is NOTHING like as good as what you'll see them do. i probably shouldn't have even mentioned Brett Victors name.  Wrong expectations.  
-
-We are about to explore something effective, simple and not very beautiful. But it does get the job done. Your part is to take the simple approach proposed here and make it into a StrangeLoop presentation that Brett Victor would approve of :-) Good luck with that.
+We are about to explore something effective, simple but not very beautiful. It does get the job, but your path to a StrangeLoop presentation is to make it be something that Brett Victor would approve of :-) Good luck with that. Tell us about it, and we'll update the Wiki. 
 
 ## Debugging It 
 
