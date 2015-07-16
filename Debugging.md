@@ -1,2 +1,46 @@
 > Don't read this yet.  It is a work in progress
 
+In an event driven system, there's this loop: 
+   - you app is in some quiescent state
+   - an event arrives (a button gets pressed, a websocket gets data, etc)
+   - activity follows, probably leading to changes in the state of the app
+   - the app goes back into a quiescent state, waiting for the next event to happen. 
+
+In 
+
+The debug process starts off with your app in a "quiet" state. Nothing is happening. It is event driven, right. 
+
+re-frame 
+
+This cycle happens:
+
+An event is dispatched
+An event gets handled (which changes app-db)
+Subscriptions fire (because app-db changed)
+components rerender (because their subscriptions update)
+At that point, the app pauses, waiting for the next event (user interaction, I/O, etc). Generally, this is the point at which you, the programmer, want to check that everything has just happened correctly.
+
+At the moment, using debug middleware helps a bit with observing steps 1 and 2.
+
+As well, I tend to wrap my entire handlers.cljs, subs.cljs and views.cljs in clairvoyant.
+
+I put this immediately under the ns form:
+
+(trace/trace-forms {:tracer trace/default-tracer}
+and then I put a balancing ) at the end of the file.
+
+When you do that, you can look in the devtools console to see the 4 steps of the cycle described above. You can see what subscriptions are firing, and which components are rendering (providing you put names on the various anonymous functions)
+
+It is really quite neat. Unfortunately, it is also a bit crap ... because the default output from clairvoyant is not ideal. I wished it showed data via inspect in shodan. And the way it shows the hiccup output from components is terrible because there are functions in the hiccup and that produces MASSIVE amounts of meaningless javascript code. Detection and suppression of functions needs to happen.
+
+Plus, I want a way to remove all the clairvoyant code when I compile for production. Without having to remove the wrapping. I want all trace of clairvoyant to disappear when goog.DEBUG is false.
+
+If we can write a better tracer for clairvoyant then the debug story will be a nice one.
+
+I guess I'm saying that I'm keen on a devtools console based solution, rather than something based on goog.logger. console gives a hierarchical display (via grouping) plus I'd like to eventually see all output for subscriptions show up with a light green background. trace for Components are faint yellow. Event handlers get light blue. It is possible
+
+Anyone up for writing a few better clairvoyant tracers, one for each of handlers, subs and components?
+
+(trace/trace-forms {:tracer re-frame-handlers-tracer}   ;; Ohh, custom tracer!!
+To put all this another way ... I'd like to approach debugging as a data visualisation problem. How can clairvoyant-like trace data from steps 1 to 4 be displayed to me, so that I can easily assimilate and process the information. That's why I was talking about slightly different background colours for each of the 4 steps. Small things that help me to process the information. I want high level information, and then the ability to drill down into it (via console's hierarchical display).
+
