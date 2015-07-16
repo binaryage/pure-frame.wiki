@@ -1,12 +1,18 @@
 > Don't read this yet.  It is a work in progress
 
-In an event driven system, there's this loop: 
-   - you app is in some quiescent state
-   - an event arrives (a button gets pressed, a websocket gets data, etc)
-   - activity follows, probably leading to changes in the state of the app
+re-frame apps are event driven, which means they execute his loop perpetually:
+   - your app is in some quiescent state
+   - an event arrives (user presses a button, a websocket gets data, etc)
+   - computation/processing follows, probably leading to changes in the state of the app and the UI etc. 
    - the app goes back into a quiescent state, waiting for the next event to happen. 
 
-In 
+The re-frame version of the event loop is:
+  - your app is in some quiescent state
+  - a `dispatch` happens  (because of an event)
+  - an Event Handler is run, along with middleware. This probably mutates state (`app-db`).
+  - subscriptions fire (because of the changes to `app-db`)
+  - components rerender (because their subscriptions fired)
+  - your app is in some quiescent state
 
 The debug process starts off with your app in a "quiet" state. Nothing is happening. It is event driven, right. 
 
