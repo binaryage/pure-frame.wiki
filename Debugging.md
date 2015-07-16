@@ -1,6 +1,6 @@
 > Don't read this yet.  It is a work in progress
 
-This page describes a simple but effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools.  It also provides a clear path for presenting at the next StrangeLoop conference.
+This page describes a simple but effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools.  It also explains how to become an exalted speaker at the next StrangeLoop conference.
 
 ## Know The Beast!
 
