@@ -9,8 +9,8 @@ re-frame apps are *event driven*.
 So debugging a re-frame app means debugging this loop: 
    - your app is in some quiescent state
    - an event arrives (user presses a button, a websocket gets data, etc)
-   - computation/processing follows, leading to changes in the state of the app and the UI etc. 
-   - the app goes back into a quiescent state, patiently waiting for the next event to happen. 
+   - computation/processing follows, leading to changes in app state, the UI, etc
+   - the app goes back into a quiescent state, patiently waiting for the next event. 
 
 ## The re-frame Beast
 
