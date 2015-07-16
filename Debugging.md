@@ -1,10 +1,12 @@
 > Don't read this yet.  It is a work in progress
 
-This page describes a simple and effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools. 
+This page describes a simple but effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools.  It provides a clear path for presenting at the StrangeLoop conference.
 
 ## Know The Beast!
 
-re-frame apps are *event driven*. So we'll be debugging this loop: 
+re-frame apps are *event driven*. 
+
+So debugging a re-frame app means debugging this loop: 
    - your app is in some quiescent state
    - an event arrives (user presses a button, a websocket gets data, etc)
    - computation/processing follows, leading to changes in the state of the app and the UI etc. 
@@ -12,7 +14,7 @@ re-frame apps are *event driven*. So we'll be debugging this loop:
 
 ## The re-frame Beast
 
-re-frame provides a clear timeline and structure for each iteration of this event loop: 
+re-frame has a certain timeline and structure for each iteration of this event loop: 
   1. your app is in some quiescent state, waiting patiently for an event
   2. a `dispatch` happens  (that's how events are initiated in re-frame)
   3. an `Event Handler` is run, along with <s>outsideware</s> middleware. This will change the value in `app-db`.
@@ -22,7 +24,13 @@ re-frame provides a clear timeline and structure for each iteration of this even
 
 All very orderly!  Dwell for a second on it.  Every single time, the same timeline. 
 
-In re-frame data flows around a loop, in and out of relatively simple, pure functions.
+## Observe The Beast
+
+Brett Victor has compellingly made the case for *observability*. 
+
+In the case of re-frame, when we are debugging, what would observability look like? What do we want to see?  What would help us to debug?
+
+In re-frame, data values flow around a loop, in and out of relatively simple, pure functions.
 
 Wouldn't it be nice to observe this flow?  What data flowed into and out of the functions in the timeline? What changes to values did the event handler make?  What value did the subscription deliver when it fired?  To see that some Reagent component rerender expectedly? Why? Etc.
 
@@ -74,4 +82,3 @@ Anyone up for writing a few better clairvoyant tracers, one for each of handlers
 
 (trace/trace-forms {:tracer re-frame-handlers-tracer}   ;; Ohh, custom tracer!!
 To put all this another way ... I'd like to approach debugging as a data visualisation problem. How can clairvoyant-like trace data from steps 1 to 4 be displayed to me, so that I can easily assimilate and process the information. That's why I was talking about slightly different background colours for each of the 4 steps. Small things that help me to process the information. I want high level information, and then the ability to drill down into it (via console's hierarchical display).
-
