@@ -1,6 +1,8 @@
 > Don't read this yet.  It is a work in progress
 
-One this page we're going to describe how to debug re-frame apps. 
+This page describes how to debug re-frame apps. 
+
+## Event Driven
 
 re-frame apps are event driven. They sit there executing this loop perpetually:
    - your app is in some quiescent state
@@ -19,6 +21,10 @@ re-frame provides a clear timeline and structure to each iteration:
   - your app returns to a quiescent state
 
 All very orderly!
+
+Wouldn't it be nice to observe that orderly process?  To see how it unfolded, in something of a timeline. What value did the subscription deliver?  Did some Reagent component rerender when that wasn't expected - it might indicate an unexpected performance hit?   
+
+Brett Victor and Chris Granger have confronted us with the need for observability.  Now before you get too existed, the approach we're about to explore is NOTHING like as good as what proposed by either.
 
 ## Debugging It 
 
