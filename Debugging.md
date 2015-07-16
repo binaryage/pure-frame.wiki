@@ -26,7 +26,7 @@ All very orderly!
 
 Dwell on that for a second. Every event, the same timeline. Every event we are debugging the same process (with small variations).
 
-Typically, you'll be debugging your app one iteration at the time.  You'll be clicking on that button, and trying to make the right thing happen - the right state changes, or the right subscription or the right rendering.  Then tweaking your code.  And then clicking on that button again, perhaps after hitting the undo button, to return to a known initial state. 
+Typically, you'll be debugging your app one iteration at the time.  You'll be clicking on that button, and trying to make the right thing happen - the right state changes, or the right subscription or the right rendering.  Then tweaking your code.  And then clicking on that same button again, perhaps after hitting the undo button, to return to begin from an known state. 
 
 ## Observe The Beast
 
