@@ -28,17 +28,27 @@ All very orderly!  Dwell on that for a second. Each time, the same timeline. Eac
 
 Brett Victor has compellingly made the case for *observability*. 
 
-So, in the case of re-frame, when we are debugging, what would observability look like (see what I did there? Bang! Stack full. Panic. Damn.)? 
+So, in the case of re-frame, when we are debugging, what would observability look like (see what I did there? Bang! Stack full. Damn.)?
 
 What do we want to see about the timeline?  What would help us to debug?
 
 In re-frame, *data values flow in a loop*, in and out of relatively simple, pure functions. So pretty clearly we want to see which functions got called, and what data flowed in and out of them. 
 
-Luckily ClojureScript is a lisp and, via macros, is naturally "trace-able".  Almost for free, we can get a log of what functions where called, what parameters were supplied and what return values happened. 
+Luckily ClojureScript is a lisp and, via macros, it is readily **traceable**.  Almost for free, we can get a log of what functions where called, what parameters were supplied and what value returned.
 
-I can't tell you how cool this is. 
+This is seriously cool. 
 
-Equally lucky, there's already a damn fine library to do the tracing:  clairvoyant. 
+But there is a trick - we'll need to get trace data out, but not be overwhelmed in it. 
+
+## Tell Me How
+
+We'll be using a combination of technology. 
+
+For a start, we'll use Chrome because the console API allows for logs to be presented in *groups*. See here:  https://developer.chrome.com/devtools/docs/console-api
+
+We're can use `console.group()`  and `console.groupEnd()` to create a 
+
+Tthere's already a damn fine library to do the tracing:  clairvoyant. 
 
 Wouldn't it be nice to observe this flow?  What data flowed into and out of the functions in the timeline? What changes to values did the event handler make?  What value did the subscription deliver when it fired?  To see that some Reagent component rerender expectedly? Why? Etc.
 
