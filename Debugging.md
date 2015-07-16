@@ -22,13 +22,15 @@ re-frame has a particular timeline and structure for each iteration of this even
   5. `components` rerender (because their subscriptions fired)
   6. Goto 1
 
-All very orderly!  Dwell on that for a second. Each time, the same timeline. Each time we are debugging the same process (with small variations).
+All very orderly!  
+
+Dwell on that for a second. Every event, the same timeline. Every event we are debugging the same process (with small variations).
 
 ## Observe The Beast
 
-Brett Victor has compellingly made the case for *observability*. 
+Brett Victor has compellingly made the case for *observability*.
 
-So, in the case of re-frame, when we are debugging, what would observability look like (see what I did there? Bang! Stack full. Damn.)?
+Good. So what can we learn from that?  In the case of re-frame, when we are debugging a single iteration of the event loop, what would observability look like (see what I did there? Bang! Stack full. Damn.)?
 
 What do we want to see about the timeline?  What would help us to debug?
 
@@ -39,6 +41,11 @@ Luckily ClojureScript is a lisp and, via macros, it is readily **traceable**.  A
 This is seriously cool. 
 
 But there is a trick - we'll need to get trace data out, but not be overwhelmed in it. 
+
+## Tweak By Tweak
+
+And the nature of debugging is that we repeat doing something until we get it right. Try after try. Tweaking the code, trying again. 
+
 
 ## Tell Me How
 
