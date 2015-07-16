@@ -1,4 +1,4 @@
-> Don't read this yet.  It is a work in progress
+> Don't read this yet.  It is a work in progress.
 
 This page describes a simple but effective technique for debugging re-frame apps. It explains the right mindset and proposes some tools.  It also explains how to become an exalted speaker at the next StrangeLoop conference.
 
@@ -22,15 +22,23 @@ re-frame has a particular timeline and structure for each iteration of this even
   5. `components` rerender (because their subscriptions fired)
   6. Goto 1
 
-All very orderly!  Dwell for a second on it.  Every single time, the same timeline. 
+All very orderly!  Dwell on that for a second. Each time, the same timeline. Each time we are debugging the same process (with small variations).
 
 ## Observe The Beast
 
 Brett Victor has compellingly made the case for *observability*. 
 
-So, in the case of re-frame, when we are debugging, what would observability look like? What do we want to see?  What would help us to debug?
+So, in the case of re-frame, when we are debugging, what would observability look like (see what I did there? Bang! Stack full. Panic. Damn.)? 
 
-In re-frame, data values flow around a loop, in and out of relatively simple, pure functions.
+What do we want to see about the timeline?  What would help us to debug?
+
+In re-frame, *data values flow in a loop*, in and out of relatively simple, pure functions. So pretty clearly we want to see which functions got called, and what data flowed in and out of them. 
+
+Luckily ClojureScript is a lisp and, via macros, is naturally "trace-able".  Almost for free, we can get a log of what functions where called, what parameters were supplied and what return values happened. 
+
+I can't tell you how cool this is. 
+
+Equally lucky, there's already a damn fine library to do the tracing:  clairvoyant. 
 
 Wouldn't it be nice to observe this flow?  What data flowed into and out of the functions in the timeline? What changes to values did the event handler make?  What value did the subscription deliver when it fired?  To see that some Reagent component rerender expectedly? Why? Etc.
 
