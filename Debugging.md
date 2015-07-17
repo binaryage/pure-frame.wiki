@@ -1,10 +1,8 @@
 > *Don't read this yet.  It is a work in progress.  It contains lies.*
 
-This page describes a simple and effective technique for debugging re-frame apps. 
+This page describes an effective technique for debugging re-frame apps. It proposes a particular combination of tools.
 
-It proposes both a useful paradigm and a particular combination of tools.  It also explains how to become an exalted speaker at the next StrangeLoop conference.
-
-Let's talk first about the useful paradigm ...
+But first, let's be sure we have the right paradigm ...
 
 ## Know The Beast!
 
@@ -16,41 +14,41 @@ Debugging an event driven app means debugging this perpetual loop:
    3. computation/processing follows, leading to changes in app state, the UI, etc
    4. the app goes back into a quiescent state, patiently waiting for the next event.
 
-re-frame is concerned with step 3 and the processing happens in a very particular order:
+When debugging, we are concerned with step 3. re-frame processing happens in a very specific order:
    - a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
    - an `Event Handler` is run (along with middleware), changing the value in `app-db`.
    - one or more `subscriptions` fire (because of 3b)
    - `components` rerender (because of 3c)
   
-Every event has the same timeline. This is a very orderly environment to understand and debug!
+Every event processed has the same timeline. This is a delightfully easy environment to understand and debug!
 
 ## How We Debug
 
-When we debug, we tend to work away at something until we get it right. One experiment after another, tweaking the code, until it works as expected. 
-
-So, we're often debugging our apps one event at a time.  You'll be clicking on that button, looking to see if the right thing happened, and then then tweaking your code based on what you observe, until it works.  To test your tweak, you'll likely be hitting undo to return to the previous state, and then clicking that button again.
+When we debug, we tend to work away at something until we get it right. One experiment after another, reviewing outcomes, tweaking the code as we go, until it works as expected. Event by event.
 
 So, we tend to write code and debug it event by event, iteration by iteration.  How can we support this process?
 
 ## Observe The Beast
 
-Brett Victor has explained to us the importance of *observability*.  In which case, when we are debugging re-frame one event at a time, what do we want to observe? 
+Brett Victor has explained to us the importance of *observability*.  In which case, when we are debugging re-frame one event at a time, what do we want to observe about that event? 
 
-When re-frame handles an event, *data values flow  in and out of relatively simple, pure functions*.  Derived data flowing, in a perpetual loop.   When we debug, we want to observe:
+When re-frame processes an event, *data values flow  in and out of relatively simple, pure functions*.  Derived data flowing, in a perpetual loop.   When we debug, we want to observe:
   - which functions are called
   - what data flowed in and out of them
 
-For a given event ... What data was in the event?  What event handler was called?  What state changes did that event handler make? Subsequently, what subscription handlers were triggered by this state change?  And what new values did they return? And, then, which Reagent components rerendered?  Anything unexpected happen?  Or not happen?
+For a given event ... What data was in the event?  What event handler was then called?  What middleware ran? What state changes did that event handler make? Subsequently, what subscription handlers were triggered by this state change?  And what new values did they return? And, then, which Reagent components rerendered?  
+
+Did any functions get unexpectedly called (components rerender? Subscriptions fire)?  Or did some function not get called that shuld have? Was the data right?
 
 Given our desire to observe functions calls and data, we're in luck. ClojureScript is a lisp and it is readily **traceable**.  
 
-## Fine. What Tech Do I Use?
+##  What Tech Do I Use?
 
-We suggest using a combination of technologies but the end result will be stuff getting written to the devtools console. We said simple but effective, right?
+We suggest using a combination of technologies but the end result will be stuff getting written to the devtools console. We said simple, right?
 
 First, we'll be using clairvoyant to trace function calls and data. 
 
-Second, we'll be using cljs-devtools because we want to inspect the data traced by clairvoyant. That, in turn, means you'll need to be using a very fresh version of Chrome. But it is worth it.
+Second, we'll be using cljs-devtools because it better allows us to inspect traced data. You'll need to be using a very fresh version of Chrome. But it is worth it.
 
 Finally, because we don't want you drowned in trace data, we'll be using devtool's `console.group()` and `console.endGroup()` to create a hierarchical trace. One that is easy to scan, navigate and drill in to.
 
