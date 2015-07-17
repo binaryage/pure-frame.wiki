@@ -17,51 +17,49 @@ So debugging a re-frame app means debugging this loop:
 re-frame has a particular timeline and structure for each iteration of this event loop: 
   1. your app is in some quiescent state, waiting patiently for an event
   2. a `dispatch` happens  (that's how events are initiated in re-frame)
-  3. an `Event Handler` is run, along with <s>outsideware</s> middleware. This will change the value in `app-db`.
+  3. an `Event Handler` is run, along with <s>outsideware</s> middleware, changing the value in `app-db`.
   4. one or more `subscriptions` fire (because of the changes to `app-db`)
-  5. `components` rerender (because their subscriptions fired)
+  5. `components` rerender (because their subscriptions presented new data)
   6. Goto 1
 
-All very orderly!
-
-Every event, the same timeline. Every event we are debugging, the same steps in the same order (with small variations).
-
-Typically, you'll be debugging your app one iteration at the time.  You'll be clicking on that button, and trying to make the right thing happen - the right state changes, or the right subscription value or the right rendering.  Then tweaking your code.  And then clicking on that same button again, perhaps after hitting the undo button, to return to begin from an known state. 
+Every event, the same timeline. And every event the same steps in the same order (with small variations). 
+ 
+This is a very orderly environment to debug!
 
 ## Observe The Beast
 
-Brett Victor has compellingly made the case for *observability*.
+Brett Victor has explained to us the importance of *observability*. So when we are debugging re-frame, what do we want to observe? 
 
-Good. So what can we learn from that?  In the case of re-frame, when we are debugging a single iteration of the event loop, what would observability look like (Bang! Stack full. Damn.)?
-
-What do we want to see about the timeline?  What would help us to debug?
-
-In re-frame, *data values flow in a loop*, in and out of relatively simple, pure functions. So we'll want to be observing:
+re-frame involves *data values flowing in a loop*,  in and out of relatively simple, pure functions. So we'll need to be inspecting the following: 
   - which functions are called
   - what data flowed in and out of them. 
 
-Luckily for us, ClojureScript is a lisp and it is readily **traceable**.  We'll be using a library called clairvoyant to log of what functions where called, what parameter values were supplied and what value returned. Details below. 
+What event handler was called?  What state changes did that event handler make? Subsequently, what subscription handlers were triggered by this state change?  And what new values did they return? And, then, which Reagent components rerendered?  Anything unexpected happen?  Or not happen? Etc.
 
-In addition, we'll be using a library called cljs-devtools so the values logged are not just  that can be hierarchically inspected.  Luckily for us ClojureScript has clj-devtools. You'll need to be running Chrome and do the necessary tweaks. 
-   - we don't want to be drowned in data. So we'll need to be using the power of `console.group` and `clj-devtools`
-   - we want colours. We want to stimulate and harness our over-sized visual cortex by adding some helpful colour coding. 
+Given the requirement to observe functions calls and data, we're in luck. ClojureScript is a lisp and it is readily **traceable**.  
 
 ## Tweak By Tweak
 
-And the nature of debugging is that we repeat doing something until we get it right. Try after try. Tweaking the code, trying again. 
+When we debug, we tend to repeatly work at something until we get it right. Try after try. Tweaking the code, trying again. 
 
+That means you'll be debugging your app one iteration at the time.  You'll be clicking on that button, looking to see if the right thing happened,and  then then tweaking your code based on what you observe.  To test your tweak you'll hit undo to return to the previous state, and click that button again.
 
 ## Tell Me How
 
 We'll be using a combination of technology. 
 
+Using the clairvoyant library we can log of what functions where called, what parameter values were supplied and what value returned. 
+
+Further to this, we'll be using a library called cljs-devtools so the values logged can be can be hierarchically inspected. 
+
+   - we don't want to be drowned in data. So we'll need to be using the power of `console.group` and `clj-devtools`
+   - we want colours. We want to stimulate and harness our over-sized visual cortex by adding some helpful colour coding. 
+   - 
 For a start, we'll use Chrome because the console API allows for logs to be presented in *groups*. See here:  https://developer.chrome.com/devtools/docs/console-api
 
 We're can use `console.group()`  and `console.groupEnd()` to create a 
 
-Tthere's already a damn fine library to do the tracing:  clairvoyant. 
 
-Wouldn't it be nice to observe this flow?  What data flowed into and out of the functions in the timeline? What changes to values did the event handler make?  What value did the subscription deliver when it fired?  To see that some Reagent component rerender expectedly? Why? Etc.
 
 We are about to explore something effective, simple but not very beautiful. It does get the job, but your path to a StrangeLoop presentation is to make it be something that Brett Victor would approve of :-) Good luck with that. Tell us about it, and we'll update the Wiki. 
 
