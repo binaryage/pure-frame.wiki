@@ -17,14 +17,12 @@ Debugging an event driven app means debugging this perpetual loop:
    4. the app goes back into a quiescent state, patiently waiting for the next event.
 
 re-frame is concerned with step 3 and the processing happens in a very particular order:
-   - a `dispatch` happens  (that's how events are initiated in re-frame)
+   - a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
    - an `Event Handler` is run (along with middleware), changing the value in `app-db`.
    - one or more `subscriptions` fire (because of 3b)
    - `components` rerender (because of 3c)
   
-Every event, the same timeline. Every event the same steps in the same order (with small variations). 
- 
-This is a very orderly environment to understand and debug!
+Every event has the same timeline. This is a very orderly environment to understand and debug!
 
 ## How We Debug
 
@@ -100,8 +98,4 @@ That will remove all the tracing from your production code.
 ## The result
 
 Load you app, and open the dev-tools console.  Make an event happen (click a button?). Notice the colour coded appearing showing the fucntions being called and the derived data flowing. 
-
-
-
-
 
