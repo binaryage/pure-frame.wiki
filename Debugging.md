@@ -46,7 +46,7 @@ Given our desire to observe functions calls and data, we're in luck. ClojureScri
 
 We suggest using a combination of technologies but the end result will be stuff getting written to the devtools console. We said simple, right?
 
-First, we'll be using clairvoyant to trace function calls and data. 
+First, we'll be using clairvoyant to trace function calls and data.
 
 Second, we'll be using cljs-devtools because it better allows us to inspect traced data. You'll need to be using a very fresh version of Chrome. But it is worth it.
 
