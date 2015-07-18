@@ -1,6 +1,6 @@
 > *Don't read this yet.  It is a work in progress.  It contains lies.*
 
-This page describes an effective technique for debugging re-frame apps. It proposes a particular combination of tools. At the end you will be a better dominos player.
+This page describes a simple and effective technique for debugging re-frame apps. It proposes a particular combination of tools. At the end you will be a better dominos player.
 
 But first, let's be sure we understand the territory ...
 
@@ -14,7 +14,7 @@ Event driven apps have this core, perpetual loop:
    3. computation/processing follows as the event is handled, leading to changes in app state, the UI, etc
    4. the app goes back into a quiescent state, patiently waiting for the next event.
 
-When debugging an event drive system, we are concerned with step 3. 
+When debugging an event driven system, our focus will be step 3. 
 
 With re-frame, that 3rd step happens in a very specific way:
 
@@ -29,7 +29,7 @@ It is like a **four domino sequence**: an event arrives and Bang, Bang, Bang, on
 
 ## Observe The Beast
 
-Brett Victor has explained to us the importance of **observability**.  In which case, when we are debugging re-frame, what do we want to observe about this event processing?
+Brett Victor has explained to us the importance of **observability**.  In which case, when we are debugging re-frame, what do we want to observe?
 
 re-frame's four domino process involves *data values flowing in and out of relatively simple, pure functions*.  Derived data flowing. So, to debug we want to observe:
   - which functions are called
@@ -37,19 +37,16 @@ re-frame's four domino process involves *data values flowing in and out of relat
 
 Functions and data:  What data was in the event?  What event handler was then called?  What middleware then ran? What state changes did that event handler cause?  What subscription handlers were then triggered?  What new values did they then return? And which Reagent components then rerendered? What hiccup did they return?  It's all just functions processing data.
 
-So how do we observe functions and data?  Well, as luck would have it, ClojureScript is a lisp and it is readily **traceable**.  
+So, in Clojurescript, how do we observe functions and data?  Well, as luck would have it, ClojureScript is a lisp and it is readily **traceable**.  
 
-It's almost as if you'd like to see as Dashboard showing you exactly how those steps played out. And you'd sometimes want to deepen your observation by  "drilling into" the details.
-
-Imagine you had a dashboard, which showed domino functions in  dashboard to see if any functions got unexpectedly called. Perhaps a component rerendered and that wasn't expected?  Cause perhaps by a reactive subscription?  Or did some function not get called that should have?  Was the data right at each point?
 
 ##  How To Trace?
 
-Below we suggest that you use a particular combination of technologies which, working together, write a trace to the console. Sorry, no fancy SVG dashboard.  We said simple, right?
+I suggest a particular combination of technologies which, working together, will write a trace to the console. Sorry, no fancy SVG dashboard.  We said simple, right?
 
-First, we suggest that you use clairvoyant to trace function calls and data flow. We've had a couple of Clairvoyent PRs accepted, and they make it work well for us.  We've also written a specific Clairvoyent tracer tuned for our re-frame needs. XXX name it. 
+First, use clairvoyant to trace function calls and data flow. We've had a couple of Clairvoyent PRs accepted, and they make it work well for us.  We've also written a specific Clairvoyent tracer tuned for our re-frame needs. XXX name it. 
 
-Second, we'll be using cljs-devtools because it better allows us to inspect traced data. That means you'll need to be using a very fresh version of Chrome. But it is worth it.
+Second, use cljs-devtools because it allow you to inspect traced data. That means you'll need to be using a very fresh version of Chrome. But it is worth it.
 
 Finally, because we want you to easily scan, parse and drill into trace data, we'll be using devtool's `console.group()` and `console.endGroup()`.
 
