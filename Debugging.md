@@ -1,6 +1,6 @@
 > *Don't read this yet.  It is a work in progress.  It contains lies.*
 
-This page describes an effective technique for debugging re-frame apps. It proposes a particular combination of tools.
+This page describes an effective technique for debugging re-frame apps. It proposes a particular combination of tools. At the end you will be a better dominos player.
 
 But first, let's be sure we understand the territory ...
 
@@ -8,37 +8,40 @@ But first, let's be sure we understand the territory ...
 
 re-frame apps are *event driven*.
 
-Event driven apps have this perpetual loop:
+Event driven apps have this core, perpetual loop:
    1. your app is in some quiescent state
    2. an event arrives (user presses a button, a websocket gets data, etc)
-   3. computation/processing follows, leading to changes in app state, the UI, etc
+   3. computation/processing follows as the event is handled, leading to changes in app state, the UI, etc
    4. the app goes back into a quiescent state, patiently waiting for the next event.
 
-When debugging, we are concerned with step 3. 
+When debugging an event drive system, we are concerned with step 3. 
 
-re-frame's  processing (step 3) happens in a very specific way:
-   - a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
-   - an `Event Handler` is run (along with middleware), changing the value in `app-db`.
-   - one or more `subscriptions` fire (because of 3b)
-   - `components` rerender (because of 3c)
+With re-frame, that 3rd step happens in a very specific way:
+
+   A. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
+   B. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
+   C. one or more `subscriptions` fire (because of 3b)
+   D. `components` rerender (because of 3c)
   
-Every single event processed has the same timeline. This is a delightfully easy environment to understand and debug!
+The processing of every single event has that same timeline.  
+
+It is like a **four domino sequence**: an event arrives and Bang, Bang, Bang, one domino triggers the next. A delightfully regular environment to understand and debug!
 
 ## Observe The Beast
 
-Brett Victor has explained to us the importance of *observability*.  In which case, when we are debugging re-frame, what do we want to observe about the processing of an event? 
+Brett Victor has explained to us the importance of **observability**.  In which case, when we are debugging re-frame, what do we want to observe about this event processing?
 
-When re-frame processes an event, *data values flow  in and out of relatively simple, pure functions*.  Derived data flowing, in a perpetual loop.   So, when we debug, we want to observe:
+re-frame's four domino process involves *data values flowing in and out of relatively simple, pure functions*.  Derived data flowing. So, to debug we want to observe:
   - which functions are called
   - what data flowed in and out of them
 
-For a given event you want to observe ... What data was in the event?  What event handler was then called?  What middleware then ran? What state changes did that event handler make?  What subscription handlers were then triggered?  And what new values did they return? And, then, which Reagent components rerendered?  
+Functions and data:  What data was in the event?  What event handler was then called?  What middleware then ran? What state changes did that event handler cause?  What subscription handlers were then triggered?  What new values did they then return? And which Reagent components then rerendered? What hiccup did they return?  It's all just functions processing data.
 
-It's almost as if you'd like to see as Dashboard showing you exactly how those steps played out.  You'd want the ability to "drill into" the details.
+So how do we observe functions and data?  Well, as luck would have it, ClojureScript is a lisp and it is readily **traceable**.  
 
-You'd inspect the flow to see if any any functions got unexpectedly called (components rerender? Subscriptions fire)?  Or did some function not get called that should have?  Was the data right at each point?
+It's almost as if you'd like to see as Dashboard showing you exactly how those steps played out. And you'd sometimes want to deepen your observation by  "drilling into" the details.
 
-Given our desire to observe functions calls and data, we're in luck. ClojureScript is a lisp and it is readily **traceable**.  
+Imagine you had a dashboard, which showed domino functions in  dashboard to see if any functions got unexpectedly called. Perhaps a component rerendered and that wasn't expected?  Cause perhaps by a reactive subscription?  Or did some function not get called that should have?  Was the data right at each point?
 
 ##  How To Trace?
 
@@ -99,5 +102,9 @@ When you
 
 XXX Point out Debugging Event Handlers  page
 
+XXX make sure you name your annonomus functions
 
+XXX talk about [:pre ]
+
+XXX beware very large props (parameters)  ... will cause Chrome to use a lot of memory in devtools. 
 
