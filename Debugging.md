@@ -44,7 +44,7 @@ So, in Clojurescript, how do we observe functions and data?  Well, as luck would
 
 I suggest a particular combination of technologies which, working together, will write a trace to the console. Sorry, no fancy SVG dashboard.  We said simple, right?
 
-First, use clairvoyant to trace function calls and data flow. We've had a couple of Clairvoyent PRs accepted, and they make it work well for us.  We've also written a specific Clairvoyent tracer tuned for our re-frame needs. XXX name it. 
+First, use clairvoyant to trace function calls and data flow. We've had a couple of Clairvoyent PRs accepted, and they make it work well for us.  We've also written a specific Clairvoyent tracer tuned for our re-frame needs. https://clojars.org/day8/re-frame-tracer. 
 
 Second, use cljs-devtools because it allow you to inspect traced data. That means you'll need to be using a very fresh version of Chrome. But it is worth it.
 
@@ -52,26 +52,31 @@ Finally, because we want you to easily scan, parse and drill into trace data, we
 
 ## Your browser
 
-To get `clj-devtools` to work you'll have to XXX.
+To get `clj-devtools` to work you'll have to follow these [instructions](https://github.com/binaryage/cljs-devtools).
 
 ## Actions
 
-Add this to your project.clj
-```cls
-  :dependencies  [XXXX]
-```
+Add these to your project.clj `:dependencies`. First up a private fork of clairvoyant.
+
+[![Clojars Project](http://clojars.org/org.clojars.stumitchell/clairvoyant/latest-version.svg)](http://clojars.org/org.clojars.stumitchell/clairvoyant)
+
+Then the customised tracer for cljs-devtools that includes a colour choice
+[![Clojars Project](http://clojars.org/day8/re-frame-tracer/latest-version.svg)](http://clojars.org/day8/re-frame-tracer)
+
 
 Next, we're going to assume that you have structured you app in the [recomended way](https://github.com/Day8/re-frame/tree/master/examples/todomvc/src/todomvc)
 You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. These namespaces contain the functions we want to trace. 
 
 1. At the top of each add these requires:
 ```cljs
+    [clairvoyant.core :refer-macros [trace-forms]]
+    [re-frame-tracer.core :refer [tracer]]
 ```
 
-2. Then, immediately after the `ns` form add:
+2. Then, immediately after the `ns` form add (if you want a green colour):
 
 ```
-(trace/trace-forms {:tracer trace/default-tracer}
+    (trace-forms {:tracer (tracer :color "green")}
 ```
 
 3. Finally, put in a closing `)` at the end of the file.
@@ -104,4 +109,3 @@ XXX make sure you name your annonomus functions
 XXX talk about [:pre ]
 
 XXX beware very large props (parameters)  ... will cause Chrome to use a lot of memory in devtools. 
-
