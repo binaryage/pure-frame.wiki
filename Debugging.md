@@ -16,6 +16,8 @@ Event driven apps have this core, perpetual loop:
 
 When debugging an event driven system, our focus will be step 3. 
 
+## re-frame's Step 3
+
 With re-frame, that 3rd step happens in a very specific way:
    1. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
    2. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
