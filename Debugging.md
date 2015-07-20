@@ -17,10 +17,10 @@ Event driven apps have this core, perpetual loop:
 When debugging an event driven system, our focus will be step 3. 
 
 With re-frame, that 3rd step happens in a very specific way:
-   A. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
-   B. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
-   C. one or more `subscriptions` fire (because of 3b)
-   D. `components` rerender (because of 3c)
+   1. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
+   2. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
+   3. one or more `subscriptions` fire (because of 3b)
+   4. `components` rerender (because of 3c)
   
 The processing of every single event has that same timeline.  
 
