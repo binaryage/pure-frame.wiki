@@ -1,6 +1,6 @@
 > *Don't read this yet.  It is a work in progress.  It contains lies.*
 
-This page describes a simple and effective technique for debugging re-frame apps. It proposes a particular combination of tools. At the end you will be a better dominos player.
+This page describes a simple and effective technique for debugging re-frame apps. It proposes a particular combination of tools. By the end, you'll be better at dominos. 
 
 But first, let's be sure we understand the territory ...
 
@@ -18,7 +18,7 @@ When debugging an event driven system, our focus will be step 3.
 
 ## re-frame's Step 3
 
-With re-frame, that 3rd step happens in a very specific way:
+With re-frame, that sequence is very specific: 
    1. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
    2. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
    3. one or more `subscriptions` fire (because of 3b)
@@ -43,19 +43,19 @@ So, in Clojurescript, how do we observe functions and data?  Well, as luck would
 
 ##  How To Trace?
 
-I suggest a particular combination of technologies which, working together, will write a trace to the console. Sorry, no fancy SVG dashboard.  We said simple, right?
+I suggest a particular combination of technologies which, working together, will write a trace to the devtools console. Sorry, but there's no fancy SVG dashboard.  We said simple, right?
 
-First, use clairvoyant to trace function calls and data flow. We've had a couple of Clairvoyent PRs accepted, and they make it work well for us.  We've also written a specific Clairvoyent tracer tuned for our re-frame needs. https://clojars.org/day8/re-frame-tracer. 
+First, use clairvoyant to trace function calls and data flow. We've had a couple of Clairvoyant PRs accepted, and they make it work well for us.  We've also written a specific Clairvoyant tracer tuned for our re-frame needs. https://clojars.org/day8/re-frame-tracer. 
 
-Second, use cljs-devtools because it allow you to inspect traced data. That means you'll need to be using a very fresh version of Chrome. But it is worth it.
+Second, use cljs-devtools because it allows you to inspect traced data. That means you'll need to be using a very fresh version of Chrome. But it is worth it.
 
-Finally, because we want you to easily scan, parse and drill into trace data, we'll be using devtool's `console.group()` and `console.endGroup()`.
+Finally, because we want you to easily scan, parse and drill into trace data, we'll be using Chrome devtool's `console.group()` and `console.endGroup()`.
 
 ## Your browser
 
-To get `clj-devtools` to work you'll have to follow these [instructions](https://github.com/binaryage/cljs-devtools).
+You'll needto install `clj-devtools` by following these [instructions](https://github.com/binaryage/cljs-devtools).  You'll have to switch to Chrome Canary.
 
-## Actions
+## Your Project
 
 Add these to your project.clj `:dependencies`. First up a private fork of clairvoyant.
 
