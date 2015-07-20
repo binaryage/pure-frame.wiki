@@ -68,72 +68,77 @@ Next, we're going to assume that you have structured you app in the [recomended 
 You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. These namespaces contain the functions we want to trace. 
 
 1. At the top of each add these requires:
-```cljs
+
+   ```cljs
     [clairvoyant.core :refer-macros [trace-forms]]
     [re-frame-tracer.core :refer [tracer]]
-```
+   ```
 
 2. Then, immediately after the `ns` form add (if you want a green colour):
 
-```cljs
-    (trace-forms {:tracer (tracer :color "green")}
-```
+   ```cljs
+   (trace-forms {:tracer (tracer :color "green")}
+   ```
 
 3. Finally, put in a closing `)` at the end of the file.
 
 4. Colour choice
 
-We (day8) have standardised on the following colours
+   We (day8) have standardised on the following colours
 
-|    file      | colour|
-|--------------|-------|
-|`handlers.clj`| green |
-|`subs.cljs`   | brown |
-|`views.clj`   | gold  |
+   |    file      | colour|
+   |--------------|-------|
+   |`handlers.clj`| green |
+   |`subs.cljs`   | brown |
+   |`views.clj`   | gold  |
 
- 
 5. Subscriptions issues
-Unfortunately since both `trace-forms` and `reaction` are macros they don't work well together.
-So there is some necessary changes to your subscriptions code to get them to work with clairvoyant, you need to replace the macro `reaction` with the function `make-reaction`.
 
-so the following code
+   Unfortunately since both `trace-forms` and `reaction` are macros they don't work well together.
+   So there is some necessary changes to your subscriptions code to get them to work with clairvoyant,   you need to replace the macro `reaction` with the function `make-reaction`.
 
-```cljs
-(subs/register
-  :my-sub
-  (fn
-    [db _]
-    (reaction (get-in @db [db-root :my-sub]))))
-```
+   so the following code
 
-needs to become
+   ```cljs
+   (subs/register
+     :my-sub
+     (fn
+       [db _]
+       (reaction (get-in @db [db-root :my-sub]))))
+   ```
 
-```cljs
-(subs/register
-  :my-sub
-  (fn
-    [db _]
-    (make-reaction (fn my-subscription 
-                     []
-                     (get-in @db [db-root :my-sub])))))
-```
+   needs to become
+
+   ```cljs
+   (subs/register
+     :my-sub
+     (fn
+       [db _]
+       (make-reaction (fn my-subscription 
+                        []
+                       (get-in @db [db-root :my-sub])))))
+   ```
 
 XXX Talk about what it looks like
 
 ## Production
 
-It would be annoying if the clairvoyant code had to be removed for production.  ... it doesn;t have to be ... 
+It would be annoying if the clairvoyant code had to be removed for production.  ... it doesn't have to be ... 
 
 Do this in your project.clj file:
 ```clj
-    :XXXX
+:cljsbuild {:builds [{:id "production"
+                      ....
+                      :closure-defines {:goog.DEBUG false}
+                      :optimizations   :advanced ;; simple will not remove the tracing code
+                      }]}
 ```
 
 That will remove all the tracing from your production code. 
 
 ## The result
 
-Load you app, and open the dev-tools console.  Make an event happen (click a button?). Notice the colour coded tracing showing the fucntions being called and the derived data flowing. 
+Load you app, and open the dev-tools console.  Make an event happen (click a button?). Notice the colour coded tracing showing the functions being called and the derived data flowing. 
 
 When you 
 
