@@ -75,13 +75,48 @@ You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. Th
 
 2. Then, immediately after the `ns` form add (if you want a green colour):
 
-```
+```cljs
     (trace-forms {:tracer (tracer :color "green")}
 ```
 
 3. Finally, put in a closing `)` at the end of the file.
 
-XXX Talk about colours 
+4. Colour choice
+
+We (day8) have standardised on the following colours
+
+|    file      | colour|
+|--------------|-------|
+|`handlers.clj`| green |
+|`subs.cljs`   | brown |
+|`views.clj`   | gold  |
+
+ 
+5. Subscriptions issues
+Unfortunately since both `trace-forms` and `reaction` are macros they don't work well together.
+So there is some necessary changes to your subscriptions code to get them to work with clairvoyant, you need to replace the macro `reaction` with the function `make-reaction`.
+
+so the following code
+
+```cljs
+(subs/register
+  :my-sub
+  (fn
+    [db _]
+    (reaction (get-in @db [db-root :my-sub]))))
+```
+
+needs to become
+
+```cljs
+(subs/register
+  :my-sub
+  (fn
+    [db _]
+    (make-reaction (fn my-subscription 
+                     []
+                     (get-in @db [db-root :my-sub])))))
+```
 
 XXX Talk about what it looks like
 
