@@ -96,11 +96,16 @@ You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. Th
 5. Subscriptions issues
 
    Unfortunately since both `trace-forms` and `reaction` are macros they don't work well together.
-   So there is some necessary changes to your subscriptions code to get them to work with clairvoyant,   you need to replace the macro `reaction` with the function `make-reaction`.
+   So there is some necessary changes to your subscriptions code to get them to work with clairvoyant, you need to replace the macro `reaction` with the function `make-reaction`.
 
    so the following code
 
    ```cljs
+   (ns my.ns
+     (:require-macros [reagent.ratom :refer [reaction]]))
+   
+   ;; ...
+
    (subs/register
      :my-sub
      (fn
@@ -111,6 +116,11 @@ You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. Th
    needs to become
 
    ```cljs
+   (ns my.ns
+     (:require [reagent.ratom :refer [make-reaction]]))
+
+   ;; ...
+
    (subs/register
      :my-sub
      (fn
