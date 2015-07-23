@@ -8,3 +8,6 @@ Of Interest:
 
   - CSS Animation using React's CSSTransitionGroup <br>
     http://www.mattgreer.org/articles/a-game-made-with-reagent/
+
+  - Can Reagent components work with html canvas? 
+    https://www.reddit.com/r/Clojure/comments/3cq5hg/can_reagent_components_work_with_html_canvas/
