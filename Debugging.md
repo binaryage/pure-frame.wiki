@@ -148,9 +148,9 @@ For example, make sure you name the renderer in a Form2 component:
 And name those event handlers:
 ```clj
 (register-handler
-   :event-id
+   :blah
    [middlewares]
-   (fn  handle-event [db v]        ;;   <-- name it
+   (fn blah-handler [db v]        ;;   <-- name it
       (reaction (:blah @db))))
 ```
 
