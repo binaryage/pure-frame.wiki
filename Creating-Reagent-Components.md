@@ -131,7 +131,18 @@ When starting out, everyone makes this mistake with the `Form-2` construct: they
 
 So the rookie mistake is to forget to put in the `[a b c]` parameters on the inner render function. 
 
-Remember, that outer function is only called once.  So its parameters hold the initial set of parameter values. The renderer on the other hand, is called by reagent many times potentially with alternative parameter values, but unless you repeat the parameters on the renderer it will close over those values in the outer function. As a result, the component will stubbornly only ever render the original state which can be baffling for a beginner.
+Remember, that outer function is only called once _per invocation_.  So its parameters hold the initial set of parameter values it was called with. The renderer on the other hand, is called by reagent many times potentially with alternative parameter values, but unless you repeat the parameters on the renderer it will close over those values in the outer function. As a result, the component will stubbornly only ever render the original state which can be baffling for a beginner.
+
+If this component is called multiple times then each invocation results in a unique component. This is useful when you want to subscribe to some state based on the initial parameters. For example:
+
+It is important to distinguish between a new instance of the component versus the same instance of a component reacting to a new value. Simplistically, a new component is returned for every unique value the setup function (i.e. the outer function) is called with. This allows subscriptions based on initialisation values to be created, for example: 
+``` Clojure
+  (defn my-cmp [row-id]
+    (let [row-state (subscribe [row-id])]
+      (fn [row-id]
+        [div (str "Row: " row-id " is " @row-state)])))
+```
+In this example, `(map my-cmp @ids)` will create one instances of `my-cmp` for each id in `@ids`. Each instance will re-render when its internal `row-state` signal changes. See [here](https://github.com/yatesco/re-frame-stiching-together) for more details.
 
 ## Form-3: A Class With Life Cycle Methods
 
