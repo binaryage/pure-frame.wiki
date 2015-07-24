@@ -93,6 +93,8 @@ You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. Th
    |`subs.cljs`   | brown |
    |`views.clj`   | gold  |
 
+   But I still think orange, flared pants are a good look.  So, yeah.  You may end up choosing others. 
+
 5. Subscriptions issues
 
    Unfortunately since both `trace-forms` and `reaction` are macros they don't work well together.
