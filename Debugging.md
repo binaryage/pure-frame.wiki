@@ -85,7 +85,7 @@ You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. Th
 
 4. Colour choice
 
-   We (day8) have standardised on the following colours
+   We have sauntered in the direction of the following colours
 
    |    file      | colour|
    |--------------|-------|
@@ -130,7 +130,27 @@ You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. Th
                        (get-in @db [db-root :my-sub])))))
    ```
 
-XXX Talk about what it looks like
+## Say No To Anonymous
+
+To get good quality tracing, you need to provide names for all your functions.  Don't let functions be anonymous. 
+
+For example, make sure you name the renderer in a Form2 component:
+```clj
+(defn my-view
+   []
+   (let [name   (subscribe [:name])]
+      (fn my-view-rendere []                ;;   <--  name it!! 
+        [:div @name])))
+```
+
+And name those event handlers:
+```clj
+(register-handler
+   :event-id
+   [middlewares]
+   (fn  handle-event [db v]        ;;   <-- name it
+      (reaction (:blah @db))))
+```
 
 ## Production
 
@@ -145,17 +165,15 @@ Do this in your project.clj file:
                       }]}
 ```
 
-That will remove all the tracing from your production code. 
+That will remove all the clairvoyant tracing code from your production code. 
 
 ## The result
 
-Load you app, and open the dev-tools console.  Make an event happen (click a button?). Notice the colour coded tracing showing the functions being called and the derived data flowing. 
+Load your app, and open the dev-tools console.  Make an event happen (click a button?). Notice the colour coded tracing showing the functions being called and the derived data flowing. 
 
-When you 
+Do you see the dominos?
 
 XXX Point out Debugging Event Handlers  page
-
-XXX make sure you name your annonomus functions
 
 XXX talk about [:pre ]
 
