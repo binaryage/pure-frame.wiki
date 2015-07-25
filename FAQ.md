@@ -16,7 +16,7 @@ The `reaction` wrapping delivers "a stream" of updates over time. The means the 
 
 But event handlers don't need that. They need to do a single query, which yields one result, all based off the `db` param supplied. They don't need a stream of query results.
 
-So, if you find yourself needing to query `db` in your event handlers, and wishing you could use a subscription:
+So, if you find yourself needing to query `db` in your event handlers, and wishing you could use a subscription, you should:
    - factor out the reusable query into a function
    - within your subscription, use that function, and wrap it in a reaction (to get a stream of values)
    - within your event handlers, call the function directly (to get a single value).
