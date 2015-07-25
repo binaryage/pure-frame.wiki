@@ -113,8 +113,8 @@ As before, the job of the render function is to turn data into HTML. That's the 
 In my experience, you'll use `Form-2` `components` at least 50% of the time. 
 
 Let's be quite clear what is going on here:
-  - `timer-component` is **called once** to create a component (and create the state).
-  - the render function it returns will potentially be called **many, many times**. In fact, it will be called each time reagent detects a possible difference in `component` inputs.
+  - `timer-component` is **called once** per component instance (and will create the state for that instance) 
+  - the render function it returns will potentially be called **many, many times**. In fact, it will be called each time Reagent detects a possible difference in that `component`'s inputs.
 
 **Rookie mistake**
 
@@ -131,18 +131,8 @@ When starting out, everyone makes this mistake with the `Form-2` construct: they
 
 So the rookie mistake is to forget to put in the `[a b c]` parameters on the inner render function. 
 
-Remember, `outer` is only called once _per component instance_.  Each time, the parameters to `outer` will hold the initial set of parameter values it was called with. The renderer on the other hand, will be called by Reagent many times and, each time, potentially with alternative parameter values, but unless you repeat the parameters on the renderer it will close over those initial values in `outer`. As a result, the component will stubbornly only ever render the original parameter values which can be baffling for a beginner.
+Remember, `outer` is called once _per component instance_.  Each time, the parameters to `outer` will hold the initial parameter values.  The renderer on the other hand, will be called by Reagent many times and, each time, potentially with alternative parameter values, but unless you repeat the parameters on the renderer it will close over those initial values in `outer`. As a result, the component renderer will stubbornly only ever render the original parameter values, not the updated ones, which can be baffling for a beginner.
 
-If this component is called multiple times then each invocation results in a unique component. This is useful when you want to subscribe to some state based on the initial parameters. For example:
-
-It is important to distinguish between a new instance of the component versus the same instance of a component reacting to a new value. Simplistically, a new component is returned for every unique value the setup function (i.e. the outer function) is called with. This allows subscriptions based on initialisation values to be created, for example: 
-``` Clojure
-  (defn my-cmp [row-id]
-    (let [row-state (subscribe [:get-item row-id])]
-      (fn [row-id]
-        [div (str "Row: " row-id " is " @row-state)])))
-```
-In this example, `(map my-cmp @ids)` will create one instances of `my-cmp` for each id in `@ids`. Each instance will re-render when its internal `row-state` signal changes. See [here](https://github.com/yatesco/re-frame-stiching-together) for more details.
 
 ## Form-3: A Class With Life Cycle Methods
 
