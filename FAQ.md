@@ -178,18 +178,22 @@ Use `re-frame.core/set-loggers!` like this:
 
 ### 4. How can I denormalise data within a re-frame application?
 
-I have a pretty normalised database and want to stitch it together when I display it. For example, I have many _wibblies_ and I want to display them in a table, but each _wibble_ has a _wobble_. How should I do that?
+**Question**
+
+My `app-db` is structured like a normalised database and want to "join" parts for display purposes. For example, I have many _wibblies_ and I want to display them in a table, but each _wibble_ has a _wobble_. How should I do that?
+
+**Answer**
 
 One way is to use a [form-2](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-2--a-function-returning-a-function) component which accepts an id and subscribes to a denormalising subscription based on that id:
 
-```Clojure
-  (defn my-cmp [id]
+```clj
+  (defn my-component[id]
     (let [denormalised-state (subscribe [:denormaliser id])]
       (fn [id]
         [:div (:some-denormalised-state @denormalised-state)])))
 ```
 
-See [here](https://github.com/yatesco/re-frame-stiching-together) for more info.
+See Colin Yattes' [exploratory repo here](https://github.com/yatesco/re-frame-stiching-together) for more info.
 
 ### N. Can I Add An FAQ Entry?
 
