@@ -193,7 +193,7 @@ One way is to use a [form-2](https://github.com/Day8/re-frame/wiki/Creating-Reag
         [:div (:some-denormalised-state @denormalised-state)])))
 ```
 
-See Colin Yattes' [exploratory repo here](https://github.com/yatesco/re-frame-stiching-together) for more info.
+See Colin Yates' [exploratory repo here](https://github.com/yatesco/re-frame-stiching-together) for more info.
 
 ### N. Can I Add An FAQ Entry?
 
