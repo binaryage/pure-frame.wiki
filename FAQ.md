@@ -14,7 +14,7 @@ You should think about a subscription handler as having two parts:
 
 The `reaction` wrapping delivers "a stream" of updates over time. The means the query will be rerun whenever "app-db" changes, and that's perfect for Components which, in response, might need to rerender
 
-But event handlers don't need that. They need to do a one query, which yields one result, all based off the `db` param supplied. They don't need a stream of query results.
+But event handlers don't need that. They need to do a single query, which yields one result, all based off the `db` param supplied. They don't need a stream of query results.
 
 So, if you find yourself needing to query `db` in your event handlers, and wishing you could use a subscription:
    - factor out the reusable query into a function
