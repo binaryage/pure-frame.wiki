@@ -1,4 +1,4 @@
-> *This is secret work in progress.  It may contain lies.*
+> *This is secret work in progress.  It is still a bit fresh.*
 
 This page describes a simple and effective technique for debugging re-frame apps. It proposes a particular combination of tools. By the end, you'll be better at dominos. 
 
