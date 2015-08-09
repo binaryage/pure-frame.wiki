@@ -1,4 +1,4 @@
-> This page is not about [ring middleware](https://github.com/ring-clojure). Instead, it is about re-frame middleware used in the client. So, nothing to do with servers processing requests.
+> **NOTE**: This page is not about [ring middleware](https://github.com/ring-clojure). Instead, it is about re-frame middleware used in the client. So, nothing to do with servers processing requests.
 
 <br/>
 
