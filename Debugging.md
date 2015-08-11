@@ -2,8 +2,6 @@
 
 This page describes a simple and effective technique for debugging re-frame apps. It proposes a particular combination of tools. By the end, you'll be better at dominos. 
 
-But first, let's be sure we understand the territory ...
-
 ## Know The Beast!
 
 re-frame apps are *event driven*.
