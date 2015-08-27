@@ -28,7 +28,7 @@ It is like a **four domino sequence**: an event arrives and Bang, Bang, Bang, on
 
 ## Observe The Beast
 
-Brett Victor has explained to us the importance of **observability**.  In which case, when we are debugging re-frame, what do we want to observe?
+Bret Victor has explained to us the importance of **observability**.  In which case, when we are debugging re-frame, what do we want to observe?
 
 re-frame's four domino process involves *data values flowing in and out of relatively simple, pure functions*.  Derived data flowing. So, to debug we want to observe:
   - which functions are called
