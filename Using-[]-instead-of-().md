@@ -2,9 +2,9 @@ This is a quick tutorial around the use of `()` and  `[]` in Reagent renderers.
 
 Reagent is a terrific library.  You get going fast and everything just kinda works. 
 
-But sooner or later, you'll need to understand how some of that sweet magic happens. This tutorial discusses an area that might eventually puzzle you.  One day, in the peace of a shower, or on that bike ride to work, or perhaps lazing in the hammock, your eyes will flick to the left and you'll wonder to yourself "wait, how the hell has this EVER worked for me all this time?".  This will be followed by doubts like "if I don't understand this, what else have I been unconsciously incompetent about?" which leads to "do I really understand ANYTHING?".  And, before you know it, you'll be over at your parent's house checking to see if you were adopted. 
+But sooner or later, you'll need to understand how some of that lovely magic happens. This tutorial discusses an area that might eventually puzzle you.  One day, in the peace of a shower, or on that serene bike ride to work, your eyes will flick to the left and you'll wonder "wait, how the hell has this EVER worked for me all this time?".  Which can be followed by other doubts: "if I don't understand this, what else have I been unconsciously incompetent about?", which can lead to "do I really understand ANYTHING?".  And, before you know it, you'll be over at your parent's house checking to see if you were adopted.
 
-We don't want you going through that pain, so read on. 
+Best to nip these things in the bud. Read on ...
 
 ## Components
 
