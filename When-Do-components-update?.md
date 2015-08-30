@@ -1,4 +1,4 @@
-This page is a work in progress ... don't waste your time reading it just yet
+**This page is a work in progress ... don't waste your time reading it just yet**
 
 
 In this intermediate Reagent tutorial, we answer the question: when do Components render and why?  
