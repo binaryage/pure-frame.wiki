@@ -13,7 +13,7 @@ Of Interest:
     https://www.reddit.com/r/Clojure/comments/3cq5hg/can_reagent_components_work_with_html_canvas/
 
 
-FAQ:
+Small FAQs:
 
 ## How can I use an entity like "nbsp"
 
