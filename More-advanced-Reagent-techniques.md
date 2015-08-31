@@ -15,16 +15,25 @@ Of Interest:
 
 FAQ:
 
-## I can't seem to use an entity like "nbsp"
+## How can I use an entity like "nbsp"
 
-Require in goog strings...
+If you try to do this:
+  ```
+  [:div  "hello" "&nbsp;" "there"]     ;; <--- note: attempt to use an entity
+  ```
+then you will see the string for the entity. Which is not what you want. 
 
-``
-(:require [goog.string :as gstring])
-``
-Then do this...
+Instead you should do this:
 
-```
-[:span (gstring/unescapeEntities "&nbsp;")]
-```
+  1. Require in goog strings...
+
+  ``
+  (:require [goog.string :as gstring])
+  ``
+
+  2. Use it like this ... 
+
+  ```
+   [:div   (gstring/unescapeEntities "&nbsp;")]
+  ```
 
