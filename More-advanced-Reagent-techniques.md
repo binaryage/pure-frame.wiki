@@ -11,3 +11,18 @@ Of Interest:
 
   - Can Reagent components work with html canvas? 
     https://www.reddit.com/r/Clojure/comments/3cq5hg/can_reagent_components_work_with_html_canvas/
+
+
+FAQ:
+
+## I can't insert a &nbsp;
+
+Require goog strings...
+``
+(:require [goog.string :as gstring])
+``
+Then do this...
+```
+[:span (gstring/unescapeEntities "&nbsp;")]
+```
+
