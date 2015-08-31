@@ -18,22 +18,22 @@ Of Interest:
 ### How can I use an entity like "nbsp"
 
 If you try to do this:
-  ```
-  [:div  "hello" "&nbsp;" "there"]     ;; <--- note: attempt to use an entity
-  ```
+```clj
+[:div  "hello" "&nbsp;" "there"]     ;; <--- note: attempt to use an entity
+```
 then you will see the string for the entity. Which is not what you want. 
 
 Instead you should do this:
 
-  1. Require in goog strings...
+  1. Require in goog's string module...
 
-  ``
+  ```clj
   (:require [goog.string :as gstring])
-  ``
+  ```
 
   2. Use it like this ... 
 
-  ```
-   [:div   (gstring/unescapeEntities "&nbsp;")]
+  ```clj
+   [:div "hello"  (gstring/unescapeEntities "&nbsp;") "there"]
   ```
 
