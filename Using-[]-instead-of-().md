@@ -99,13 +99,14 @@ So, `greet` is not called inside of `greet-family-2`. Instead, it is placed into
 
 ## The Key Difference Between () and []
 
-There are no references to `greet` in the hiccup returned by `greet-family-1`.
+Here is the hiccup returned by `greet-family-1`.
 ```cljs
  [:div
     [:div  "Hello " "Mum"]          ;; the return value of greet put in here
     [:div  "Hello " "Dad"]          ;; and again 
     [:div  "Hello " "Aunt Edith"]]  ;; and again
 ```
+You'll notice this hiccup contains no references to `greet`. Only the values returned by calls to greet.
 
 On the other hand, there **are** references to `greet` in the hiccup returned by `greet-family-2`
 ```cljs
@@ -123,15 +124,17 @@ As it is interpreting hiccup, if Reagent sees a vector where the first element i
 
 Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. Defaults can be supplied for the other React lifecycle functions, like `component-should-update`, but a renderer **must** be supplied.
 
-So Reagent recognises `greet` as a candidate renderer function and, if it is found in the right place (1st element of a vector), Reagent will mix it with other default lifecycle functions to form a full React/Reagent Component. It gives `greet` a promotion.
+So Reagent recognises `greet` as a candidate renderer function and, if it is found in the right place (1st element of a vector), Reagent will mix it with other default lifecycle functions to form a full React/Reagent Component. It gives `greet` a, er, promotion.
 
-The other elements of the vector, after `greet`, are interpreted as parameters to the renderer (in React terms, props). 
+The other elements of the vector, after `greet`, are interpreted as parameters to the renderer - in React terms, `props`. 
 
 ## Same DOM 
 
-**But both approaches will result in the same final DOM!!**  So why favour one over the other?
+**Both approaches will result in the same final DOM!!**  
 
-The difference is subtle (but important):  the use of `[]` means you get a distinct React component which will have its own React lifecycle, and can be rerendered (new VDOM) independently of its siblings. And that doesn't happen if you use `()`.
+Doesn't that effectively mean they are the same?  Is there any reason to favour one over the other?
+
+The difference is subtle (but important):  the use of `[]` means you get a distinct React Component which will have its own React lifecycle, and can be rerendered (new VDOM produced) independently of its siblings. And that doesn't happen if you use `()`.
 
 ## Next Up
 
@@ -159,7 +162,7 @@ Here's a rewrite in which the hiccup is less literal and more generated:
   (into [:div] (map greet members)))
 ```
 
-When called with 3 parameters, the `1` and `1b` versions of this function will return the same hiccup:
+When called with 3 parameters, the `1` and `1b` versions of this function return the same hiccup:
 ```clj
 (= (greet-family-1  "Mum" "Dad" "Aunt Edith") 
    (greet-family-1b "Mum" "Dad" "Aunt Edith"))
@@ -173,6 +176,8 @@ When interpreting hiccup, Reagent regards vectors as special, and it has some de
 In Reagent hiccup, the 1st element of a vector **must always** be something it can use to build a Component. 
 
 Reagent can use `greet` to build a Component, so that works.  So does `:div` because Reagent knows what Component you mean. And there are a few other options.
+
+So this is okay:   `[greet ...]`  and so is this  `[:div ...]`
 
 **But** if your hiccup contains a vector like `[1 2 3]`, then you'll get an error because Reagent can't use `1` to build a Component. 
 
