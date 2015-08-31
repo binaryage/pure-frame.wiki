@@ -15,9 +15,9 @@ Of Interest:
 
 FAQ:
 
-## I can't insert a "&nbsp;"
+## I can't seem to use an entity like "nbsp"
 
-Require goog strings...
+Require in goog strings...
 
 ``
 (:require [goog.string :as gstring])
