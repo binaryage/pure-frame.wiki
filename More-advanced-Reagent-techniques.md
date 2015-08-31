@@ -15,7 +15,7 @@ Of Interest:
 
 FAQ:
 
-## I can't insert a &nbsp;
+## I can't insert a "&nbsp;"
 
 Require goog strings...
 
@@ -23,6 +23,7 @@ Require goog strings...
 (:require [goog.string :as gstring])
 ``
 Then do this...
+
 ```
 [:span (gstring/unescapeEntities "&nbsp;")]
 ```
