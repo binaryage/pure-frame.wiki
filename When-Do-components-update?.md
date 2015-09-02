@@ -21,14 +21,6 @@ Well, it turns out there are two kinds of `input data`:
 
 As we'll soon see, these two kinds of input are not quite equal. There are subtle differences.
 
-## Efficient Re-renders
-
-Its only via rerenders that a UI will change.  So re-rendering is pretty essential.  
-
-On the other hand, unnecessary re-rendering should be avoided.  In the worst case, it could lead to performance problems.  
-
-By unnecessary rendering, I mean rerenders which result in unchanged HTML. That's a whole lot of work for no reason.
-
 ## Props
 
 Let's explore the first of the `inputs`. 
@@ -116,7 +108,18 @@ XXX  When reagent tests to see if the prop has changed, it will find it has not.
 
 XXX BUT 
 
-## Tests
+
+## Efficient Re-renders
+
+Its only via rerenders that a UI will change.  So re-rendering is pretty essential.  
+
+On the other hand, unnecessary re-rendering should be avoided.  In the worst case, it could lead to performance problems.  
+
+By unnecessary rendering, I mean rerenders which result in unchanged HTML. That's a whole lot of work for no reason.
+
+Whenever the data inputs "change" then it should be rerendered. Which leads us to what "change" means ...
+
+## Change Tests
 
 XXX with props, the tests for "change" involve `=`
 XXX with ratoms, the tests for change involve `identical?`
