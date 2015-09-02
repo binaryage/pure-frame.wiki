@@ -22,5 +22,6 @@ General:
 Reagent:
   - [[Creating Reagent Components]]
   - [[Using [] instead of ()]]
+  - [[When Do components update?]]
   - [[Beware Returning False]]
   - [[More advanced Reagent techniques]]
