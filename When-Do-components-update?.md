@@ -98,11 +98,11 @@ Just so we're clear: a "data input" changes (the value in a ratom) and the rende
 
 Opps. When the rerender is triggered by a ratom changing. Lifecycle functions are not run.  So `component-did-update` doesn't happen.  
 
-So this is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific. 
+So this is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific, sidestepping the React lifecycle methods.
 
 ## Advanced
 
-Let's take this one step further ...
+Let's take things one step further ...
 
 ```clj
 (defn greet-ratom
