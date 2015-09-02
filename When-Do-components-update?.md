@@ -13,7 +13,7 @@ It is this whole **re-running** thing which makes the Component reactive. It "re
 
 ## The Two Inputs
 
-Okay, so, what are these `inputs`?  What are the things which, when they change, cause the renderer to be rerun?
+So, what are these `inputs`?  What are the things which, when they change, cause the renderer to be rerun?
 
 Well, it turns out there are two kinds of `input data`: 
   - `props`
@@ -23,7 +23,7 @@ As we'll soon see, these two kinds of input are not quite equal. There are subtl
 
 ## Props
 
-Let's explore the first of the `inputs`. 
+Let's explore the first of these `inputs`. 
 
 Consider this Component:
 ```clj
@@ -47,7 +47,11 @@ To understand, imagine we had a parent Component, which uses `greet`:
       [greet (str "Bro-" (rand-int 1000))]])
 ```
 
-When that hiccup returned by `greet-family` is interpreted, Reagent will create 3 further components:  a `:div` component, with two children.  The 1st child will always be given the `name` "Dad". Always. But the 2nd child will likely have a different value for `name` each time that `greet-family` renders. Perhaps "Bro-43" one time and "Bro-478" the next. Only 1 time in a 1000 will it be the same as last time. 
+When the hiccup returned by `greet-family` is interpreted, Reagent will create 3 further components:  
+
+  - a `:div` component, with two children.  
+  - the 1st child will always be given the `name` "Dad". Always. 
+  - the 2nd child will likely have a different value for `name` each time that `greet-family` renders. Perhaps "Bro-43" one time and "Bro-478" the next. Only 1 time in a 1000 will it be the same as last time. 
 
 Each time Reagent is interpreting the hiccup output of a `greet-family` Component,  it will check to see if the 3 rerendered Components themselves need rerendering.  The test reagent uses is a simple one: in each case, have the `props` supplied changed? 
 
