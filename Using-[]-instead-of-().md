@@ -138,7 +138,7 @@ The difference is subtle (but important):  the use of `[]` means you get a disti
 
 ## Next Up
 
-We've now seen how we can use functions and `[]` to create Components. In the [next tutorial[When Do components update?]], we'll understand how and when these Components update. 
+We've now seen how we can use functions and `[]` to create Components. In the [[next tutorial|When Do components update?]], we'll understand how and when these Components update. 
 
 
 ### Appendix #1
