@@ -13,9 +13,9 @@ It is the whole re-running thing which makes the Component reactive.
 
 When its input change, it re-runs. It reacts to changes in its inputs, producing a new output. 
 
-## The Inputs
+## The Two Inputs
 
-Okay, so, what are these `inputs`?  What are the things which, when they change, cause the renderer to rerun?
+Okay, so, what are these `inputs`?  What are the things which, when they change, cause the renderer to be rerun?
 
 Well, it turns out there are two kinds of `input data`: 
   - `props`
@@ -36,7 +36,7 @@ By unnecessary rendering, I mean rerenders which result in unchanged HTML.
 Consider this Component:
 ```clj
 (defn greet
-   [name]          ;;             
+   [name]          ;; name is a string            
    [:div "Hello " name])
 ```
 
@@ -53,6 +53,13 @@ Imagine we had a parent Component, using `greet`
       [greet (str "Mum" (rand-int 1000))]])
 ```
 
-When greet-family 
+There's three components there:  a `:div` component, with two children.  The 1st of the children, will always be given the `name` "Dad".  But the 2nd child will tend to have a different value for `name` each time that `greet-family` renders. 
+
+Which means we can now answer the question posed above - how can the value of `name` change for a `greet` component?  Answer: when the parent Component re-renders, and supplies a new value as the `prop`.  
+
+So props might change when the parent rerenders a child.  The parent might supply a new "parameter" **value**. 
+
+
+
 
 
