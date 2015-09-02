@@ -19,17 +19,17 @@ Okay, so, what are these `inputs`?  What are the things which, when they change,
 
 Well, it turns out there are two kinds of `input data`: 
   - `props`
-  - `ratoms`.  A
+  - `ratoms`.  
 
-s we'll soon see, these two kinds of input are not quite equal.
+As we'll soon see, these two kinds of input are not quite equal.
 
 ## Efficient Re-renders
 
-Its only via rerenders that a given UI will change.  So re-rendering is pretty essential.  
+Its only via rerenders that a UI will change.  So re-rendering is pretty essential.  
 
 On the other hand, unnecessary re-rendering should be avoided.  In the worst case, it could lead to performance problems.  
 
-By unnecessary rendering, I mean rerenders which result in unchanged HTML. That's a waste of time. Nothing changes.
+By unnecessary rendering, I mean rerenders which result in unchanged HTML. 
 
 ## The Inputs
 
@@ -42,7 +42,7 @@ Consider this Component:
 
 React calls `name` a `prop` (short for property).  In Reagent, it looks more like a parameter to the renderer. 
 
-When he value of `name` changes, then `greet` will rerender.  Think about that for a minute. Go back and reread that last sentence. How can the value of `name` change? 
+When the value of `name` changes, `greet` will rerender.  Think about that for a minute. Go back and reread that last sentence. How can the value of `name` change? 
 
 Imagine we had a parent Component, using `greet`
 ```
@@ -50,7 +50,9 @@ Imagine we had a parent Component, using `greet`
    [] 
    [:div 
       [greet "Dad"]
-      [greet "Mum"]])
+      [greet (str "Mum" (rand-int 1000))]])
 ```
+
+When greet-family 
 
 
