@@ -1,4 +1,4 @@
-**This page is incomplete ... still being slowly edited**
+> **This page is incomplete ... still being slowly edited**
 
 In this intermediate Reagent tutorial, we answer the question: when do Components render and why?  
 
