@@ -5,7 +5,7 @@ In this intermediate Reagent tutorial, we answer the question: when do Component
 ## Being Reactive
 
 Reagent Components are "reactive" in the following way:
-  - each component has a render function 
+  - each Component has a render function 
   - a render function turns `input data` into `hiccup`  (HTML)
   - render functions are **rerun** when their `input data` changes, producing new hiccup
 
