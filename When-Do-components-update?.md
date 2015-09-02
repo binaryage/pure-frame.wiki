@@ -59,18 +59,19 @@ If the props are different, then that Component's render will be called to creat
 
 Obviously `[greet "Dad"]` component will get the same `props` and not need re-rendering.  It will render once, at the beginning, but never again, no matter how many times `greet-family` itself was rerendered. 
 
-On the other hand, `[greet (str "Bro-" (rand-int 1000))]` will almost always get a different `name` prop. If `greet-family` rerenders, then that component will pretty much always re-render too ... although about 1 time in a 1000, it won't need to. 
+On the other hand, `[greet (str "Bro-" (rand-int 1000))]` will almost always get a different `name` prop. If `greet-family` rerenders, then that component will pretty much always re-render too ... although about 1 time in a 1000 the prop this time will be the same as last time, and it won't need to be rerendered.
 
 Which means we can now answer the question posed above - how can the value of `name` change over time for a given `greet` component?  Answer: when the parent Component re-renders, and supplies a new value as the `prop`.  
 
+`props` flow from the parent. A component can't get new props unless its parent rerenders. 
+
 ## Lifecycle Functions
 
-When `props` change, the entire underlying React machinery is engaged. React Components can have lifecycle functions like `component-did-update` and these fucntions will get called, just as they would if you were dealing with a React Component. 
-
+When `props` change, the entire underlying React machinery is engaged. React Components can have lifecycle methods like `component-did-update` and these functions will get called, just as they would if you were dealing with a React Component. 
 
 ## Ratoms
 
-So let's now discuss the 2nd form of `data input` via a contrived example ...
+Let's now discuss the 2nd form of `data input` via a contrived example ...
 
 ```clj
 (def name  (reagent.ratom/atom "You"))
@@ -82,19 +83,21 @@ So let's now discuss the 2nd form of `data input` via a contrived example ...
 
 `greet-ratom` is going to return the hiccup  `[:div "Hello " "You"]`
 
-Well, initially anyway.  Because `name` contains the value "You".
+Well, initially anyway, because `name` contains the value "You".
 
 Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer (Component) has an input which is a ratom, and it will watch that ratom for changes. 
 
-So what happens if I were to `(reset! name "undead")`?  Well, Reagent would detect that change, and will rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the hiccup `[:div "Hello " "undead"]`.
+So what happens if I were to `(reset! name "undead")`?  Well, Reagent would detect that change in `name`, and it will rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the new hiccup `[:div "Hello " "undead"]`.
 
-Just so we're clear: a "data input" changes (the value in a ratom) and the renderer is rerun. 
+Just so we're clear: a "data input" changes (the value in a ratom) and the renderer is rerun to produce new hiccup.  The Component is reactive. 
 
 ## Lifecycle Functions
 
-Opps. When the rerender is triggered by a ratom changing. Lifecycle functions are not run.  So `component-did-update` doesn't happen.  
+Opps. When the rerender is rereun because an input ratom changed, Lifecycle functions are not run.  So `component-did-update` doesn't happen.  
 
 So this is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific, sidestepping the React lifecycle methods.
+
+Careful of this. It trips people up.
 
 ## Advanced
 
@@ -127,4 +130,3 @@ Whenever the data inputs "change" then it should be rerendered. Which leads us t
 
 XXX with props, the tests for "change" involve `=`
 XXX with ratoms, the tests for change involve `identical?`
-
