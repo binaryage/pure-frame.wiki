@@ -90,7 +90,7 @@ Well, initially anyway.  Because `name` contains the value "You".
 
 Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer (Component) has an input which is a ratom, and it will watch that ratom for changes. 
 
-What happens if I were to `(reset! name "undead")`?  Well, Reagent would detect that change, and will rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun.  It will then produce the hiccup `[:div "Hello " "undead"]`.
+So what happens if I were to `(reset! name "undead")`?  Well, Reagent would detect that change, and will rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the hiccup `[:div "Hello " "undead"]`.
 
 Just so we're clear: a "data input" changes (the value in a ratom) and the renderer is rerun. 
 
@@ -100,6 +100,21 @@ Opps. When the rerender is triggered by a ratom changing. Lifecycle functions ar
 
 So this is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific. 
 
+## Advanced
+
+Let's take this one step further ...
+
+```clj
+(defn greet-ratom
+   [name]           ;; a prop - a ratom 
+   [:div "Hello " @name])   ;; notice that @
+```
+
+Now we have an interesting combination.  We are passing in a ratom as a prop. 
+
+XXX  When reagent tests to see if the prop has changed, it will find it has not.  Because the ratom will always test equal to itself  (the value in the ratom doesn't come into it). 
+
+XXX BUT 
 
 ## Tests
 
