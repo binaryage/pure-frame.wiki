@@ -63,7 +63,7 @@ Which means we can now answer the question posed above - how can the value of `n
 
 `props` flow from the parent. A component can't get new props unless its parent rerenders. 
 
-## Lifecycle Functions
+### Lifecycle Functions
 
 When `props` change, the entire underlying React machinery is engaged. React Components can have lifecycle methods like `component-did-update` and these functions will get called, just as they would if you were dealing with a React Component. 
 
@@ -89,7 +89,7 @@ So what happens if I were to `(reset! name "undead")`?  Well, Reagent would dete
 
 Just so we're clear: a "data input" changes (the value in a ratom) and, then, the renderer is rerun to produce new hiccup.  The Component is reactive. 
 
-## Lifecycle Functions
+### Lifecycle Functions
 
 Opps. When the rerender is rereun because an input ratom changed, **Lifecycle functions are not run**.  So `component-did-update` doesn't happen.  
 
@@ -97,17 +97,14 @@ This is different to when `props` trigger a rerender. `prop` changes are more Re
 
 Careful of this. It trips people up.
 
-## Combinations
+## A Combination
 
-So that's the basics.  Let's now look at how these things combine .. 
-
-## Combination #1
-
-We're going to consider a case involving two child components, and a parent. 
+So that was the basics.  Let's now look at how these things combine. We're going to consider a case involving two child components, and a parent. 
 
 Child Component 1:
 ```clj
 (defn greet-number
+   "I say hello to an integer"
    [num]                             ;; an integer
    [:div (str "Hello #" num)])       ;; [:div "Hello #1"]
 ```
@@ -115,38 +112,42 @@ Child Component 1:
 Child component 2: 
 ```clj
 (defn more-button
+   "I'm a button which increments a counter when clicked"
    [counter]                             ;; a ratom
    [:div  {:class "button-class"
 	   :on-click  #(swap! counter inc)}   ;; increment the value in counter
 	   "More"])      
 ```
 
-And, finally, a Form-2 parent Component which the two child components:
+And, finally, a Form-2 parent Component which uses these two child components:
 ```clj
 (defn parent
    [] 
    (let [counter  (reagent.ratom/atom 1)]    
-     (fn  parent-renderer []
+     (fn  parent-renderer 
+        []
         [:div 
            [more-button counter]            ;; no @ on counter
            [greet-number @counter]])))      ;; notice the @. The prop is an int
 ```
 So, each time the `more-button` is clicked, `counter` will be incremented.
 
-With this setup, answer this question: what sequence of rerenders happens each time the `more-button` gets clicked? 
+With this setup, answer this question: what rerendering happens each time the `more-button` gets clicked and `counter` gets incremented? 
+
+Don't read on. Test yourself. Spend 30 seconds working it out. 
 
 Answer:
   A. `counter` gets incremented (via the `on-click` handler in `more-button`)
-  1.  Reagent will notice that this ratom `counter` (which has just changed) is an `input` to `parent-renderer` and it will rerun that renderer. 
-  2. Reagent will interpret the hiccup returned by `parent-renderer`, and it will determine that a new (integer) prop has been supplied to the `greet-number` component, and it will then rerender that component too. 
+  1. Reagent will notice that `counter` is an `input` to `parent-renderer` and it will rerun that renderer. 
+  2. Reagent will interpret the hiccup returned by `parent-renderer`, and it will determine that a new (integer) prop has been supplied in the `[greet-number @counter]` part, and it will then rerender that component too. 
 
-Wait. Can that be right? Why doesn't `more-button` rerender too?  After all, its `prop` `counter` has changed too????
+Wait. Can that be right? Why doesn't the `[more-button counter]` component rerender too?  After all, its `prop` `counter` has changed?? 
 
 No, I promise it won't rerender. But why not?
 
 Well, the truth is that `counter` itself hasn't changed. It is still the same ratom it was before. The value **in** `counter` has been incremented, but `counter` itself is still the same ratom.  So from Reagent's point of view `[more-button counter]` involves the same `prop` as "last time" and it concludes that there's no need for a rerender of that component. 
 
-If you truly understand this example, then you've officially got it. 
+If you truly understand this example, then you've gone a long way to officially getting it. 
 
 ## Efficient Re-renders
 
