@@ -109,31 +109,44 @@ Imagine a child Component:
 ```clj
 (defn greet-number
    [num]                             ;; an integer
-   [:div (str "Hello #" num)])       ;; "Hello #1"
+   [:div (str "Hello #" num)])       ;; [:div "Hello #1"]
 ```
 
-And a parent Component:
+And a second child component: 
 ```clj
-(defn greet-number-parent
+(defn more-button
+   [counter]                             ;; a ratom
+   [:div  {:class "button-class"
+	   :on-click  #(swap! counter inc)}
+	   "More"])      
+```
+
+And a parent Component which uses these two components:
+```clj
+(defn parent
    [] 
    (let [counter  (reagent.ratom/atom 1)]    
-     (fn  greet-number-parent-renderer []
+     (fn  parent-renderer []
         [:div 
-           [:div  {:class "button-class"
-	           :on-click  #(swap! counter inc)}
-	           "More"]
-
+           [more-button counter]            ;; no @ on counter
            [greet-number @counter]])))      ;; notice the @. The prop is an int
 ```
-So, each time the button is clicked, `counter` will be incremented.
+So, each time the `more-button` is clicked, `counter` will be incremented.
 
-What sequence of events happen when the button gets clicked? 
+What sequence of rerenders will happen when the `more-button` gets clicked?  Try to work it out?
 
-**First**, `counter` gets incremented (via the `on-click` handler)
-**Second**, Reagent will notice that this ratom `counter` (which has just changed) is an `input` to `greet-number-parent-renderer` and it will rerun that renderer. 
-**Third**, Reagent will interpret the returned hiccup, and it will see that a new (integer) prop has been supplied to the `greet-number` component, and it will then rerender that child component too. 
+Answer:
+  1. `counter` gets incremented (via the `on-click` handler)
+  2.  Reagent will notice that this ratom `counter` (which has just changed) is an `input` to `parent-renderer` and it will rerun that renderer. 
+  3. Reagent will interpret the hiccup returned by `parent-renderer`, and it will determine that a new (integer) prop has been supplied to the `greet-number` component, and it will then rerender that component too. 
 
-So two components are rerendered when the button gets clicked. One because it depends on an updated ratom, and one because its prop has changed. 
+Wait.  Why doesn't `more-button` rerender?  After all, its `prop` `counter` has changed????
+
+I promise it won't rerender. But why not?  
+
+Well, the truth is that `counter` itself hasn't changed. It is still the same atom as before.  The value **in** `counter` has been incremented, but `counter` is still the same atom.  So from Reagent's point of view `[more-button counter]` involves the same `prop` as "last time". No need for a rerender.
+
+
 
 
 ## Combination #2
