@@ -8,7 +8,7 @@ Reagent Components are "reactive" in the following way:
   - render functions are **rerun** when their `input data` changes, producing new hiccup
   - that new hiccup is "interpreted" by Reagent and ultimately results in new HTML
 
-It is this whole **re-running** the renderer function is what makes the Component reactive. It "reacts" to changes in its "inputs", producing a new output.
+It is this whole **re-running** the renderer function thing that makes a Component reactive. It "reacts" to changes in its "inputs", producing a new output.
 
 ### Reactive To What?
 
@@ -18,11 +18,11 @@ There's are two kinds of `input data`:
   - `props`
   - `ratoms`  
 
-As we'll soon see, these two kinds of input are not quite equal. There are subtle differences.
+As we'll soon see, these two kinds of input are not quite equal. There are subtle differences in the way they trigger.
 
 ## 1. Props
 
-Let's explore the first of these `inputs` called `props`. 
+The first of these `inputs` is called `props`. 
 
 Consider this Component:
 ```clj
@@ -31,50 +31,47 @@ Consider this Component:
   [:div "Hello " name])
 ```
 
-React calls `name` a `prop` (short for property). In the case above, it is a string value.  In our clojurescript/Reagent world, it takes the form of a parameter to the renderer. 
+`name` is a `prop` (short for property).  It is a string value.  In our clojurescript/Reagent world, it takes the form of a parameter to the Component renderer, `greet`. 
 
 Each time the value of `name` changes over time, `greet` will rerender. Wait, what? How exactly can the value of `name` change over time - isn't it just a parameter? Don't parameters only ever get one value, when the function is called?
 
-Well ... remember that `greet` is going to be `promoted` to be the render function of a Component. As a Component renderer, it will get called at least once, but perhaps many, many times. 
+Well, you'll remember from previous tutorials that `greet` is going to be "promoted" to be the render function of a Component. As a Component renderer, it will get called at least once, but probably many, many times. So there will be the opportunity for `name` to have many values over time.  
 
-To understand, imagine we had a parent Component, which uses `greet`:
+To understand further, imagine we had a parent Component, which uses `greet`:
 ```clj
 (defn greet-family
   [] 
   [:div 
     [greet "Dad"]
-    [greet (str "Bro-" (rand-int 1000))]])
+    [greet (str "Bro-" (rand-int 10))]])
 ```
 
 When Reagent interprets the hiccup returned by `greet-family`, it will create 3 further components:  
 
   - a `:div` component, with two children.  
   - the 1st child will always be given the `name` "Dad". Always the same prop. 
-  - the 2nd child will likely have a different value for `name` each time that `greet-family` renders. Perhaps "Bro-43" one time and "Bro-478" the next. Only 1 time in a 1000 will it be the same as last time. 
+  - the 2nd child will likely have a different value for `name` each time that `greet-family` renders. Perhaps "Bro-1" one time and "Bro-5" the next. Only 1 time in a 10 will it be the same as last time. 
 
-Each time Reagent is interpreting the hiccup output of a `greet-family` Component,  it will check to see if the 3 rerendered Components themselves need rerendering.  The test Reagent uses is a simple one: for each Component, have the `props` supplied changed since the last time they were rendered? 
+After a renderer runs and produces hiccup, Reagent interprets it. When it processes the output of `greet-family`,  it will check to see if these 3 rerendered Components themselves need rerendering.  The test Reagent uses is a simple one: for each Component, have the `props` supplied "changed" since the last time they were rendered? 
 
 If the `props` are different, then that Component's render will be called to create new hiccup.  But if the `props` to that Component are the same as last time, then no need to rerender it. 
 
-Obviously the `[greet "Dad"]` component will get the same `props` every time and not need re-rendering.  It will render once, at the beginning, but never again, no matter how many times its parent `greet-family` is rerendered. 
+Obviously, the `[greet "Dad"]` component is rendered by `greet-family` the same way each time, and will get the same `props` every time and, so, it will not need re-rendering.  It will render once, at the beginning, but never again, no matter how many times its parent `greet-family` is rerendered. 
 
-On the other hand, `[greet (str "Bro-" (rand-int 1000))]` will almost always get a different `name` prop. If `greet-family` rerenders, then that child component will pretty much always re-render too ... although about 1 time in a 1000 the prop this time will be the same as last time, and it won't need to be rerendered.
+On the other hand, `[greet (str "Bro-" (rand-int 10))]` will often get a different `name` prop. If `greet-family` rerenders, then that child component will often re-render too ... although about 1 time in 10 the prop this time will be the same as last time, and Reagent will determine that it doesn't need to be rerendered.
 
 Which means we can now answer the question posed above - how can the value of `name` change over time for a given `greet` component?  Answer: when the parent Component re-renders, and supplies a new value as the `prop`.  
 
-`props` flow from the parent. **A Component can't get new props unless its parent rerenders.** 
+`props` flow from the parent. **A Component can't get new `props` unless its parent rerenders.** 
 
-### Lifecycle Functions
-
-When `props` change, the entire underlying React machinery is engaged. React Components can have lifecycle methods like `component-did-update` and these functions will get called, just as they would if you were dealing with a React Component. 
 
 ## 2. Ratoms
 
-Let's now discuss the 2nd form of `data input` to a Component's renderer.  
+Let's now discuss the 2nd form of `input data` to a Component.  
 
-This example is all a bit contrived, but bear with me ...
+This example is all a bit contrived ...
 ```clj
-(def name  (reagent.ratom/atom "Bear"))
+(def name  (reagent.ratom/atom "Bear"))    ;; Bear with me on this one
 
 (defn greet-ratom
   []           ;; <--- no props     
@@ -83,21 +80,13 @@ This example is all a bit contrived, but bear with me ...
 
 `greet-ratom` is going to return the hiccup  `[:div "Hello " "Bear"]`
 
-Well, initially anyway, because initially `name` contains the value "Bear".
+Well, initially anyway, because initially `name` contains the string value "Bear".
 
-Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer (Component) has a ratom input. and it will watch that ratom for changes. 
+Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer has a ratom input, and it will watch that ratom for changes. 
 
-So what happens if I were to `(reset! name "Grills")`?  Well, Reagent would detect that change in `name`, and it would rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the new hiccup `[:div "Hello " "Grills"]`.
+If I were to `(reset! name "Grills")`, Reagent would detect the change in `name`, and it would rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the new hiccup `[:div "Hello " "Grills"]`.
 
 Just so we're clear: a "data input" changes (the value in a ratom) and, then, the renderer is rerun to produce new hiccup.  The Component is reactive WRT to the ratoms it derefs.
-
-### Lifecycle Functions
-
-Opps. When the rerender is rereun because an input ratom changed, **Lifecycle functions are not run**.  So, for example, `component-did-update` doesn't happen.  
-
-This is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific and sidestep the React lifecycle methods.
-
-Careful of this. It trips people up.
 
 ## A Combination
 
@@ -114,10 +103,10 @@ Child Component 1:
 Child component 2: 
 ```clj
 (defn more-button
-  "I'm a button which increments a counter when clicked"
+  "I'm a button labelled 'More' which increments a counter when clicked"
   [counter]                             ;; a ratom
   [:div  {:class "button-class"
- 	     :on-click  #(swap! counter inc)}   ;; increment the value in counter
+ 	     :on-click  #(swap! counter inc)}   ;; increment the int value in counter
 	     "More"])      
 ```
 
@@ -125,7 +114,7 @@ And, finally, a Form-2 parent Component which uses these two child components:
 ```clj
 (defn parent
   [] 
-  (let [counter  (reagent.ratom/atom 1)]    
+  (let [counter  (reagent.ratom/atom 1)]    ;; the render closes over this state
     (fn  parent-renderer 
       []
       [:div 
@@ -136,7 +125,7 @@ So, each time the `more-button` is clicked, `counter` will be incremented.
 
 With this setup, answer this question: what rerendering happens each time the `more-button` gets clicked and `counter` gets incremented? 
 
-Don't read on. Test yourself. Spend 30 seconds working it out. 
+Don't read on. Test yourself. Spend 30 seconds working it out.
 
 Answer:
   A. `counter` gets incremented (via the `on-click` handler in `more-button`)
@@ -145,9 +134,11 @@ Answer:
 
 Wait. Can that be right? Why doesn't the `[more-button counter]` component rerender too?  After all, its `prop` `counter` has changed?? 
 
-No, I promise it won't rerender. But why not?
+No, I promise it won't rerender. But why not?  Its a bit subtle.
 
-Well, the truth is that `counter` itself hasn't changed. It is still the same ratom it was before. The value **in** `counter` has been incremented, but `counter` itself is still the same ratom.  So from Reagent's point of view `[more-button counter]` involves the same `prop` as "last time" and it concludes that there's no need for a rerender of that component. 
+You see, `counter` itself hasn't changed. It is still the same ratom it was before. The value **in** `counter` has been incremented, but `counter` itself is still the same ratom.  So from Reagent's point of view `[more-button counter]` involves the same `prop` as "last time" and it concludes that there's no need for a rerender of that component. 
+
+Had `more-button` dereferenced the `counter` ratom THEN the change in `counter` should have triggered a rerender of `more-button`.  But if you look at `more-button` you'll see no `@counter`. There is no dereference.
 
 If you truly understand this example, then you've gone a long way to officially getting it. 
 
@@ -161,9 +152,20 @@ By unnecessary rendering, I mean rerenders which result in unchanged HTML. That'
 
 Whenever the data inputs "change" then it should be rerendered. Which leads us to what "change" means ...
 
+### Lifecycle Functions
+
+When `props` change, the entire underlying React machinery is engaged. React Components can have lifecycle methods like `component-did-update` and these functions will get called, just as they would if you were dealing with a React Component. 
+
+### Lifecycle Functions
+
+Opps. When the rerender is rereun because an input ratom changed, **Lifecycle functions are not run**.  So, for example, `component-did-update` doesn't happen.  
+
+This is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific and sidestep the React lifecycle methods.
+
+Careful of this. It trips people up.
+
 ## Change Tests
 
 XXX Explain:
   - with props, the tests for "change" involves `=`
   - with ratoms, the tests for change involve `identical?`
-
