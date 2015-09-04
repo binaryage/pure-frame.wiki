@@ -89,27 +89,79 @@ Data is flowing into the render function via this `name` ratom.  Reagent will de
 
 So what happens if I were to `(reset! name "undead")`?  Well, Reagent would detect that change in `name`, and it will rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the new hiccup `[:div "Hello " "undead"]`.
 
-Just so we're clear: a "data input" changes (the value in a ratom) and the renderer is rerun to produce new hiccup.  The Component is reactive. 
+Just so we're clear: a "data input" changes (the value in a ratom) and, then, the renderer is rerun to produce new hiccup.  The Component is reactive. 
 
 ## Lifecycle Functions
 
-Opps. When the rerender is rereun because an input ratom changed, Lifecycle functions are not run.  So `component-did-update` doesn't happen.  
+Opps. When the rerender is rereun because an input ratom changed, **Lifecycle functions are not run**.  So `component-did-update` doesn't happen.  
 
-So this is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific, sidestepping the React lifecycle methods.
+This is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific, and sidestep the React lifecycle methods.
 
 Careful of this. It trips people up.
 
-## Advanced
+## Combinations
 
-Let's take things one step further ...
+So that's the basics.  Let's now look at how these things combine .. 
+
+## Combination #1
+
+Imagine a child Component:
+```clj
+(defn greet-number
+   [num]                             ;; an integer
+   [:div (str "Hello #" num)])       ;; "Hello #1"
+```
+
+And a parent Component:
+```clj
+(defn greet-number-parent
+   [] 
+   (let [counter  (reagent.ratom/atom 1)]    
+     (fn  greet-number-parent-renderer []
+        [:div 
+           [:div  {:class "button-class"
+	           :on-click  #(swap! counter inc)}
+	           "More"]
+
+           [greet-number @counter]])))      ;; notice the @. The prop is an int
+```
+So, each time the button is clicked, `counter` will be incremented.
+
+What sequence of events happen when the button gets clicked? 
+
+**First**, `counter` gets incremented (via the `on-click` handler)
+**Second**, Reagent will notice that this ratom `counter` (which has just changed) is an `input` to `greet-number-parent-renderer` and it will rerun that renderer. 
+**Third**, Reagent will interpret the returned hiccup, and it will see that a new (integer) prop has been supplied to the `greet-number` component, and it will then rerender that child component too. 
+
+So two components are rerendered when the button gets clicked. One because it depends on an updated ratom, and one because its prop has changed. 
+
+
+## Combination #2
+
+Let's take matters one step further ...
 
 ```clj
 (defn greet-ratom
-   [name]           ;; a prop - a ratom 
-   [:div "Hello " @name])   ;; notice that @
+   [num]           ;; a prop - a ratom containing an integer
+   [:div "Hello #" @num])   ;; notice that @
 ```
 
-Now we have an interesting combination.  We are passing in a ratom as a prop. 
+Now we have an interesting combination: a ratom is supplied as a prop. 
+
+Here's an example parent component:
+```clj
+(defn greet-ratom-parent
+   [] 
+   (let [counter  (reagent.ratom/atom 1)]    
+     (fn []
+        [:div 
+           [:div  {:class "button-class"
+	               :on-click  #(swap! n inc)}
+	               "More"]
+           ;; each time the button above is clicked 'n' in incremented
+           [:div "Hello " counter]])))      ;; note:  no @
+```
+
 
 XXX  When reagent tests to see if the prop has changed, it will find it has not.  Because the ratom will always test equal to itself  (the value in the ratom doesn't come into it). 
 
