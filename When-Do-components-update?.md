@@ -37,7 +37,7 @@ Each time the value of `name` changes over time, `greet` will rerender. Wait, wh
 Well ... remember that `greet` is going to be `promoted` to be the render function of a Component. As a Component renderer, it will get called at least once, but perhaps many, many times. 
 
 To understand, imagine we had a parent Component, which uses `greet`:
-```
+```clj
 (defn greet-family
    [] 
    [:div 
