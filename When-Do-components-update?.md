@@ -103,23 +103,25 @@ So that's the basics.  Let's now look at how these things combine ..
 
 ## Combination #1
 
-Imagine a child Component:
+We're going to consider a case involving two child components, and a parent. 
+
+Child Component 1:
 ```clj
 (defn greet-number
    [num]                             ;; an integer
    [:div (str "Hello #" num)])       ;; [:div "Hello #1"]
 ```
 
-And a second child component: 
+Child component 2: 
 ```clj
 (defn more-button
    [counter]                             ;; a ratom
    [:div  {:class "button-class"
-	   :on-click  #(swap! counter inc)}
+	   :on-click  #(swap! counter inc)}   ;; increment the value in counter
 	   "More"])      
 ```
 
-And a parent Component which uses these two components:
+And, finally, a Form-2 parent Component which the two child components:
 ```clj
 (defn parent
    [] 
@@ -131,54 +133,20 @@ And a parent Component which uses these two components:
 ```
 So, each time the `more-button` is clicked, `counter` will be incremented.
 
-What sequence of rerenders will happen when the `more-button` gets clicked?  Try to work it out?
+With this setup, answer this question: what sequence of rerenders happens each time the `more-button` gets clicked? 
 
 Answer:
-  1. `counter` gets incremented (via the `on-click` handler)
-  2.  Reagent will notice that this ratom `counter` (which has just changed) is an `input` to `parent-renderer` and it will rerun that renderer. 
-  3. Reagent will interpret the hiccup returned by `parent-renderer`, and it will determine that a new (integer) prop has been supplied to the `greet-number` component, and it will then rerender that component too. 
+  A. `counter` gets incremented (via the `on-click` handler in `more-button`)
+  1.  Reagent will notice that this ratom `counter` (which has just changed) is an `input` to `parent-renderer` and it will rerun that renderer. 
+  2. Reagent will interpret the hiccup returned by `parent-renderer`, and it will determine that a new (integer) prop has been supplied to the `greet-number` component, and it will then rerender that component too. 
 
-Wait.  Why doesn't `more-button` rerender?  After all, its `prop` `counter` has changed????
+Wait. Can that be right? Why doesn't `more-button` rerender too?  After all, its `prop` `counter` has changed too????
 
-I promise it won't rerender. But why not?  
+No, I promise it won't rerender. But why not?
 
-Well, the truth is that `counter` itself hasn't changed. It is still the same atom as before.  The value **in** `counter` has been incremented, but `counter` is still the same atom.  So from Reagent's point of view `[more-button counter]` involves the same `prop` as "last time". No need for a rerender.
+Well, the truth is that `counter` itself hasn't changed. It is still the same ratom it was before. The value **in** `counter` has been incremented, but `counter` itself is still the same ratom.  So from Reagent's point of view `[more-button counter]` involves the same `prop` as "last time" and it concludes that there's no need for a rerender of that component. 
 
-
-
-> **Do not read beyond this point ... the page is still being edited**
-
-## Combination #2
-
-Let's take matters one step further ...
-
-```clj
-(defn greet-ratom
-   [num]           ;; a prop - a ratom containing an integer
-   [:div "Hello #" @num])   ;; notice that @
-```
-
-Now we have an interesting combination: a ratom is supplied as a prop. 
-
-Here's an example parent component:
-```clj
-(defn greet-ratom-parent
-   [] 
-   (let [counter  (reagent.ratom/atom 1)]    
-     (fn []
-        [:div 
-           [:div  {:class "button-class"
-	               :on-click  #(swap! n inc)}
-	               "More"]
-           ;; each time the button above is clicked 'n' in incremented
-           [:div "Hello " counter]])))      ;; note:  no @
-```
-
-
-XXX  When reagent tests to see if the prop has changed, it will find it has not.  Because the ratom will always test equal to itself  (the value in the ratom doesn't come into it). 
-
-XXX BUT 
-
+If you truly understand this example, then you've officially got it. 
 
 ## Efficient Re-renders
 
