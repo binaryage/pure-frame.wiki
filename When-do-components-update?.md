@@ -9,7 +9,7 @@ Reagent Components are "reactive" in the following way:
 
 It is this whole **re-running** thing which makes the Component reactive. It "reacts" to changes in its inputs, producing a new output. 
 
-## Reactive To What?
+### Reactive To What?
 
 So, what are these `inputs`?  What things, when changed, can trigger the rerun of a Component's renderer? 
 
