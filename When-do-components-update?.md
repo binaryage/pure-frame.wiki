@@ -162,5 +162,7 @@ Whenever the data inputs "change" then it should be rerendered. Which leads us t
 
 ## Change Tests
 
-XXX with props, the tests for "change" involves `=`
-XXX with ratoms, the tests for change involve `identical?`
+XXX Explain:
+  - with props, the tests for "change" involves `=`
+  - with ratoms, the tests for change involve `identical?`
+
