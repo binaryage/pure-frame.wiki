@@ -12,7 +12,7 @@ It is this whole **re-running** the renderer function thing that makes a Compone
 
 ### Reactive To What?
 
-So, what are these `inputs`?  What things, when changed, trigger a rerun of a Component's renderer?
+So, what are these `inputs`?  What things, when they change value, trigger a rerun of a Component's renderer?
 
 There's two kinds of `input data`: 
   - `props`
