@@ -51,11 +51,11 @@ When Reagent interprets the hiccup returned by `greet-family`, it will create 3 
   - the 1st child will always be given the `name` "Dad". Always the same prop. 
   - the 2nd child will likely have a different value for `name` each time that `greet-family` renders. Perhaps "Bro-43" one time and "Bro-478" the next. Only 1 time in a 1000 will it be the same as last time. 
 
-Each time Reagent is interpreting the hiccup output of a `greet-family` Component,  it will check to see if the 3 rerendered Components themselves need rerendering.  The test reagent uses is a simple one: in each case, have the `props` supplied changed? 
+Each time Reagent is interpreting the hiccup output of a `greet-family` Component,  it will check to see if the 3 rerendered Components themselves need rerendering.  The test Reagent uses is a simple one: for each Component, have the `props` supplied changed since the last time they were rendered? 
 
-If the `props` are different then that Component's render will be called to create new hiccup.  But if the `props` to that Component are the same, then no need to rerender it. 
+If the `props` are different, then that Component's render will be called to create new hiccup.  But if the `props` to that Component are the same as last time, then no need to rerender it. 
 
-Obviously the `[greet "Dad"]` component will get the same `props` and not need re-rendering.  It will render once, at the beginning, but never again, no matter how many times its parent `greet-family` is rerendered. 
+Obviously the `[greet "Dad"]` component will get the same `props` every time and not need re-rendering.  It will render once, at the beginning, but never again, no matter how many times its parent `greet-family` is rerendered. 
 
 On the other hand, `[greet (str "Bro-" (rand-int 1000))]` will almost always get a different `name` prop. If `greet-family` rerenders, then that child component will pretty much always re-render too ... although about 1 time in a 1000 the prop this time will be the same as last time, and it won't need to be rerendered.
 
@@ -71,23 +71,24 @@ When `props` change, the entire underlying React machinery is engaged. React Com
 
 Let's now discuss the 2nd form of `data input` to a Component's renderer.  
 
+This example is all a bit contrived, but bear with me ...
 ```clj
-(def name  (reagent.ratom/atom "You"))
+(def name  (reagent.ratom/atom "Bear"))
 
 (defn greet-ratom
    []           ;; <--- no props     
    [:div "Hello " @name])   ;; notice that @
 ```
 
-`greet-ratom` is going to return the hiccup  `[:div "Hello " "You"]`
+`greet-ratom` is going to return the hiccup  `[:div "Hello " "Bear"]`
 
-Well, initially anyway, because initially `name` contains the value "You".
+Well, initially anyway, because initially `name` contains the value "Bear".
 
-Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer (Component) has an input which is a ratom, and it will watch that ratom for changes. 
+Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer (Component) has a ratom input. and it will watch that ratom for changes. 
 
-So what happens if I were to `(reset! name "undead")`?  Well, Reagent would detect that change in `name`, and it would rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the new hiccup `[:div "Hello " "undead"]`.
+So what happens if I were to `(reset! name "Grills")`?  Well, Reagent would detect that change in `name`, and it would rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the new hiccup `[:div "Hello " "Grills"]`.
 
-Just so we're clear: a "data input" changes (the value in a ratom) and, then, the renderer is rerun to produce new hiccup.  The Component is reactive WRT to derefed ratoms.
+Just so we're clear: a "data input" changes (the value in a ratom) and, then, the renderer is rerun to produce new hiccup.  The Component is reactive WRT to the ratoms it derefs.
 
 ### Lifecycle Functions
 
@@ -138,7 +139,7 @@ Don't read on. Test yourself. Spend 30 seconds working it out.
 
 Answer:
   A. `counter` gets incremented (via the `on-click` handler in `more-button`)
-  1. Reagent will notice that `counter` is an `input` to `parent-renderer` and it will rerun that renderer. 
+  1. Reagent will notice that `counter` is an `input ratom` to `parent-renderer` and it will rerun that renderer. 
   2. Reagent will interpret the hiccup returned by `parent-renderer`, and it will determine that a new (integer) prop has been supplied in the `[greet-number @counter]` part, and it will then rerender that component too. 
 
 Wait. Can that be right? Why doesn't the `[more-button counter]` component rerender too?  After all, its `prop` `counter` has changed?? 
@@ -161,5 +162,5 @@ Whenever the data inputs "change" then it should be rerendered. Which leads us t
 
 ## Change Tests
 
-XXX with props, the tests for "change" involve `=`
+XXX with props, the tests for "change" involves `=`
 XXX with ratoms, the tests for change involve `identical?`
