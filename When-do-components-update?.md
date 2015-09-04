@@ -1,19 +1,20 @@
 In this intermediate Reagent tutorial, we answer the question: when do Components render and why?  
 
-## Being Reactive
+## Components Are Reactive
 
 Reagent Components are "reactive" in the following way:
   - each Component has a render function 
-  - a render function turns `input data` into `hiccup`  (HTML)
+  - this render function turns `input data` into `hiccup`  (HTML)
   - render functions are **rerun** when their `input data` changes, producing new hiccup
+  - that new hiccup is "interpreted" by Reagent and ultimately results in new HTML
 
-It is this whole **re-running** thing which makes the Component reactive. It "reacts" to changes in its inputs, producing a new output. 
+It is this whole **re-running** the renderer function is what makes the Component reactive. It "reacts" to changes in its "inputs", producing a new output.
 
 ### Reactive To What?
 
-So, what are these `inputs`?  What things, when changed, can trigger the rerun of a Component's renderer? 
+So, what are these `inputs`?  What things, when changed, trigger a rerun of a Component's renderer?
 
-Well, it turns out there are two kinds of `input data`: 
+There's are two kinds of `input data`: 
   - `props`
   - `ratoms`  
 
