@@ -19,7 +19,7 @@ Well, it turns out there are two kinds of `input data`:
 
 As we'll soon see, these two kinds of input are not quite equal. There are subtle differences.
 
-## Props
+## 1. Props
 
 Let's explore the first of these `inputs`. 
 
@@ -67,7 +67,7 @@ Which means we can now answer the question posed above - how can the value of `n
 
 When `props` change, the entire underlying React machinery is engaged. React Components can have lifecycle methods like `component-did-update` and these functions will get called, just as they would if you were dealing with a React Component. 
 
-## Ratoms
+## 2. Ratoms
 
 Let's now discuss the 2nd form of `data input` via a contrived example ...
 
