@@ -1,5 +1,3 @@
-> **This page is incomplete ... still being slowly edited**
-
 In this intermediate Reagent tutorial, we answer the question: when do Components render and why?  
 
 ## Being Reactive
@@ -148,6 +146,7 @@ Well, the truth is that `counter` itself hasn't changed. It is still the same at
 
 
 
+> **Do not read beyond this point ... the page is still being edited**
 
 ## Combination #2
 
