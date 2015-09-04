@@ -11,7 +11,7 @@ It is this whole **re-running** thing which makes the Component reactive. It "re
 
 ## The Two Inputs
 
-So, what are these `inputs`?  What are the things which, when they change, cause the renderer to be rerun?
+So, what are these `inputs`?  What are the things which, when changed, cause the renderer to be rerun?
 
 Well, it turns out there are two kinds of `input data`: 
   - `props`
