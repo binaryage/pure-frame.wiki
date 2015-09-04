@@ -116,20 +116,20 @@ Child component 2:
    "I'm a button which increments a counter when clicked"
    [counter]                             ;; a ratom
    [:div  {:class "button-class"
-	   :on-click  #(swap! counter inc)}   ;; increment the value in counter
-	   "More"])      
+	     :on-click  #(swap! counter inc)}   ;; increment the value in counter
+	     "More"])      
 ```
 
 And, finally, a Form-2 parent Component which uses these two child components:
 ```clj
 (defn parent
-   [] 
-   (let [counter  (reagent.ratom/atom 1)]    
-     (fn  parent-renderer 
-        []
-        [:div 
-           [more-button counter]            ;; no @ on counter
-           [greet-number @counter]])))      ;; notice the @. The prop is an int
+  [] 
+  (let [counter  (reagent.ratom/atom 1)]    
+    (fn  parent-renderer 
+      []
+      [:div 
+        [more-button counter]            ;; no @ on counter
+        [greet-number @counter]])))      ;; notice the @. The prop is an int
 ```
 So, each time the `more-button` is clicked, `counter` will be incremented.
 
