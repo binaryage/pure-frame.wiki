@@ -31,7 +31,7 @@ Consider this Component:
   [:div "Hello " name])
 ```
 
-`name` is a `prop` (short for property).  It is a string value.  In our clojurescript/Reagent world, it takes the form of a parameter to the Component renderer, `greet`. 
+`name` is a `prop` (short for property).  In the example given, it is a string value.  In our clojurescript/Reagent world, it takes the form of a parameter to the Component renderer, `greet`. 
 
 Each time the value of `name` changes over time, `greet` will rerender. Wait, what? How exactly can the value of `name` change over time - isn't it just a parameter? Don't parameters only ever get one value, when the function is called?
 
