@@ -21,7 +21,7 @@ As we'll soon see, these two kinds of input are not quite equal. There are subtl
 
 ## 1. Props
 
-Let's explore the first of these `inputs`. 
+Let's explore the first of these `inputs` called `props`. 
 
 Consider this Component:
 ```clj
