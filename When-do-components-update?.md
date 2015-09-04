@@ -14,7 +14,7 @@ It is this whole **re-running** the renderer function thing that makes a Compone
 
 So, what are these `inputs`?  What things, when changed, trigger a rerun of a Component's renderer?
 
-There's are two kinds of `input data`: 
+There's two kinds of `input data`: 
   - `props`
   - `ratoms`  
 
@@ -142,30 +142,49 @@ Had `more-button` dereferenced the `counter` ratom THEN the change in `counter` 
 
 If you truly understand this example, then you've gone a long way to officially getting it. 
 
-## Efficient Re-renders
+## Different 
+
+Although they are both ways to trigger a reaction, these two inputs have different properties: 
+  1. the definition of "changed" applied
+  2. treatment of lifecycle functions
+
+## Changed?
+
+Through this page, I've been saying a renderer will be re-run when an input value "changes".  
+
+But I've been carefully avoiding any definition of "changed".  You see there's at least two: `=` and `identical?`
+
+```
+(def x1  {:a 42  :b 45})
+(def x2  {:a 42  :b 45})
+
+(= x1 x2)
+;; =>  true
+
+(identical? x1 x2)
+;; => false
+```
+
+For `props`,  `=` is used to determine if the old values have changed from the new. 
+
+For ratoms, `identical?` is used (on the value in the ratom) to determine if the old value has changed from the new. 
+
+Note: what's interesting is that `=` actually uses `identical?` [when it can](https://github.com/clojure/clojurescript/blob/1b7390450243693d0b24e8d3ad085c6da4eef204/src/main/cljs/cljs/core.cljs#L1108-L1124).
+
+It is only when values "change", that a re-run is triggered. 
+
+### Efficient Re-renders
 
 Its only via rerenders that a UI will change.  So re-rendering is pretty essential.  
 
-On the other hand, unnecessary re-rendering should be avoided.  In the worst case, it could lead to performance problems.  
+On the other hand, unnecessary re-rendering should be avoided.  In the worst case, it could lead to performance problems.  By unnecessary rendering, I mean rerenders which result in unchanged HTML. That's a whole lot of work for no reason.
 
-By unnecessary rendering, I mean rerenders which result in unchanged HTML. That's a whole lot of work for no reason.
-
-Whenever the data inputs "change" then it should be rerendered. Which leads us to what "change" means ...
+So this notion of "changed" is pretty important.  It controls if we are doing unnecessary, performance-sapping work. 
 
 ### Lifecycle Functions
 
 When `props` change, the entire underlying React machinery is engaged. React Components can have lifecycle methods like `component-did-update` and these functions will get called, just as they would if you were dealing with a React Component. 
 
-### Lifecycle Functions
-
-Opps. When the rerender is rereun because an input ratom changed, **Lifecycle functions are not run**.  So, for example, `component-did-update` doesn't happen.  
-
-This is different to when `props` trigger a rerender. `prop` changes are more React-like. ratom based changes are more Reagent specific and sidestep the React lifecycle methods.
+But ... when the rerender is rereun because an input ratom changed, **Lifecycle functions are not run**.  So, for example, `component-did-update` will not be called on the Component. 
 
 Careful of this. It trips people up.
-
-## Change Tests
-
-XXX Explain:
-  - with props, the tests for "change" involves `=`
-  - with ratoms, the tests for change involve `identical?`
