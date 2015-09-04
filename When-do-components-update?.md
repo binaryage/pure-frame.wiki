@@ -26,8 +26,8 @@ Let's explore the first of these `inputs` called `props`.
 Consider this Component:
 ```clj
 (defn greet
-   [name]          ;; name is a string            
-   [:div "Hello " name])
+  [name]          ;; name is a string            
+  [:div "Hello " name])
 ```
 
 React calls `name` a `prop` (short for property). In the case above, it is a string value.  In our clojurescript/Reagent world, it takes the form of a parameter to the renderer. 
@@ -39,10 +39,10 @@ Well ... remember that `greet` is going to be `promoted` to be the render functi
 To understand, imagine we had a parent Component, which uses `greet`:
 ```clj
 (defn greet-family
-   [] 
-   [:div 
-      [greet "Dad"]
-      [greet (str "Bro-" (rand-int 1000))]])
+  [] 
+  [:div 
+    [greet "Dad"]
+    [greet (str "Bro-" (rand-int 1000))]])
 ```
 
 When Reagent interprets the hiccup returned by `greet-family`, it will create 3 further components:  
@@ -76,8 +76,8 @@ This example is all a bit contrived, but bear with me ...
 (def name  (reagent.ratom/atom "Bear"))
 
 (defn greet-ratom
-   []           ;; <--- no props     
-   [:div "Hello " @name])   ;; notice that @
+  []           ;; <--- no props     
+  [:div "Hello " @name])   ;; notice that @
 ```
 
 `greet-ratom` is going to return the hiccup  `[:div "Hello " "Bear"]`
@@ -105,18 +105,18 @@ So that was the basics.  Let's now look at how these things combine. We're going
 Child Component 1:
 ```clj
 (defn greet-number
-   "I say hello to an integer"
-   [num]                             ;; an integer
-   [:div (str "Hello #" num)])       ;; [:div "Hello #1"]
+  "I say hello to an integer"
+  [num]                             ;; an integer
+  [:div (str "Hello #" num)])       ;; [:div "Hello #1"]
 ```
 
 Child component 2: 
 ```clj
 (defn more-button
-   "I'm a button which increments a counter when clicked"
-   [counter]                             ;; a ratom
-   [:div  {:class "button-class"
-	     :on-click  #(swap! counter inc)}   ;; increment the value in counter
+  "I'm a button which increments a counter when clicked"
+  [counter]                             ;; a ratom
+  [:div  {:class "button-class"
+ 	     :on-click  #(swap! counter inc)}   ;; increment the value in counter
 	     "More"])      
 ```
 
