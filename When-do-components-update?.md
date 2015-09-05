@@ -135,7 +135,7 @@ Answer:
   1. Reagent will notice that `counter` has changed and that is an `input ratom` to `parent-renderer`, and it will rerun that renderer. 
   2. Reagent will interpret the hiccup returned by `parent-renderer`, and it will determine that a new (integer) prop has been supplied in the `[greet-number @counter]` Component, and it will then rerender that component too. 
 
-Wait. Can that be right? Why doesn't the `[more-button counter]` component rerender too?  After all, its `prop` `counter` has changed?? 
+Wait. Is that it?  Why doesn't the `[more-button counter]` component rerender too?  After all, its `prop` `counter` has changed???
 
 No, I promise it won't rerender. But why not?  The answer is a bit subtle.
 
