@@ -162,19 +162,19 @@ You see, there's at least two definitions: `=` and `identical?`
 (def x2  {:a 42  :b 45})    ;; at time 2, x has this value
 
 (= x1 x2)                   ;; is x the same, or has it changed? 
-;; =>  true
+;; =>  true                 ;; answer: no change
 
 (identical? x1 x2)          ;; is x the same, or has it changed?
-;; => false
+;; => false                 ;; answer: different
 ```
 
-So we can see different answers to the question "has x changed?".
+So we can see different answers to the question "has x changed?" for the same values, depending on the fucntion we use.
 
 For `props`,  `=` is used to determine if a new value have changed WRT an old value. 
 
-For ratoms, `identical?` is used (on the value in the ratom) to determine if a new value has changed WRT an old value. 
+For ratoms, `identical?` is used (on the value inside the ratom) to determine if a new value has changed WRT an old value. 
 
-So, it is only when values are deemed to have "changed", that a re-run is triggered, but there is two definitions of changed. 
+So, it is only when values are deemed to have "changed", that a re-run is triggered, but the inputs use different definitions of "changed".  This can be confusing. 
 
 The `identical?` version is very fast. It is just a single reference check.
 
