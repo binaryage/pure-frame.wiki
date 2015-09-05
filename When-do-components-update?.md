@@ -172,7 +172,7 @@ For ratoms, `identical?` is used (on the value in the ratom) to determine if the
 
 So, it is only when values are deemed to have "changed", that a re-run is triggered, but there is two definitions of changed. 
 
-The `identical?` version is very fast. It is just a single reference check?
+The `identical?` version is very fast. It is just a single reference check.
 
 The `=` version is more accurate, more intuitive, but potentially more expensive. Although, as I'm writing this I notice that `=` uses `identical?` [when it can](https://github.com/clojure/clojurescript/blob/1b7390450243693d0b24e8d3ad085c6da4eef204/src/main/cljs/cljs/core.cljs#L1108-L1124).
 
