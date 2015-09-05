@@ -83,9 +83,9 @@ We can see that `greet-ratom` will return the hiccup  `[:div "Hello " "Bear"]`
 
 Well, initially anyway, because initially `name` contains the string value "Bear".
 
-Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer has a ratom input, and it will watch that ratom for changes. 
+Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer has a ratom input, and it will watch that ratom for changes.
 
-If I were to `(reset! name "Grills")`, Reagent would detect the change in `name`, and it would rerun any Component renderer which is dependent upon it.  That means `greet-ratom` is rerun, producing the new hiccup `[:div "Hello " "Grills"]`.
+If we suddenly got all scientific, and did this `(reset! name "Ursidae")`, Reagent would detect the change in `name`, and it would re-run any Component renderer which is dependent upon it.  That means `greet-ratom` is re-run, producing the new hiccup `[:div "Hello " "Ursidae"]`.
 
 Just so we're clear: a "data input" changes (the value in a ratom) and, then, the renderer is rerun to produce new hiccup.  The Component is reactive WRT the ratoms it derefs.
 
@@ -191,4 +191,3 @@ When `props` change, the entire underlying React machinery is engaged. React Com
 But ... when the rerender is re-run because an input ratom changed, **Lifecycle functions are not run**.  So, for example, `component-did-update` will not be called on the Component. 
 
 Careful of this one. It trips people up.
-
