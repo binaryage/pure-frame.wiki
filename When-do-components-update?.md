@@ -16,7 +16,7 @@ This page is about understanding how and why these reactions happen.
 
 We'll start by looking at the `inputs` to the process?  What things, when they change value, trigger a re-run of a Component's renderer?
 
-SHort answer is that there's two kinds of `input data`: 
+Short answer is that there's two kinds of `input data`: 
   - `props`
   - `ratoms`  
 
