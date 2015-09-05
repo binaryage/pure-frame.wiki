@@ -153,24 +153,26 @@ Although they are both ways to trigger a reaction, the two kinds of `inputs` hav
 
 ## Changed?
 
-Through this page, I've been saying a renderer will be re-run when an input value "changes".  
+Till now, I've said a renderer will be re-run when an input value "changed".  But I've been carefully avoiding any definition of "changed".
 
-But I've been carefully avoiding any definition of "changed".  You see there's at least two definitions: `=` and `identical?`
+You see, there's at least two definitions: `=` and `identical?`
 
 ```
-(def x1  {:a 42  :b 45})
-(def x2  {:a 42  :b 45})
+(def x1  {:a 42  :b 45})    ;; at time 1, x has this value
+(def x2  {:a 42  :b 45})    ;; at time 2, x has this value
 
-(= x1 x2)
+(= x1 x2)                   ;; is x the same, or has it changed? 
 ;; =>  true
 
-(identical? x1 x2)
+(identical? x1 x2)          ;; is x the same, or has it changed?
 ;; => false
 ```
 
-For `props`,  `=` is used to determine if new values have changed from the old. 
+So we can see different answers to the question "has x changed?".
 
-For ratoms, `identical?` is used (on the value in the ratom) to determine if the new value has changed from the old. 
+For `props`,  `=` is used to determine if a new value have changed WRT an old value. 
+
+For ratoms, `identical?` is used (on the value in the ratom) to determine if a new value has changed WRT an old value. 
 
 So, it is only when values are deemed to have "changed", that a re-run is triggered, but there is two definitions of changed. 
 
@@ -184,7 +186,7 @@ Its only via rerenders that a UI will change.  So re-rendering is pretty essenti
 
 On the other hand, unnecessary re-rendering should be avoided.  In the worst case, it could lead to performance problems.  By unnecessary rendering, I mean rerenders which result in unchanged HTML. That's a whole lot of work for no reason.
 
-So this notion of "changed" is pretty important.  It controls if we are doing unnecessary, performance-sapping rerendering work. 
+So this notion of "changed" is pretty important.  It controls if we are doing unnecessary, performance-sapping re-rendering work. 
 
 ### Lifecycle Functions
 
