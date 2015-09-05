@@ -54,7 +54,7 @@ When Reagent interprets the hiccup returned by `greet-family`, it will create 3 
 
   - a `:div` component, with two `greet` children
   - the 1st `greet` child will always be given the `name` "Dad". Always the same prop
-  - the 2nd `greet` child will likely have a different value for `name` each time that `greet-family` renders. Perhaps "Bro-1" one time and "Bro-5" the next. Only 1 time in a 10 will it be the same as last time.
+  - the 2nd `greet` child will likely have a different value for `name` each time that `greet-family` renders. Perhaps "Bro-1" one time and "Bro-5" the next. Only 1 time in 10 will it be the same as last time.
 
 After a Component's renderer runs and produces hiccup, Reagent interprets it. When it processes the output of `greet-family`,  it will check to see if these 3 rerendered Components themselves need rerendering.  The test Reagent uses is a simple one: for each Component, are the newly supplied `props` different to those supplied in the last render. Have they "changed"? 
 
