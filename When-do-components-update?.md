@@ -70,22 +70,22 @@ Which means we can now answer the question posed above - how can the value of `n
 
 Let's now discuss the 2nd form of `input data` to a Component.  
 
-This example is all a bit contrived ...
+This example is a bit contrived, but bear with me ...
 ```clj
-(def name  (reagent.ratom/atom "Bear"))    ;; Bear with me on this one
+(def name  (reagent.ratom/atom "Bear"))
 
-(defn greet-ratom
+(defn ask-for-forgiveness
   []           ;; <--- no props     
-  [:div "Hello " @name])   ;; notice that @
+  [:div "Please " @name " with me"])   ;; notice that @
 ```
 
-We can see that `greet-ratom` will return the hiccup  `[:div "Hello " "Bear"]`
+We can see that `ask-for-forgiveness` will return the hiccup  `[:div "Please " "Bear" " with me"]`
 
 Well, initially anyway, because initially `name` contains the string value "Bear".
 
 Data is flowing into the render function via this `name` ratom.  Reagent will detect that this renderer has a ratom input, and it will watch that ratom for changes.
 
-If we suddenly got all scientific, and did this `(reset! name "Ursidae")`, Reagent would detect the change in `name`, and it would re-run any Component renderer which is dependent upon it.  That means `greet-ratom` is re-run, producing the new hiccup `[:div "Hello " "Ursidae"]`.
+If I suddenly got all scientific, and did this `(reset! name "Ursidae")`, Reagent would detect the change in `name`, and it would re-run any Component renderer which is dependent upon it.  That means `ask-for-forgiveness` is re-run, producing the new hiccup `[:div "Please " "Ursidae" " with me"]`.
 
 Just so we're clear: a "data input" changes (the value in a ratom) and, then, the renderer is rerun to produce new hiccup.  The Component is reactive WRT the ratoms it derefs.
 
