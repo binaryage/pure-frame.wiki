@@ -147,7 +147,7 @@ If you truly understand this example, then you've gone a long way to officially 
 
 ## Different 
 
-Although they are both ways to trigger a reaction, the two kinds of `inputs` have different properties: 
+Although they are both ways to trigger a reactive re-render, the two kinds of `inputs` have different properties: 
   1. the definition of "changed" applied
   2. treatment of lifecycle functions
 
