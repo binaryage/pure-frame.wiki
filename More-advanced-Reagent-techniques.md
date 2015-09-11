@@ -37,3 +37,15 @@ Instead you should do this:
    [:div "hello"  (gstring/unescapeEntities "&nbsp;") "there"]
   ```
 
+
+### How do I get props in component-will-recieve-props
+
+*Question*
+
+So `:component-will-receive-props` takes function with this signature `(fn [this new-argv])`
+How do I get new props from `new-argv` parameter. It’s a function.
+
+*Answer*
+
+`reagent.impl.util/extract-props`
+
