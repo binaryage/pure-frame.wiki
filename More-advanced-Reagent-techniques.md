@@ -42,7 +42,7 @@ Instead you should do this:
 
 **Question**
 
-So `:component-will-receive-props` takes function with this signature `(fn [this new-argv])`
+So `:component-will-receive-props` is a function with this signature `(fn [this new-argv])`
 How do I get new props from `new-argv` parameter. It’s a function.
 
 **Answer**
