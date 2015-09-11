@@ -15,7 +15,7 @@ Of Interest:
 
 ## Small FAQs:
 
-### How can I use an entity like "nbsp"
+### 1. How can I use an entity like "nbsp"
 
 If you try to do this:
 ```clj
@@ -38,7 +38,7 @@ Instead you should do this:
   ```
 
 
-### How do I get props in component-will-recieve-props
+### 2. How do I get props in component-will-recieve-props
 
 *Question*
 
