@@ -40,12 +40,12 @@ Instead you should do this:
 
 ### 2. How do I get props in component-will-recieve-props
 
-*Question*
+**Question**
 
 So `:component-will-receive-props` takes function with this signature `(fn [this new-argv])`
 How do I get new props from `new-argv` parameter. It’s a function.
 
-*Answer*
+**Answer**
 
 `reagent.impl.util/extract-props`
 
