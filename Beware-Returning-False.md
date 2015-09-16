@@ -53,7 +53,7 @@ There are two issues to keep in mind:
 React code of interest:
 https://github.com/facebook/react/blob/0.12-stable/src/browser/eventPlugins/SimpleEventPlugin.js#L314-L317
 
-> **Update:** it appears the behaviour of v0.13 is the same as that of v0.12.  So what was scheduled to happen in v0.13 will now happen in v0.14.
+> **Update:** it turns out that v0.13 is the same as v0.12. No change.  However, v0.14 does appear to be rewritten and will not interpret a false return at all.
 
 ## Dispatch Is Already Safe
 
