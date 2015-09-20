@@ -7,7 +7,7 @@ So they're important and this document describes how to create them.
 
 ##### Not An Introduction
 
-Although I stay as basic as possible, this document isn't an introductory tutorial. You should read it *after* you have already digested [The Offical Introduction.](http://reagent-project.github.io/)
+Although I stay as basic as possible, this document isn't an introductory tutorial. You should read it *after* you have already digested [The Official Introduction.](http://reagent-project.github.io/)
 
 This document is useful because it clarifies the basics. It represents an extra bit of learning which might save you from some annoying paper cuts. 
 
