@@ -197,8 +197,8 @@ At the end of the day, no matter how it is created, a component will end up with
 ## Appendix A - Lifting the Lid Slightly
 
 Here's some further notes about Reagent's mechanics: 
-  1. When you provide a function as the first element of a hiccup vector `[my-func 1 2 3]`, Reagent will say "hey I have been given a render function".  That function might be Form-1 or Form-2, it doesn't know at that point. It just sees a function. 
-  2. Reagent will take this render function and "merge" it with default lifecycle functions to form a React component.  (Form-3, of course, allows you to supply your own lifecycle  functions)
+  1. When you provide a function as the first element of a hiccup vector `[my-func 1 2 3]`, Reagent will say "hey I have been given a render function".  That function might be Form-1 or Form-2, but it doesn't know at that point. It just sees a function. 
+  2. Reagent will take this render function and "merge" it with default lifecycle functions to form a React component.  (Form-3, of course, allows you to supply your own lifecycle functions)
   3. Some time later, when Reagent FIRST wants to render this component, it will unsurprisingly call the render function, which you supplied (`my-func` in the snippet above).  It will pass in the "props" (parameters) supplied by the rendering parent. 
   4. If this first call to the render function returns hiccup (a vector of stuff):
      - Reagent will just interpret it. So this is what happens in the case of a Form-1 function.  
