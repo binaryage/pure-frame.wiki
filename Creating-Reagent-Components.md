@@ -194,9 +194,9 @@ Above I used the terms `Form-1`, `Form-2` and `Form-3`, but there's actually onl
 
 At the end of the day, no matter how it is created, a component will end up with a render function and some life-cycle methods.  A component created via `Form-1` has the same basic structure as one created via `Form-3` because underneath they are all just React components.
 
-### Appendix A - Lifting the Lid Slightly
+## Appendix A - Lifting the Lid Slightly
 
-Some further notes about Reagent's mechanics: 
+Here's some further notes about Reagent's mechanics: 
   1. When you provide a function as the first element of a hiccup vector `[my-func 1 2 3]`, Reagent will say "hey I have been given a render function".  That function might be Form-1 or Form-2, it doesn't know at that point. It just sees a function. 
   2. Reagent will take this render function and "merge" it with default lifecycle functions to form a React component.  (Form-3, of course, allows you to supply your own lifecycle  functions)
   3. Some time later, when Reagent FIRST wants to render this component, it will unsurprisingly call the render function, which you supplied (`my-func` in the snippet above).  It will pass in the "props" (parameters) supplied by the rendering parent. 
@@ -204,3 +204,4 @@ Some further notes about Reagent's mechanics:
      - Reagent will just interpret it. So this is what happens in the case of a Form-1 function.  
      - If, however, this render function returns another function - ie. it is a Form-2 outer function returning the inner function - then Reagent knows to replace the Component's render function with the newly returned inner function forever thereafter. So the outer will have been called once and, from that point forward, the inner function will be used for all further rendering. In fact,  Reagent will instantly call the inner function after the outer returns it, because Reagent wants a first rendering (hiccup) for the component. 
   5. So, in the case of Form-2, the outer function is called once and once only (with certain props/parameters), and the inner is called at least once, but more likely many, many times thereafter. Both will be called with the same arrangement of props/parameters - although the inner render function will see different values in those props/parameters, over time. 
+
