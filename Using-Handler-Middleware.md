@@ -24,7 +24,11 @@ or if I saw that you were clearly a masochist:
 
 Terse, accurate, marvelous - and completely useless ... unless you __already__ know what Middleware is.
 
-I think the best way to understand Middlewares is to first see how to __use them__. And second, see how to  __write them__. This page deals with "using them", and there's a 2nd page on "writing them".
+I think the best way to understand Middlewares is in two steps:
+  1. see how to __use them__, then
+  2. see how to  __write them__
+
+This page deals with "using them", and there's a 2nd page on "writing them".
 
 ### The Name "Middleware"
 
