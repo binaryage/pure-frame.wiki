@@ -12,6 +12,9 @@ Of Interest:
   - Can Reagent components work with html canvas? 
     https://www.reddit.com/r/Clojure/comments/3cq5hg/can_reagent_components_work_with_html_canvas/
 
+  - Example Of Using DangerouslySetInnerHTML
+    https://groups.google.com/forum/#!topic/reagent-project/PMZPUy5yBCc
+
 
 ## Small FAQs:
 
