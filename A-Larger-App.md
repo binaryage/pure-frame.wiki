@@ -82,3 +82,4 @@ A high level reagent view has a subscription to :active-panel and will switch to
                :panel1   [panel1]
                :panel2   [panel2])])))
 ```
+
