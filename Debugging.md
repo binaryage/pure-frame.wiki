@@ -7,24 +7,28 @@ This page describes a simple and effective technique for debugging re-frame apps
 re-frame apps are *event driven*.
 
 Event driven apps have this core, perpetual loop:
-   1. your app is in some quiescent state
+   1. your app is in some quiescent state, patiently waiting for the next event
    2. an event arrives (user presses a button, a websocket gets data, etc)
    3. computation/processing follows as the event is handled, leading to changes in app state, the UI, etc
-   4. the app goes back into a quiescent state, patiently waiting for the next event.
+   4. Goto 1
 
 When debugging an event driven system, our focus will be step 3. 
 
 ## re-frame's Step 3
 
 With re-frame, step 3 happens like this: 
-   - 3.1. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
-   - 3.2. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
-   - 3.3. one or more `subscriptions` fire (because of 3.2)
-   - 3.4. `components` rerender (because of 3.3)
+
+> 3.1. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
+
+>  3.2. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
+
+>  3.3. one or more `subscriptions` fire (because of 3.2)
+
+>  3.4. `components` rerender (because of 3.3)
   
 Every single event is processed in the same way.  Every single one. 
 
-It is like a **four domino sequence**: an event arrives and Bang, Bang, Bang, one domino triggers the next. A delightfully regular environment to understand and debug!
+It is like a **four domino sequence**: an event arrives and then bang, bang, bang, one domino triggers the next. A delightfully regular environment to understand and debug!
 
 ## Observe The Beast
 
