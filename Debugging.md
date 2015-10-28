@@ -16,11 +16,11 @@ When debugging an event driven system, our focus will be step 3.
 
 ## re-frame's Step 3
 
-With re-frame, that sequence is very specific: 
-   1. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
-   2. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
-   3. one or more `subscriptions` fire (because of 3b)
-   4. `components` rerender (because of 3c)
+With re-frame, step 3 happens in a specific way: 
+   - 3.1. a `(dispatch [:event-id ....])` happens  (that's how events are initiated)
+   - 3.2. an `Event Handler` is run (along with middleware), changing the value in `app-db`.
+   - 3.3. one or more `subscriptions` fire (because of 3.2)
+   - 3.4. `components` rerender (because of 3.3)
   
 The processing of every single event has that same timeline.  
 
