@@ -52,3 +52,24 @@ How do I get new props from `new-argv` parameter. It’s a function.
 
 `reagent.impl.util/extract-props`
 
+
+### 3. Some Of My Attributes Don't Appear
+
+**Question**
+
+I want to do some render table like:
+```
+[:table.table.table-bordered
+ [:tbody
+  [:tr
+   [:th {:colspan "2"} "2"]]
+  [:tr
+   [:th 1]
+   [:th 2]]]]
+```
+BUT, after rendered in browser (Chrome), there is no colspan property here, I have no idea what's wrong.
+
+**Answer**
+
+https://github.com/reagent-project/reagent/issues/199
+
