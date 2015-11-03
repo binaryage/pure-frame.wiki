@@ -211,7 +211,7 @@ The long answer is that there are better ways. You seldom want to inspect all of
 
 Instead, you probably want to inspect a part of `app-db`. And you probably want to inspect it in the GUI itself.
 
-Here is a useful technique from @escherize. Add something like this to the hiccup ofyour view ...
+Here is a useful technique from @escherize. Add something like this to the hiccup of your view ...
 ```
 [:pre (with-out-str (pprint @interesting))] 
 ```
@@ -227,7 +227,16 @@ If you choose to use `pprint` then you'll need to `require` it in at the top of 
 [cljs.pprint :refer [pprint]]
 ```
 
-Finally, @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) has an even slicker presentation (at the expense of more screen real estate).
+@yogthos' [excellent json-html library](https://github.com/yogthos/json-html) has an even slicker presentation (at the expense of more screen real estate, and the need to include specific CSS).
+
+Finally, combining the short and long answers, you could even do this:
+```
+[:pre (with-out-str (pprint @re-frame.db/app-db))]    ;; see everything!
+
+or 
+
+[:pre (with-out-str (pprint (:part @re-frame.db/app-db)))]    ;; see a part of it!
+```
 
 ### N. Can I Add An FAQ Entry?
 
