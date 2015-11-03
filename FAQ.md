@@ -197,19 +197,19 @@ See Colin Yates' [exploratory repo here](https://github.com/yatesco/re-frame-sti
 
 
 
-### 5. How can I denormalise data within a re-frame application?
+### 5. How can I Inspect app-db?
 
 **Question**
 
-How can I get a hold of the current `app-db` state to inspect it?  Maybe from figwheel.
+How can I inspect the current `app-db` state?  Maybe from figwheel.
 
 **Answer**
 
-Short answer is:  `re-frame.db/app-db`
+The short answer is:  `re-frame.db/app-db`
 
-But, when it comes to inspecting state, here is a useful debugging tip I picked up from @escherize ... 
+The longer answer is that you seldom want to look at all of `app-db`. And looking at it in figwheel will likely be clumsy. Instead, you'd prefer to inspect just a part of `app-db`. And why not view it in the GUI itself?
 
-When you are debugging a reagent view, or a subscription delivered value to a view, add something like this to the hiccup in your view ...
+Here is a useful technique I picked up from @escherize. When you are debugging a reagent view, or the result of a subscription, add something like this to the hiccup in your view ...
 ```
 [:pre (with-out-str (pprint @some-atom))] 
 ```
@@ -219,10 +219,13 @@ You don't even have to use `pprint`, you could just do this:
 ```
 [:pre (pr-str @some-atom)]
 ```
-If you do use `pprint` then you'll need to require it in at the top of your view.cljs:
+
+If you do choose to use `pprint` then you'll need to `require` it in at the top of your view.cljs:
 ```
 [cljs.pprint :refer [pprint]]
 ```
+
+Finally, the advanced version of this technique is to not use `pr-str` or `pprint` but instead to use @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) for even more carefully arranged display.
 
 ### N. Can I Add An FAQ Entry?
 
