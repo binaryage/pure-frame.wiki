@@ -57,7 +57,7 @@ How do I get new props from `new-argv` parameter. It’s a function.
 
 **Question**
 
-I want to do some render table like:
+I want to render a table like:
 ```
 [:table.table.table-bordered
  [:tbody
@@ -67,7 +67,7 @@ I want to do some render table like:
    [:th 1]
    [:th 2]]]]
 ```
-BUT, after rendered in browser (Chrome), there is no colspan property here, I have no idea what's wrong.
+but, when I inspect the rendered HTML in the browser, there is no `colspan` property. What have I done wrong? 
 
 **Answer**
 
