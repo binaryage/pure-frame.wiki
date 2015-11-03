@@ -201,13 +201,13 @@ See Colin Yates' [exploratory repo here](https://github.com/yatesco/re-frame-sti
 
 **Question**
 
-How can I get ahold of the current app state to inspect it? Maybe from figwheel
+How can I get a hold of the current `app-db` state to inspect it?  Maybe from figwheel.
 
 **Answer**
 
 Short answer is:  `re-frame.db/app-db`
 
-But here is a useful debuging tip I picked up from @escherize ... 
+But, when it comes to inspecting state, here is a useful debugging tip I picked up from @escherize ... 
 
 When you are debugging a reagent view, or a subscription delivered value to a view, add something like this to the hiccup in your view ...
 ```
