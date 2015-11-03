@@ -207,9 +207,11 @@ How can I inspect the contents of `app-db`?  Maybe from figwheel.
 
 The short answer is:  `re-frame.db/app-db`
 
-The longer answer is that you seldom want to look at everything in `app-db`. And inspecting via figwheel will be clumsy. Instead, inspect just the right part of `app-db`. And why not view it in the GUI itself?
+The longer answer is that you probably don't want to look at everything in `app-db`. And inspecting via figwheel will be clumsy. 
 
-Here is a useful technique I picked up from @escherize. When you are debugging a reagent view and you want to see the result of a subscription, add something like this to the hiccup in your view ...
+Instead, you might prefer to inspect just the right part of `app-db`. And why not view it in the GUI itself?
+
+Here is a useful technique from @escherize. When you are debugging a reagent view and you want to see the result of a subscription, add something like this to the hiccup in your view ...
 ```
 [:pre (with-out-str (pprint @interesting))] 
 ```
