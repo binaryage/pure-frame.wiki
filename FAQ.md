@@ -225,7 +225,7 @@ If you do choose to use `pprint` then you'll need to `require` it in at the top 
 [cljs.pprint :refer [pprint]]
 ```
 
-Finally, the advanced version of this technique is to not use `pr-str` or `pprint` but instead to use @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) for even more carefully arranged display (a the expense of more screen realestate).
+Finally, the advanced version of this technique is to use @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) for even slicker display (at the expense of more screen realestate).
 
 ### N. Can I Add An FAQ Entry?
 
