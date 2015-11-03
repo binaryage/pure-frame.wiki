@@ -201,19 +201,19 @@ See Colin Yates' [exploratory repo here](https://github.com/yatesco/re-frame-sti
 
 **Question**
 
-How can I inspect the current `app-db` state?  Maybe from figwheel.
+How can I inspect the contents of `app-db`?  Maybe from figwheel.
 
 **Answer**
 
 The short answer is:  `re-frame.db/app-db`
 
-The longer answer is that you seldom want to look at all of `app-db`. And looking at it in figwheel will likely be clumsy. Instead, you'd prefer to inspect just a part of `app-db`. And why not view it in the GUI itself?
+The longer answer is that you seldom want to look at everything in `app-db`. And inspecting via figwheel will be clumsy. Instead, inspect just the right part of `app-db`. And why not view it in the GUI itself?
 
-Here is a useful technique I picked up from @escherize. When you are debugging a reagent view, or the result of a subscription, add something like this to the hiccup in your view ...
+Here is a useful technique I picked up from @escherize. When you are debugging a reagent view and you want to see the result of a subscription, add something like this to the hiccup in your view ...
 ```
-[:pre (with-out-str (pprint @some-atom))] 
+[:pre (with-out-str (pprint @interesting))] 
 ```
-This assumes that @some-atom is the value you want to observe (note the @ in front).
+This assumes that @interesting is the value (ratom or subscription) you want to observe (note the @ in front).
 
 You don't even have to use `pprint`, you could just do this: 
 ```
@@ -225,7 +225,7 @@ If you do choose to use `pprint` then you'll need to `require` it in at the top 
 [cljs.pprint :refer [pprint]]
 ```
 
-Finally, the advanced version of this technique is to not use `pr-str` or `pprint` but instead to use @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) for even more carefully arranged display.
+Finally, the advanced version of this technique is to not use `pr-str` or `pprint` but instead to use @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) for even more carefully arranged display (a the expense of more screen realestate).
 
 ### N. Can I Add An FAQ Entry?
 
