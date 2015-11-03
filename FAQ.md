@@ -205,29 +205,29 @@ How can I inspect the contents of `app-db`?  Maybe from figwheel.
 
 **Answer**
 
-The short answer is:  `re-frame.db/app-db`
+The short answer is to inspect:  `re-frame.db/app-db`
 
-The longer answer is that you probably don't want to look at everything in `app-db`. And inspecting via figwheel will be clumsy. 
+The long answer is that there are better ways. You seldom want to inspect all of `app-db`. And inspecting via figwheel will be clumsy. 
 
-Instead, you might prefer to inspect just the right part of `app-db`. And why not view it in the GUI itself?
+Instead, you probably want to inspect a part of `app-db`. And you probably want to inspect it in the GUI itself.
 
-Here is a useful technique from @escherize. When you are debugging a reagent view and you want to see the result of a subscription, add something like this to the hiccup in your view ...
+Here is a useful technique from @escherize. Add something like this to the hiccup ofyour view ...
 ```
 [:pre (with-out-str (pprint @interesting))] 
 ```
 This assumes that @interesting is the value (ratom or subscription) you want to observe (note the @ in front).
 
-You don't even have to use `pprint`, you could just do this: 
+`pprint` output is nice to read, but not compact. For a more compact view, do this: 
 ```
-[:pre (pr-str @some-atom)]
+[:pre (pr-str @some-atom)]      ;; using pr-str instead of pprint
 ```
 
-If you do choose to use `pprint` then you'll need to `require` it in at the top of your view.cljs:
+If you choose to use `pprint` then you'll need to `require` it in at the top of your view.cljs:
 ```
 [cljs.pprint :refer [pprint]]
 ```
 
-Finally, the advanced version of this technique is to use @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) for even slicker display (at the expense of more screen realestate).
+Finally, @yogthos' [excellent json-html library](https://github.com/yogthos/json-html) has an even slicker presentation (at the expense of more screen real estate).
 
 ### N. Can I Add An FAQ Entry?
 
