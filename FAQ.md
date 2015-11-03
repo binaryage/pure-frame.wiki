@@ -195,6 +195,35 @@ One way is to use a [form-2](https://github.com/Day8/re-frame/wiki/Creating-Reag
 
 See Colin Yates' [exploratory repo here](https://github.com/yatesco/re-frame-stiching-together) for more info.
 
+
+
+### 5. How can I denormalise data within a re-frame application?
+
+**Question**
+
+How can I get ahold of the current app state to inspect it? Maybe from figwheel
+
+**Answer**
+
+Short answer is:  `re-frame.db/app-db`
+
+But here is a useful debuging tip I picked up from @escherize ... 
+
+When you are debugging a reagent view, or a subscription delivered value to a view, add something like this to the hiccup in your view ...
+```
+[:pre (with-out-str (pprint @some-atom))] 
+```
+This assumes that @some-atom is the value you want to observe (note the @ in front).
+
+You don't even have to use `pprint`, you could just do this: 
+```
+[:pre (pr-str @some-atom)]
+```
+If you do use `pprint` then you'll need to require it in at the top of your view.cljs:
+```
+[cljs.pprint :refer [pprint]]
+```
+
 ### N. Can I Add An FAQ Entry?
 
 **Question**
