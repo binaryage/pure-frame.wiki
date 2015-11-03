@@ -4,7 +4,7 @@ Reagent is a terrific library.  You get going fast and your intuitions about how
 
 But, eventually, you'll want to understand how that magic happens. Otherwise ... one day, in the peace of a shower, or on that serene bike ride to work, your eyes will flick to the left and you'll wonder "wait, how **exactly** has this EVER worked for me all this time?".  Which can be followed by other doubts: "if I don't understand this, what else don't I know?", which can lead to "do I really understand ANYTHING?".  And, before you know it, you'll be over at your parent's house demanding to know if you were adopted.
 
-Best to nip these things in the bud. Read on ...
+Best to nip these slippery slopes in the bud. Read on ...
 
 ## Components
 
