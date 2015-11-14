@@ -207,7 +207,7 @@ How can I inspect the contents of `app-db`?  Maybe from figwheel.
 
 The short answer is to inspect:  `re-frame.db/app-db`
 
-The long answer is that there are better ways. You seldom want to inspect all of `app-db`. And inspecting via figwheel will be clumsy. 
+The longer answer is: "are you sure you need to?".  First, you seldom want to inspect all of `app-db`. And, second, inspecting via figwheel will be clumsy. 
 
 Instead, you probably want to inspect a part of `app-db`. And you probably want to inspect it in the GUI itself.
 
