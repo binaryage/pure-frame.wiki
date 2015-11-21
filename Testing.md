@@ -133,6 +133,22 @@ Continuing on, in a second phase you could then:
 
 Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next animationFrame.  And the next animationFrame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. 
 
+You could also use `with-redefs` on `subscribe` to stub out the re-frame altogether: 
+
+```clj
+(defn subscription-stub [x]
+  (atom
+    (case x
+      [:query-id] 42)))
+
+(deftest some-test
+  (with-redefs [re-frame/subscribe (subscription-stub)]
+    (testing "some rendering"
+      ..... somehow call or render the component and check the output)))
+```
+
+For more integrative testing, you can use `with-mounted-component` from the [reagent-template](https://github.com/reagent-project/reagent-template/blob/master/src/leiningen/new/reagent/test/cljs/reagent/core_test.cljs) to render the component in the browser and validate the generated DOM. 
+
 ## Summary
 
 So, we stumbled a bit at the final hurdle with Form-2 Components. But prior to this, the testing story for re-frame was as good as it gets: you are testing a bunch of simple, pure functions.  No dependency injection in sight!
