@@ -6,6 +6,7 @@ If you have something interesting to show (an example, a technique, a resource),
   flux-challenge is "a frontend challenge to test UI architectures and solutions". This is ClojureScript + re-frame version.
 * [fractalify](https://github.com/madvas/fractalify/) 
   An entertainment and educational webapp for creating & sharing fractal images 
-* Server Side rendering of re-frame apps [Carousel Apps](https://carouselapps.com/2015/09/14/isomorphic-clojurescriptjavascript-for-pre-rendering-single-page-applications-part-2/)
+* Server Side rendering of re-frame apps via [Carousel Apps](https://carouselapps.com/2015/09/14/isomorphic-clojurescriptjavascript-for-pre-rendering-single-page-applications-part-2/)
+
 
 
