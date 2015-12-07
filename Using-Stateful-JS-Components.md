@@ -1,6 +1,6 @@
 You know what's good for you. You know what's right. But it doesn't matter - the wickedness of the temptation is too much. 
 
-The JS world is full of shiny component baubles: D3, Google Maps, Choosen, etc.  
+The JS world is full of shiny component baubles: D3, Google Maps, Chosen, etc.  
 
 But they are wickedly stateful and horrendously mutative.  Raised in a strictly function home, with a stern immutable father, you know they are wrong.  But, my, how you still yearn for the sweet thrill of that forbidden fruit. 
 
