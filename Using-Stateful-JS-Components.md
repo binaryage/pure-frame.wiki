@@ -55,7 +55,7 @@ Notes:
   - it then passes this data __as a prop__  to `gmap-inner`.  This inner layer has the job of wrapping/managing the stateful js component (Gmap in our case above) 
   - when the data (delivered by the subscription) to the outer layer changes, the inner layer, `gmap-inner`, will be given a new prop - `@pos` in the case above.
   - when the inner layer is given new props, the entire set of lifecycle functions defined for it will be engaged. 
-  - the render for the inner layer ALWAYS renders the same, minimal container hiccup for the component.  Even though the `props` have changed, the same hiccup is output. So it will appear to React as if nothing changes from one render to the next. The HTML is the same each time. No work to be done. It will leave the DOM untouched. 
+  - the renderer for the inner layer ALWAYS renders the same, minimal container hiccup for the component.  Even though the `props` have changed, the same hiccup is output. So it will appear to React as if nothing changes from one render to the next. The HTML is the same each time. No work to be done. It will leave the DOM untouched. 
   - but this inner layer has other lifecycle functions. This is where the real work is done.  
   - for example, after the render is called, `component-did-update` will be called. In this function, we have a chance to update the stateful JS component using the contents of the new props. 
 
