@@ -1,4 +1,4 @@
-You know what's good for you. You know what's right. But you can't resist. The temptation is too much. 
+You know what's good for you. You know what's right. But it doesn't matter - the wickedness of the temptation is too much. 
 
 The JS world is full of shiny component Baubles: D3, Google Maps, etc.  But they are wickedly stateful and horrendously mutative.  You know they are wrong. Oh so wrong. But, my, how you yearn for them. 
 
