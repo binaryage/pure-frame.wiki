@@ -13,7 +13,7 @@
   - [[Testing]]
   - [[Alternative dispatch, routing & handling]]
   - [[A Larger App]]
-  - [[Using A Stateful JS Component]]
+  - [[Using Stateful JS Components]]
   - [[Macros  WIP]]
 
 #### General:
