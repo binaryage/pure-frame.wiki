@@ -57,7 +57,7 @@ Notes:
   - when the inner layer is given new props, the entire set of lifecycle functions defined for it will be engaged. 
   - the renderer for the inner layer ALWAYS renders the same, minimal container hiccup for the component.  Even though the `props` have changed, the same hiccup is output. So it will appear to React as if nothing changes from one render to the next. The HTML is the same each time. No work to be done. It will leave the DOM untouched. 
   - but this inner layer has other lifecycle functions. This is where the real work is done.  
-  - for example, after the render is called, `component-did-update` will be called. In this function, we have a chance to update the stateful JS component using the contents of the new props. 
+  - for example, after the renderer is called (which ignores its props), `component-did-update` will be called. In this function, we have a chance to update the stateful JS component using the contents of the new props. 
 
 ## Credit
 
