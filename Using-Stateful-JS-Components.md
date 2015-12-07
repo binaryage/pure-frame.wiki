@@ -2,9 +2,9 @@ You know what's good for you. You know what's right. But it doesn't matter - the
 
 The JS world is full of shiny component baubles: D3, Google Maps, etc.  
 
-But they are wickedly stateful and horrendously mutative.  Raised in a strictly function home, with a stern immutable father, you know they are wrong.  But, my, how you still yearn for them. 
+But they are wickedly stateful and horrendously mutative.  Raised in a strictly function home, with a stern immutable father, you know they are wrong.  But, my, how you still yearn for the sweet thrill of that forbidden fruit. 
 
-I won't tell if you don't.  Here's how to give in and enjoy the sweet thrill of that forbidden fruit ... 
+I won't tell if you don't.  But careful plans must be made  ... 
 
 
 ## The overall plan 
@@ -63,4 +63,3 @@ Notes:
 
 This example was developed by @jhchabran in this gist:
 https://gist.github.com/jhchabran/e09883c3bc1b703a224d#file-2_google_map-cljs
-
