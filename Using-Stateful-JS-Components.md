@@ -17,7 +17,7 @@ Crucially the outer function (which sources data) then supplies that data throug
 
 ## Example Using Google Maps
 
-```
+```cljs
 (defn gmap-inner []
   (let [gmap    (atom nil)
         options (clj->js {"zoom" 9})
