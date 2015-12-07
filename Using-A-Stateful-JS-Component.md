@@ -2,7 +2,7 @@ You know what's good for you. You know what's right. But it doesn't matter - the
 
 The JS world is full of shiny component baubles: D3, Google Maps, etc.  
 
-But they are wickedly stateful and horrendously mutative.  You know they are wrong. Oh so wrong. But, my, how you yearn for them. 
+But they are wickedly stateful and horrendously mutative.  Raised in a strictly function home, with a stern immutable father, you know they are wrong, oh so wrong. But, my, how you still yearn for them. 
 
 I won't tell if you don't.  Here's how to give in and enjoy the sweet thrill of that forbidden fruit ... 
 
@@ -10,10 +10,10 @@ I won't tell if you don't.  Here's how to give in and enjoy the sweet thrill of 
 ## The overall plan 
 
 If you want to use a stateful js component, you'll need to write two Reagent components:
-  - The outer component is responsible for sourcing data via a subscription or cursor, etc.  
-  - The inner function is responsible to actually wrapping and manipulating the stateful JS component via liefcycle functions.  
+  - The outer component is responsible for sourcing data via a subscription or r/atom or cursor, etc.  
+  - The inner function is responsible to actually wrapping and manipulating the stateful JS component via lifecycle functions.  
 
-Crucially the outer function (which sources data) then supplies that data through to the inner, via props. 
+Crucially the outer function (which sources data) then supplies that data through to the inner, **via props**. 
 
 ## Example Using Google Maps
 
@@ -51,13 +51,13 @@ Crucially the outer function (which sources data) then supplies that data throug
 
 
 Notes:
-  - `gmap-outer` obtains data via a subscription. 
+  - `gmap-outer` obtains data via a subscription. It is quite simple. Trivial almost.
   - it then passes this data __as a prop__  to `gmap-inner`.  This inner layer has the job of wrapping/managing the stateful js component (Gmap in our case above) 
   - when the data (delivered by the subscription) to the outer layer changes, the inner layer, `gmap-inner`, will be given a new prop - `@pos` in the case above.
-  - when the inner layer is given new props, the entire set of lifecycle functions defined for it will be invoked. 
-  - the render for the inner layer ALWAYS renders the same, minimal container hiccup for the component.  Even though the `props` have changed, the same hiccup is output. So it will appear to React as if nothing changes from one render to the next. The HTML is the same each time. No work to be done. No changes to be made to the DOM.
+  - when the inner layer is given new props, the entire set of lifecycle functions defined for it will be engaged. 
+  - the render for the inner layer ALWAYS renders the same, minimal container hiccup for the component.  Even though the `props` have changed, the same hiccup is output. So it will appear to React as if nothing changes from one render to the next. The HTML is the same each time. No work to be done. It will leave the DOM untouched. 
   - but this inner layer has other lifecycle functions. This is where the real work is done.  
-  - after the render is called, `component-did-update` will be called. It has a chance to update the stateful JS component using the contents of the  new props. 
+  - for example, after the render is called, `component-did-update` will be called. In this function, we have a chance to update the stateful JS component using the contents of the new props. 
 
 ## Credit
 
