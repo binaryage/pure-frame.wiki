@@ -2,7 +2,7 @@ You know what's good for you. And you know what's right. But it doesn't matter -
 
 The JS world is brimming with shiny component baubles: D3, Google Maps, Chosen, etc.  
 
-But they are salaciously stateful and mutative.  And, you, raised in a strictly functional home, with a stern immutable father, know they are wrong.  But, my, how you still yearn for the sweet thrill of that forbidden fruit. 
+But they are salaciously stateful and mutative.  And, you, raised in a pure, functional home, with caring, immutable parents, know they are wrong.  But, my, how you still yearn for the sweet thrill of that forbidden fruit. 
 
 I won't tell, if you don't.  But careful plans must be made  ... 
 
