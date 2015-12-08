@@ -112,7 +112,7 @@ What's returned is hiccup, of course. So how do you test hiccup for correctness?
 hiccup is just a clojure data structure - vectors containing keywords, and maps, and other vectors, etc.  Perhaps you'd use https://github.com/nathanmarz/specter to declaratively check on the presence of certain values and structures? Or do it more manually. 
 
 
-## Components - Part 2
+## Components - Part 2A
 
 But what if the Component has a subscription (via a [Form-2](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-2--a-function-returning-a-function) structure)? 
 
@@ -139,7 +139,7 @@ Continuing on, in a second phase you could then:
 
 Which is all possible, if a little messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next animationFrame.  And the next animationFrame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. And you might also be able to use `reagent.core/flush` to force the view to be updated.  
 
-## Components - Part 2A
+## Components - Part 2B
 
 Or ...  instead of the not-very-pure method above, you could use `with-redefs` on `subscribe` to stub out re-frame altogether: 
 
@@ -157,7 +157,7 @@ Or ...  instead of the not-very-pure method above, you could use `with-redefs` o
 
 For more integration level testing, you can use `with-mounted-component` from the [reagent-template](https://github.com/reagent-project/reagent-template/blob/master/src/leiningen/new/reagent/test/cljs/reagent/core_test.cljs) to render the component in the browser and validate the generated DOM. 
 
-## Components - Part 2B
+## Components - Part 2C
 
 Or ... you can structure in the first place for easier testing and pure functions. 
 
