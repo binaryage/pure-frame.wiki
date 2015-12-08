@@ -85,7 +85,13 @@ Because `completed-count-handler` is now doing all the work, it is the thing we 
 
 ## Components- Part 1
 
-Components are the trickiest. I don't tend to write tests for mine, so the description that follows is theoretical and not based in practice ... 
+Components are the trickiest. I don't tend to write tests for mine. I can see your brow furrowing from here, right?
+
+Remember that every line of code you write is a liability.  So any tests really have to earn their keep. They have to deliver a great cost / benefit ratio.  
+
+In my experience, with the re-frame architecture, the reagent view components tend to be an unlikely source of bugs. There's just not much logic in them for me to get wrong. 
+
+Okay, fine, don't believe me.  Here's how, theoretically, you'd write tests ...
 
 If a Components is a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure, then it is fairly easy to test.  
 
@@ -118,9 +124,9 @@ But what if the Component has a subscription (via a [Form-2](https://github.com/
          [:div .... using @val in here])))
 ```
 
-At this point, sorry, I don't have any tricks up my sleeve.  I don't have a "pure" way to test this.  
+There's no immediately obvious way to test this as a lovely pure function. Because it is not pure.
 
-Of course, less pure ways are very possible. For example, my plan might be: 
+Of course, less pure ways are very possible. For example, a plan might be: 
   1. setup  `app-db` with some values in the right places  (for the subscription)
   2. call `my-view` (with a parameter) which will return `the renderer`
   3. call `the renderer` (with a parameter) which will return hiccup
@@ -131,7 +137,7 @@ Continuing on, in a second phase you could then:
   6. call `the renderer` again (hiccup returned). 
   7. check that the hiccup 
 
-Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next animationFrame.  And the next animationFrame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. And you might also be able to use `reagent.core/flush` to force the view to be updated.  
+Which is all possible, if a little messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next animationFrame.  And the next animationFrame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. And you might also be able to use `reagent.core/flush` to force the view to be updated.  
 
 ## Components - Part 2A
 
@@ -149,13 +155,13 @@ Or ...  instead of the not-very-pure method above, you could use `with-redefs` o
       ..... somehow call or render the component and check the output)))
 ```
 
-For more integrative testing, you can use `with-mounted-component` from the [reagent-template](https://github.com/reagent-project/reagent-template/blob/master/src/leiningen/new/reagent/test/cljs/reagent/core_test.cljs) to render the component in the browser and validate the generated DOM. 
+For more integration level testing, you can use `with-mounted-component` from the [reagent-template](https://github.com/reagent-project/reagent-template/blob/master/src/leiningen/new/reagent/test/cljs/reagent/core_test.cljs) to render the component in the browser and validate the generated DOM. 
 
 ## Components - Part 2B
 
-Or ... you can structure in the first place for easier testing. 
+Or ... you can structure in the first place for easier testing and pure functions. 
 
-You create an outer and inner component.  The outer sources the data (via a subscription), and passes it onto the inner as props. 
+The trick is to create an outer and inner component.  The outer sources the data (via a subscription), and passes it onto the inner as props. 
 
 As a result, the inner component which does the testable work is pure, and easily tested. The outer is trivial.
 
@@ -166,4 +172,4 @@ Note this technique could be made simple and almost invisible via the use of mac
 
 ## Summary
 
-So, we stumbled a bit at the final hurdle with Form-2 Components. But prior to this, the testing story for re-frame was as good as it gets: you are testing a bunch of simple, pure functions.  No dependency injection in sight!
+So, we stumbled slightly at the final hurdle with Form-2 Components. But prior to this, the testing story for re-frame was as good as it gets: you are testing a bunch of simple, pure functions.  No dependency injection in sight!
