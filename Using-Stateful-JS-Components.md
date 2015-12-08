@@ -63,5 +63,5 @@ Notes:
 
 ## Credit
 
-This example was developed by @jhchabran in this gist:
+The example above was developed by @jhchabran in this gist:
 https://gist.github.com/jhchabran/e09883c3bc1b703a224d#file-2_google_map-cljs
