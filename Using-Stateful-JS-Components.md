@@ -10,8 +10,8 @@ I won't tell, if you don't.  But careful plans must be made  ...
 ## The overall plan 
 
 If you want to use a stateful js component, you'll need to write two Reagent components:
-  - The outer component is responsible for sourcing data via a subscription or r/atom or cursor, etc.  
-  - The inner function is responsible for actually wrapping and manipulating the stateful JS component via lifecycle functions.  
+  - The **outer component** is responsible for sourcing data via a subscription or r/atom or cursor, etc.  
+  - The **inner component** is responsible for actually wrapping and manipulating the stateful JS component via lifecycle functions.  
 
 Crucially the outer function (which sources data) then supplies that data through to the inner, **via props**. 
 
