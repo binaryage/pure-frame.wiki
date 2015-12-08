@@ -43,6 +43,8 @@ The pattern involves the outer component, which sources data, supplying this dat
        :component-did-update update
        :display-name "gmap-inner"})))
 
+
+
 (defn gmap-outer []
   (let [pos (subscribe [:current-position])]   ;; obtain the data
     (fn []
