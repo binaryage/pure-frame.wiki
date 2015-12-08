@@ -51,7 +51,7 @@ We could split the handler function from its registration, like this:
 ```clj
 (defn get-completed-count
   [app-db _]
-  (reaction (completed-count (:todos @db))))
+  (reaction (completed-count (:todos @app-db))))
 
 (register-sub
   :completed-count
