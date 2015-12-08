@@ -4,7 +4,7 @@ The JS world is full of shiny component baubles: D3, Google Maps, Chosen, etc.
 
 Of course, they are salaciously stateful and mutative.  And, you, raised in a strictly functional home, with a stern immutable father, know they are wrong.  But, my, how you still yearn for the sweet thrill of that forbidden fruit. 
 
-I won't tell if you don't.  But careful plans must be made  ... 
+I won't tell, if you don't.  But careful plans must be made  ... 
 
 
 ## The overall plan 
