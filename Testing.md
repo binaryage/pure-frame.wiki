@@ -113,7 +113,7 @@ But what if the Component has a subscription (via a [Form-2](https://github.com/
 ```clj
 (defn my-view
    [something] 
-   (let [val  (subscribe [:query-id])]     <-- reactive subscritpion
+   (let [val  (subscribe [:query-id])]     <-- reactive subscription
       (fn [something]                      <-- returns the render function
          [:div .... using @val in here])))
 ```
@@ -131,9 +131,11 @@ Continuing on, in a second phase you could then:
   6. call `the renderer` again (hiccup returned). 
   7. check that the hiccup 
 
-Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next animationFrame.  And the next animationFrame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. 
+Which is all possible, but messy, and with one gotcha. After you change the value in `app-db` the subscription won't hold the new value straight away.  It won't get calculated until the next animationFrame.  And the next animationFrame won't happen until you hand back control to the browser. I think.  Untested. Please report back here if you try. And you might also be able to use `reagent.core/flush` to force the view to be updated.  
 
-You could also use `with-redefs` on `subscribe` to stub out the re-frame altogether: 
+## Components - Part 2A
+
+Or ...  instead of the not-very-pure method above, you could use `with-redefs` on `subscribe` to stub out re-frame altogether: 
 
 ```clj
 (defn subscription-stub [x]
@@ -148,6 +150,19 @@ You could also use `with-redefs` on `subscribe` to stub out the re-frame altoget
 ```
 
 For more integrative testing, you can use `with-mounted-component` from the [reagent-template](https://github.com/reagent-project/reagent-template/blob/master/src/leiningen/new/reagent/test/cljs/reagent/core_test.cljs) to render the component in the browser and validate the generated DOM. 
+
+## Components - Part 2B
+
+Or ... you can structure in the first place for easier testing. 
+
+You create an outer and inner component.  The outer sources the data (via a subscription), and passes it onto the inner as props. 
+
+As a result, the inner component which does the testable work is pure, and easily tested. The outer is trivial.
+
+To get a more concrete idea, I'll direct you to another page on this Wiki which has nothing to do with testing, but it does use this `simple-outer-subscribe-with-complicated-inner-render` pattern for a different purpose: [[Using-Stateful-JS-Components]]
+
+Note this technique could be made simple and almost invisible via the use of macros. (Contribute one if you have it).
+
 
 ## Summary
 
