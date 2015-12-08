@@ -42,7 +42,7 @@ Here's a subscription handler from [the todomvc example](https://github.com/Day8
 (register-sub
   :completed-count
   (fn [app-db _]
-      (reaction (completed-count (:todos @db)))))
+      (reaction (completed-count (:todos @app-db)))))
 ```
 
 How do we test this?  
