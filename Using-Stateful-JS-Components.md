@@ -1,4 +1,4 @@
-You know what's good for you. You know what's right. But it doesn't matter - the wickedness of the temptation is too much. 
+You know what's good for you. And you know what's right. But it doesn't matter - the wickedness of the temptation is too much. 
 
 The JS world is full of shiny component baubles: D3, Google Maps, Chosen, etc.  
 
