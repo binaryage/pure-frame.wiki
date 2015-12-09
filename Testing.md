@@ -87,7 +87,7 @@ Because `completed-count-handler` is now doing all the work, it is the thing we 
 
 Components/views are slightly more tricky. There's a few options.
 
-First, I have to admit an an ugly secret. I don't tend to write tests for my views. Hey, don't give me that disproving frown!  I have my reasons. 
+First, I have to admit an ugly secret. I don't tend to write tests for my views. Hey, don't give me that disproving frown!  I have my reasons. 
 
 Remember that every line of code you write is a liability.  So tests have to earn their keep - they have to deliver a good cost / benefit ratio.  And, in my experience with the re-frame architecture, the Reagent view components tend to be an unlikely source of bugs. There's just not much logic in them for me to get wrong.
 
