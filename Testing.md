@@ -85,13 +85,15 @@ Because `completed-count-handler` is now doing all the work, it is the thing we 
 
 ## Components- Part 1
 
-Components are the trickiest. I don't tend to write tests for mine. I can see your brow furrowing from here, right?
+Components/views are slightly more tricky. There's a few options.
 
-Remember that every line of code you write is a liability.  So any tests really have to earn their keep. They have to deliver a great cost / benefit ratio.  
+First, I have to admit an an ugly secret. I don't tend to write tests for my views. Hey, don't give me that disproving frown!  I have my reasons. 
 
-In my experience, with the re-frame architecture, the reagent view components tend to be an unlikely source of bugs. There's just not much logic in them for me to get wrong. 
+Remember that every line of code you write is a liability.  So tests have to earn their keep - they have to deliver a good cost / benefit ratio.  And, in my experience with the re-frame architecture, the Reagent view components tend to be an unlikely source of bugs. There's just not much logic in them for me to get wrong.
 
-Okay, fine, don't believe me.  Here's how, theoretically, you'd write tests ...
+Okay, fine, don't believe me, then!!
+
+Here's how, theoretically, I'd write tests if I was not me ...
 
 If a Components is a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure, then it is fairly easy to test.  
 
