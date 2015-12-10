@@ -93,7 +93,7 @@ Remember that every line of code you write is a liability.  So tests have to ear
 
 Okay, fine, don't believe me, then!!
 
-Here's how, theoretically, I'd write tests if I was not me ...
+Here's how, theoretically, I'd write tests if I wasn't me ...
 
 If a Components is a [Form-1](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-1-a-simple-function)  structure, then it is fairly easy to test.  
 
