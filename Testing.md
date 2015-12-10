@@ -163,13 +163,16 @@ For more integration level testing, you can use `with-mounted-component` from th
 
 Or ... you can structure in the first place for easier testing and pure functions. 
 
-The trick is to create an outer and inner component.  The outer sources the data (via a subscription), and passes it onto the inner as props (parameters). 
+The trick here is to create an outer and inner component.  The outer sources the data (via a subscription), and passes it onto the inner as props (parameters). 
 
-As a result, the inner component, which does the testable work, is pure and easily tested. The outer is trivial.
+As a result, the inner component, which does the testable work, is pure and easily tested. The outer is fairly trivial.
 
 To get a more concrete idea, I'll direct you to another page on this Wiki which has nothing to do with testing, but it does use this `simple-outer-subscribe-with-complicated-inner-render` pattern for a different purpose: [[Using-Stateful-JS-Components]]
 
 Note this technique could be made simple and almost invisible via the use of macros. (Contribute one if you have it).
+
+This sort of a technique has been discovered independently my many people:  
+https://medium.com/@learnreact/container-components-c0e67432e005#.mb0hzgm3l
 
 
 ## Summary
