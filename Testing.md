@@ -171,8 +171,7 @@ To get a more concrete idea, I'll direct you to another page on this Wiki which 
 
 Note this technique could be made simple and almost invisible via the use of macros. (Contribute one if you have it).
 
-This pattern has been independently discovered my man. For example, here it is called the Container/Component pattern:  
-https://medium.com/@learnreact/container-components-c0e67432e005#.mb0hzgm3l
+This pattern has been independently discovered my man. For example, here it is called the [Container/Component pattern](https://medium.com/@learnreact/container-components-c0e67432e005#.mb0hzgm3l).
 
 
 ## Summary
