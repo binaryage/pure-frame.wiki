@@ -136,9 +136,6 @@ Doesn't that effectively mean they are the same?  Is there any reason to favour 
 
 The difference is subtle (but important):  the use of `[]` means you get a distinct React Component which will have its own React lifecycle, and can be rerendered (new VDOM produced) independently of its siblings. And that doesn't happen if you use `()`.
 
-## Next Up
-
-We've now seen how we can use functions and `[]` to create Components. In the [[next tutorial|When Do components update?]], we'll understand how and when these Components update. 
 
 
 ### Appendix #1
@@ -193,3 +190,7 @@ So this code has a problem:
 ```
 
 Notice the vector `["Mum" "Dad" "Aunt Edith"]` in the hiccup.  Reagent will try to build a Component using "Mum" (1st element in a vector) and, when that doesn't work, it will report an error.  
+
+## Next Step
+
+We've now seen how we can use functions and `[]` to create Components. In the [[next tutorial|When Do components update?]], we'll understand how and when these Components update. 
