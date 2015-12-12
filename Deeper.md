@@ -1,4 +1,4 @@
-In this tutorial step, we'll answer more deeply a question we faced previously.  In the process, we'll pull together threads from the last two tutorials. 
+In this tutorial step, we'll answer more deeply a question we faced previously.  We'll be pulling together threads from the last two tutorials. 
 
 Here's the code we need to pose the question:
 ```clj
