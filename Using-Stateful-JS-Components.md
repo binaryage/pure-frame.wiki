@@ -61,6 +61,10 @@ Notes:
   - but this inner component has other lifecycle functions and this is where the real work is done.  
   - for example, after the renderer is called (which ignores its props), `component-did-update` will be called. In this function, we don't ignore the props, and we use them to update/mutate the stateful JS component.  
 
+## Many Have Discovered This Pattern
+
+This pattern has been independently discovered my many. To my knowledge, [this description of the Container/Component pattern](https://medium.com/@learnreact/container-components-c0e67432e005#.3ic1uipvu)  is the first time it was written up.
+
 ## Credit
 
 The example above was developed by @jhchabran in this gist:
