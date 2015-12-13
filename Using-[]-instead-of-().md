@@ -128,19 +128,22 @@ So Reagent recognises `greet` as a candidate renderer function and, if it is fou
 
 The other elements of the vector, after `greet`, are interpreted as parameters to the renderer - in React terms, `props`. 
 
-## So Which One?
+## But Which One?
 
-So the question is: which variation of `greet-family` (`square vs `round`) should I choose, and why?
+So, which variation of `greet-family` (`square` vs `round`) should I choose, and why?
 
 The answer to "Which?" is easy: you almost certainly want the `square` version.  "Why?" takes more explanation ... 
 
 First off, let's acknowledge that both variations will ultimately produce the same DOM, so in that respect they are the same. 
 
-But they are different because the `square` version will create each `greet` child as a distinct React component, each with its own React lifecycle, **allowing them to re-render independently to siblings**. The `round` version causes the `greet` hiccup for all children to be "merged" into the hiccup produced by the parent. So each time the parent re-renders, all the `greet` children are effectively re-rendered too. 
+But they differ significantly because:
 
-As a result, the `square` version will be more efficient.  Only the DOM which needs to be re-rendered will be rendered. At our toy scale in this tutorial it hardly matters but, if `greet` was a more substantial component, this gain in efficiency could be significant.
+  1. the `square` version will create each `greet` child as a distinct React component, each with its own React lifecycle, **allowing them to re-render independently of siblings**. 
+  2. The `round` version causes the `greet` hiccup for all children to be incorporated  into the hiccup returned by the parent, forming one large data structure, parent and children all in together. So, each time the parent re-renders, all the `greet` children are effectively re-rendered too. React must then work out what, in this tree, has changed.
 
-We'll revisit this subject and further refine our understanding in the next Tutorial step.
+As a result, the `square` version will be more efficient at "re-render time".  Only the DOM which needs to be re-rendered will be done. At our toy scale in this tutorial it hardly matters but, if `greet` was a more substantial child component, this gain in efficiency could be significant.
+
+We'll revisit this subject to further refine our understanding towards the end of the next Tutorial step.
 
 
 ### Appendix #1
