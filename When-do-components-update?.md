@@ -201,7 +201,7 @@ Careful of this one. It trips people up.
 
 In the previous Tutorial, we looked at the difference between `()` and `[]`. 
 
-Towards the end, I claimed that using `[]` was more efficient at "re-render time". We're older and wiser now, and we can better appreciate the truth in this claim. 
+Towards the end, I claimed that using `[]` was more efficient at "re-render time".  After this tutorial, we're older and wiser , and we can better appreciate the truth in this claim. 
 
 Here's code from that tutorial:
 ```clj
@@ -220,11 +220,12 @@ Imagine it used like this:
     [greet-family-square  m1 m2 m3])
 ```
 
-Further imagine that `higher-up-component` was re-rendered because `m3` is different this render compared to the last, but that `m1` and `m2` are the same.  
+Further imagine that `higher-up-component` was re-rendered because `m3` is different this render compared to the last, but that `m1` and `m2` remain the same.  
 
 When Reagent interprets the hiccup returned by `greet-family-square`, it will notice that the last `greet` has a different prop value this time, and re-render it. On the other hand, the first two `greet` will be seen to have the same props as last time, and those two components will not be re-rendered. 
 
-In the alternative `greet-family-round` version, which uses `()` instead of `[]`, that efficiency would not have been possible. All three `greet` would have been re-rendered, two unnecessarily. 
+So we only re-render that part of the tree which needs it. Nothing unnecessary is done.
 
-When we use `[]` we get independent React Components which will only get re-rendered if their `props` change. 
+In the alternative `greet-family-round` version we looked at, the one which used `()` instead of `[]`, that efficiency would not have been possible. A re-render of `greet-family-round` always triggers three calls to `greet`, no matter what. It is left for React to diff the DOM returned and for it to realise that certain parts of the tree are exactly the same. Unnecessary work!
 
+When we use `[]` we get independent React Components which will only be re-rendered if their `props` change. More efficient, more minimal re-renderings.
