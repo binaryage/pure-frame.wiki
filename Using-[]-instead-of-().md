@@ -128,7 +128,7 @@ So Reagent recognises `greet` as a candidate renderer function and, if it is fou
 
 The other elements of the vector, after `greet`, are interpreted as parameters to the renderer - in React terms, `props`. 
 
-## But Which One?
+## Which and Why?
 
 So, which variation of `greet-family` (`square` vs `round`) should I choose, and why?
 
