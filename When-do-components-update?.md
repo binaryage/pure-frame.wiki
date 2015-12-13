@@ -220,12 +220,12 @@ Imagine it used like this:
     [greet-family-square  m1 m2 m3])
 ```
 
-Further imagine that `higher-up-component` was re-rendered because `m3` is different this render compared to the last, but that `m1` and `m2` remain the same.  
+Further imagine that a `higher-up-component` was being re-rendered because of a change it its `m3`, but that `m1` and `m2` remain the same.  
 
-When Reagent interprets the hiccup returned by `greet-family-square`, it will notice that the last `greet` has a different prop value this time, and re-render it. On the other hand, the first two `greet` will be seen to have the same props as last time, and those two components will not be re-rendered. 
+When Reagent interpreted the hiccup returned by this `greet-family-square`, it would notice that the last `greet` had a different prop value this time, and re-render it. On the other hand, the first two `greet` would be seen to have the same props as last time, and those two components would not be re-rendered. 
 
 So we only re-render that part of the tree which needs it. Nothing unnecessary is done.
 
-In the alternative `greet-family-round` version we looked at, the one which used `()` instead of `[]`, that efficiency would not have been possible. A re-render of `greet-family-round` always triggers three calls to `greet`, no matter what. It is left for React to diff the DOM returned and for it to realise that certain parts of the tree are exactly the same. Unnecessary work!
+In the alternative `greet-family-round` version we looked at, the one which used `()` instead of `[]`, that efficiency would not have been possible. A re-render of any `greet-family-round` would always triggers three calls to `greet`, no matter what. A large amount of hiccup would be accumulated, and it would be left to React to diff all this new DOM with existing DOM and for it to realise that various parts of the tree are exactly the same. Unnecessary work!
 
 When we use `[]` we get independent React Components which will only be re-rendered if their `props` change. More efficient, more minimal re-renderings.
