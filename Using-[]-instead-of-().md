@@ -143,8 +143,7 @@ But they differ significantly because:
 
 As a result, the `square` version will be more efficient at "re-render time".  Only the DOM which needs to be re-rendered will be done. At our toy scale in this tutorial it hardly matters but, if `greet` was a more substantial child component, this gain in efficiency could be significant.
 
-We'll revisit this subject to further refine our understanding towards the end of the next Tutorial step.
-
+Armed with a bit more knowledge, we'll revisit this subject towards the end of the next Tutorial step.
 
 ### Appendix #1
 
