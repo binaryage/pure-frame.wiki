@@ -201,29 +201,30 @@ Careful of this one. It trips people up.
 
 In the previous Tutorial, we looked at the difference between `()` and `[]`. 
 
-Towards the end, I claimed that using `[]` was probably better because it is more efficient at "re-render time". We know a bit more, and we can better understand this claim.
+Towards the end, I claimed that using `[]` was more efficient at "re-render time". We're older and wiser now, and we can better appreciate the truth in this claim. 
 
-Here's the code from that tutorial:
+Here's code from that tutorial:
 ```clj
 (defn greet-family-square
   [member1 member2 member3]
   [:div
-    [greet member1]
+    [greet member1]     ;; using [] not ()
     [greet member2]     
     [greet member3]])  
 ```
 
-If we imagine a it used like this:
+Imagine it used like this:
 ```clj
 (defn higher-up-component
     [m1 m2 m3]
     [greet-family-square  m1 m2 m3])
 ```
 
-Now imagine `higher-up-component` was re-rendered because `m3` is different this render compared to the last. But `m1` and `m2` are the same.  When Reagent looks at the hiccup produced by `greet-family-square`, it will determine that only the last `greet` needs to be re-rendered. The first two `greet` will have the same props, and don't need to be re-rendered. 
+Further imagine that `higher-up-component` was re-rendered because `m3` is different this render compared to the last, but that `m1` and `m2` are the same.  
 
-In the `greet-family-round` version, which uses `()` instead of `[]` that efficiency would not have been possible. All three `greet` would have been rerun, two unnecessarily. 
+When Reagent interprets the hiccup returned by `greet-family-square`, it will notice that the last `greet` has a different prop value this time, and re-render it. On the other hand, the first two `greet` will be seen to have the same props as last time, and those two components will not be re-rendered. 
+
+In the alternative `greet-family-round` version, which uses `()` instead of `[]`, that efficiency would not have been possible. All three `greet` would have been re-rendered, two unnecessarily. 
 
 When we use `[]` we get independent React Components which will only get re-rendered if their `props` change. 
-
 
