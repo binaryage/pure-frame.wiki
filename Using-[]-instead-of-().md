@@ -47,7 +47,7 @@ So, simply calling such function certainly doesn't magically create a Reagent Co
 
 Hmmm. How about we call `greet` within another function: 
 ```clj
-(defn greet-family-1
+(defn greet-family-round       ;; round on the end because using round brackets
   [member1 member2 member3]
   [:div
     (greet member1)    ;; return value put into the vector
@@ -55,9 +55,9 @@ Hmmm. How about we call `greet` within another function:
     (greet member3)])  ;; and again
 ```
 
-`greet-family-1` returns a 4 element vector. And what's in that vector if we call it like this?
+`greet-family-round` returns a 4 element vector. And what's in that vector if we call it like this?
 ```cljs
-(greet-family-1 "Mum" "Dad" "Aunt Edith")
+(greet-family-round "Mum" "Dad" "Aunt Edith")
 ```
 
 Because `(greet "Mum")` returns `[:div  "Hello " "Mum"]`, that's the 2nd element in the vector. And so on.
@@ -72,7 +72,7 @@ Because `(greet "Mum")` returns `[:div  "Hello " "Mum"]`, that's the 2nd element
 
 Let's keep `greet` the same, but change the way it is **used**: 
 ```clj
-(defn greet-family-2
+(defn greet-family-square
   [member1 member2 member3]
   [:div
     [greet member1]      ;; not using ()
@@ -84,7 +84,7 @@ Let's be crystal clear:  `[greet member1]` is a two element vector, just like `[
 
 And, what would this call return?
 ```cljs
-(greet-family-2 "Mum" "Dad" "Aunt Edith")  
+(greet-family-square "Mum" "Dad" "Aunt Edith")  
 ```
 
 Answer:
@@ -95,11 +95,11 @@ Answer:
     [greet "Aunt Edith"]]
 ```
 
-So, `greet` is not called inside of `greet-family-2`. Instead, it is placed into a vector. 
+So, `greet` is not called inside of `greet-family-square`. Instead, it is placed into a vector. 
 
 ## The Key Difference Between () and []
 
-Here is the hiccup returned by `greet-family-1`.
+Here is the hiccup returned by `greet-family-round`.
 ```cljs
  [:div
     [:div  "Hello " "Mum"]          ;; the return value of greet put in here
@@ -108,7 +108,7 @@ Here is the hiccup returned by `greet-family-1`.
 ```
 You'll notice this hiccup contains no references to `greet`. Only the values returned by calls to greet.
 
-On the other hand, there **are** references to `greet` in the hiccup returned by `greet-family-2`
+On the other hand, there **are** references to `greet` in the hiccup returned by `greet-family-square`
 ```cljs
  [:div
     [greet "Mum"]         
@@ -120,7 +120,7 @@ On the other hand, there **are** references to `greet` in the hiccup returned by
 
 After renderers return hiccup, Reagent interprets it. 
 
-As it is interpreting hiccup, if Reagent sees a vector where the first element is a function, for example `[greet "Mum"]`, it interprets that function as a renderer **and it builds a React component around that renderer**. 
+As it does this interpretation, if Reagent sees a vector where the first element is a function, for example `[greet "Mum"]`, it interprets that function as a renderer **and it builds a React component around that renderer**. 
 
 Let's pause and remember that a renderer function is the key, mandatory, central part of a Component. Defaults can be supplied for the other React lifecycle functions, like `component-should-update`, but a renderer **must** be supplied.
 
@@ -128,23 +128,26 @@ So Reagent recognises `greet` as a candidate renderer function and, if it is fou
 
 The other elements of the vector, after `greet`, are interpreted as parameters to the renderer - in React terms, `props`. 
 
-## Same DOM 
+## Which One?
 
-**Both approaches will result in the same final DOM!!**  
+So the question is: which variation of `greet-family` (`square vs `round`) should I choose, and why?
 
-Doesn't that effectively mean they are the same?  Is there any reason to favour one over the other?
+The answer to "Which?" is easy: you almost certainly want the `square` version.  "Why?" takes more explanation ... 
 
-The difference is subtle (but important):  the use of `[]` means you get a distinct React Component which will have its own React lifecycle, and can be rerendered (new VDOM produced) independently of its siblings. And that doesn't happen if you use `()`.
+First off, let's acknowledge that both variations will ultimately produce the same DOM, so in that respect they are the same. 
 
+The key difference is that the `square` version will create each `greet` child as a distinct React component with its own React lifecycle.  Each can be rerendered independently on its siblings. That doesn't happen if you use `()`. 
+
+We'll revisit this subject and further refine our understanding in the next Tutorial step.
 
 
 ### Appendix #1
 
 `hiccup` can be created like any normal cljs data structure. You don't have to use literals.
 
-Our version of `greet-family-1` from above returns something of a 4 element vector literal:
+Our version of `greet-family-round` from above returns something of a 4 element vector literal:
 ```clj
-(defn greet-family-1
+(defn greet-family-round
   [member1 member2 member3]
   [:div
     (greet member1)    
@@ -154,15 +157,15 @@ Our version of `greet-family-1` from above returns something of a 4 element vect
 
 Here's a rewrite in which the hiccup is less literal and more generated: 
 ```clj
-(defn greet-family-1b       ;; a re-write of greet-family-1
+(defn greet-family-round-2       ;; a re-write 
   [& members]
   (into [:div] (map greet members)))
 ```
 
 When called with 3 parameters, the `1` and `1b` versions of this function return the same hiccup:
 ```clj
-(= (greet-family-1  "Mum" "Dad" "Aunt Edith") 
-   (greet-family-1b "Mum" "Dad" "Aunt Edith"))
+(= (greet-family-round   "Mum" "Dad" "Aunt Edith") 
+   (greet-family-round-2 "Mum" "Dad" "Aunt Edith"))
 ;; => true
 ```
 
