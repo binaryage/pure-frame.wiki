@@ -201,9 +201,9 @@ Careful of this one. It trips people up.
 
 In the previous Tutorial, we looked at the difference between `()` and `[]`. 
 
-Towards the end, I claimed that using `[]` was more efficient at "re-render time".  Hopefully, after this tutorial, with a bit more meat on the bone, and we can better appreciate the truth in this claim. 
+Towards the end, I claimed that using `[]` was more efficient at "re-render time".  Hopefully, after the tutorial above, our knowledge is a bit deeper and we can better appreciate the truth in this claim. 
 
-Here's code from that tutorial:
+Remember this code from the previous tutorial:
 ```clj
 (defn greet-family-square
   [member1 member2 member3]
@@ -213,7 +213,7 @@ Here's code from that tutorial:
     [greet member3]])  
 ```
 
-Imagine it used like this:
+Now, imagine it used like this:
 ```clj
  ;; the 3rd member of the family to greet
 (def extra (reagent.core/atom "Aunt Edith"))  
@@ -225,22 +225,22 @@ Imagine it used like this:
 (reagent.core/render-component [top-level-component] (.-body js/document)))
 ```
 
-The first time this rendered, the DOM created will greet three cherished people.  All good. 
+The first time the page is rendered, the DOM created will greet three cherished people.  All good. 
 
-And then imagine we find out that our rich but eccentric uncle is rewriting his Will, and we hastily want to change our web pageL  `(reset! extra "Uncle John")`. So that 3rd member has changed. 
+But then, out of nowhere, comes information that our rich and eccentric Uncle is rewriting his will, and we need a realtime change the greetings list:   `(reset! extra "Uncle John")`.  So that 3rd family member r/atom has changed. 
 
 What happens next?
 
 1. Reagent will recognize that a `top-level-component` component relies on a r/atom (`extra`) which has changed.  
 2. So it will rerender that component. In the hiccup produced (by the rerender), it will see that `greet-family-square` has a new 3rd prop. And, by that, I mean that the value for the third prop ("Uncle John") will not compare `=` to the value last rendered ("Aunt Edith"). 
 3. So it will trigger a rerender of `greet-family-square` with the new props ("Mum" "Dad" and "Uncle John")
-4. In the hiccup produced by this rerender, it will notice that the first two `greet` components have the same prop as that last rendered ("Mum" and "Dad") but that the 3rd `greet` component has a new prop ("Uncle John"). 
-5. So it will NOT rerender the first two `greet`, but the third will be rereun. 
+4. In the hiccup produced by this rerender, Reagent will notice that the first two `greet` components have the same prop as that last rendered ("Mum" and "Dad") but that the 3rd `greet` component has a new prop value ("Uncle John"). 
+5. So it will NOT rerender the first two `greet`, but the renderer for the third will be rereun. 
  
 As you can see, only the right parts of the tree are re-rendered.  Nothing unnecessary is done.
 
 In the alternative `greet-family-round` version we looked at, the one which used `()` instead of `[]`, that efficiency is not possible. 
 
-A re-render of any `greet-family-round` always triggers three calls to `greet`, no matter what, accumulating a large amount of hiccup.  It would then be left to React to diff all this new DOM with existing DOM and for it to work out that, in fact, parts of the tree (the first two greet parts) remain the same, and should be ignored. Which is a whole lot of unnecessary work!
+A re-render of `greet-family-round` always triggers three calls to `greet`, no matter what, accumulating a large amount of hiccup for `greet-family-round` to return.  It would then be left to React to diff all this new DOM with existing DOM and for it to work out that, in fact, parts of the tree (the first two greet parts) remain the same, and should be ignored. Which is a whole lot of unnecessary work!
 
 When we use `[]`, we get independent React Components which will only be re-rendered if their `props` change (or ratoms change). More efficient, more minimal re-renderings.
