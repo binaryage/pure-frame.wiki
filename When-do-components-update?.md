@@ -201,7 +201,7 @@ Careful of this one. It trips people up.
 
 In the previous Tutorial, we looked at the difference between `()` and `[]`. 
 
-Towards the end, I claimed that using `[]` was more efficient at "re-render time".  After this tutorial, we're older and wiser , and we can better appreciate the truth in this claim. 
+Towards the end, I claimed that using `[]` was more efficient at "re-render time".  Hopefully, after this tutorial, we're older and wiser, and we can better appreciate the truth in this claim. 
 
 Here's code from that tutorial:
 ```clj
