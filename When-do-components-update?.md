@@ -195,3 +195,35 @@ When `props` change, the entire underlying React machinery is engaged. React Com
 But ... when the rerender is re-run because an input ratom changed, **Lifecycle functions are not run**.  So, for example, `component-did-update` will not be called on the Component. 
 
 Careful of this one. It trips people up.
+
+
+## Appendix 1
+
+In the previous Tutorial, we looked at the difference between `()` and `[]`. 
+
+Towards the end, I claimed that using `[]` was probably better because it is more efficient at "re-render time". We know a bit more, and we can better understand this claim.
+
+Here's the code from that tutorial:
+```clj
+(defn greet-family-square
+  [member1 member2 member3]
+  [:div
+    [greet member1]
+    [greet member2]     
+    [greet member3]])  
+```
+
+If we imagine a it used like this:
+```clj
+(defn higher-up-component
+    [m1 m2 m3]
+    [greet-family-square  m1 m2 m3])
+```
+
+Now imagine `higher-up-component` was re-rendered because `m3` is different this render compared to the last. But `m1` and `m2` are the same.  When Reagent looks at the hiccup produced by `greet-family-square`, it will determine that only the last `greet` needs to be re-rendered. The first two `greet` will have the same props, and don't need to be re-rendered. 
+
+In the `greet-family-round` version, which uses `()` instead of `[]` that efficiency would not have been possible. All three `greet` would have been rerun, two unnecessarily. 
+
+When we use `[]` we get independent React Components which will only get re-rendered if their `props` change. 
+
+
