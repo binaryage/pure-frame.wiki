@@ -65,7 +65,7 @@ Notes:
 
 This pattern has been independently discovered my many. To my knowledge, [this description of the Container/Component pattern](https://medium.com/@learnreact/container-components-c0e67432e005#.3ic1uipvu)  is the first time it was written up.
 
-The key thing about this pattern for us in Reagent-land is that changes to the inner component are triggered via new  props arriving.  And not by changes in a passed-in-ratom.  Because if a re-render is trigger by ratom changes, then the lifecycle functions don't get called. Please make sure you've wrapped your head around this. 
+The key thing about this pattern, for us in Reagent-land, is that changes to the inner component are triggered via new  props arriving.  And not by changes in a passed-in-ratom.  Because, if a re-render is trigger by ratom changes, then the lifecycle functions don't get called. Please make sure you've wrapped your head around this. 
 
 ## Credit
 
