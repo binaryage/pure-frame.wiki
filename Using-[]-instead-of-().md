@@ -97,7 +97,7 @@ Answer:
 
 So, `greet` is not called inside of `greet-family-square`. Instead, it is placed into a vector. 
 
-## The Key Difference Between () and []
+## The Difference Between () and []
 
 Here is the hiccup returned by `greet-family-round`.
 ```cljs
@@ -128,7 +128,7 @@ So Reagent recognises `greet` as a candidate renderer function and, if it is fou
 
 The other elements of the vector, after `greet`, are interpreted as parameters to the renderer - in React terms, `props`. 
 
-## Which One?
+## So Which One?
 
 So the question is: which variation of `greet-family` (`square vs `round`) should I choose, and why?
 
@@ -136,7 +136,9 @@ The answer to "Which?" is easy: you almost certainly want the `square` version. 
 
 First off, let's acknowledge that both variations will ultimately produce the same DOM, so in that respect they are the same. 
 
-The key difference is that the `square` version will create each `greet` child as a distinct React component with its own React lifecycle.  Each can be rerendered independently on its siblings. That doesn't happen if you use `()`. 
+But they are different because the `square` version will create each `greet` child as a distinct React component, each with its own React lifecycle, **allowing them to re-render independently to siblings**. The `round` version causes the `greet` hiccup for all children to be "merged" into the hiccup produced by the parent. So each time the parent re-renders, all the `greet` children are effectively re-rendered too. 
+
+As a result, the `square` version will be more efficient.  Only the DOM which needs to be re-rendered will be rendered. At our toy scale in this tutorial it hardly matters but, if `greet` was a more substantial component, this gain in efficiency could be significant.
 
 We'll revisit this subject and further refine our understanding in the next Tutorial step.
 
