@@ -106,7 +106,7 @@ Here is the hiccup returned by `greet-family-round`.
     [:div  "Hello " "Dad"]          ;; and again 
     [:div  "Hello " "Aunt Edith"]]  ;; and again
 ```
-You'll notice this hiccup contains no references to `greet`. Only the values returned by calls to greet.
+You'll notice this hiccup contains no references to `greet`. Only the (hiccup) values returned by calls to `greet`.
 
 On the other hand, there **are** references to `greet` in the hiccup returned by `greet-family-square`
 ```cljs
@@ -132,7 +132,7 @@ The other elements of the vector, after `greet`, are interpreted as parameters t
 
 So, which variation of `greet-family` (`square` vs `round`) should I choose, and why?
 
-The answer to "Which?" is easy: you almost certainly want the `square` version.  "Why?" takes more explanation ... 
+The answer to "which?" is easy: you almost certainly want the `square` version.  "why?" takes more explanation ... 
 
 First off, let's acknowledge that both variations will ultimately produce the same DOM, so in that respect they are the same. 
 
