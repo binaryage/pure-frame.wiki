@@ -201,7 +201,7 @@ Careful of this one. It trips people up.
 
 In the previous Tutorial, we looked at the difference between `()` and `[]`. 
 
-Towards the end, I claimed that using `[]` was more efficient at "re-render time".  Hopefully, after this tutorial, we're older and wiser, and we can better appreciate the truth in this claim. 
+Towards the end, I claimed that using `[]` was more efficient at "re-render time".  Hopefully, after this tutorial, with a bit more meat on the bone, and we can better appreciate the truth in this claim. 
 
 Here's code from that tutorial:
 ```clj
@@ -215,17 +215,32 @@ Here's code from that tutorial:
 
 Imagine it used like this:
 ```clj
-(defn higher-up-component
-    [m1 m2 m3]
-    [greet-family-square  m1 m2 m3])
+ ;; the 3rd member of the family to greet
+(def extra (reagent.core/atom "Aunt Edith"))  
+
+(defn top-level-component
+    []
+    [greet-family-square  "Mum" "Dad" @extra])
+
+(reagent.core/render-component [top-level-component] (.-body js/document)))
 ```
 
-Further imagine that a `higher-up-component` was being re-rendered because of a change to its `m3`, but that `m1` and `m2` remain the same.  
+The first time this rendered, the DOM created will greet three cherished people.  All good. 
 
-If Reagent interpreted the hiccup returned by this `greet-family-square`, it would notice that the last `greet` had a different prop value this time, and re-render it (`m3` is different,right?). On the other hand, the first two `greet` would be seen to have the same prop values as last time (`m1` and `m2`), and those two components would not be re-rendered. 
+And then imagine we find out that our rich but eccentric uncle is rewriting his Will, and we hastily want to change our web pageL  `(reset! extra "Uncle John")`. So that 3rd member has changed. 
+
+What happens next?
+
+1. Reagent will recognize that a `top-level-component` component relies on a r/atom (`extra`) which has changed.  
+2. So it will rerender that component. In the hiccup produced (by the rerender), it will see that `greet-family-square` has a new 3rd prop. And, by that, I mean that the value for the third prop ("Uncle John") will not compare `=` to the value last rendered ("Aunt Edith"). 
+3. So it will trigger a rerender of `greet-family-square` with the new props ("Mum" "Dad" and "Uncle John")
+4. In the hiccup produced by this rerender, it will notice that the first two `greet` components have the same prop as that last rendered ("Mum" and "Dad") but that the 3rd `greet` component has a new prop ("Uncle John"). 
+5. So it will NOT rerender the first two `greet`, but the third will be rereun. 
  
-As a result, only the right parts of the tree are re-rendered.  Nothing unnecessary is done.
+As you can see, only the right parts of the tree are re-rendered.  Nothing unnecessary is done.
 
-In the alternative `greet-family-round` version we looked at, the one which used `()` instead of `[]`, that efficiency is not possible. A re-render of any `greet-family-round` would always trigger three calls to `greet`, no matter what. A large amount of hiccup would be accumulated, and then it would be left to React to diff all this new DOM with existing DOM and for it to work out that parts of the tree remain the same. Unnecessary work!
+In the alternative `greet-family-round` version we looked at, the one which used `()` instead of `[]`, that efficiency is not possible. 
 
-When we use `[]` we get independent React Components which will only be re-rendered if their `props` change (or ratoms change). More efficient, more minimal re-renderings.
+A re-render of any `greet-family-round` always triggers three calls to `greet`, no matter what, accumulating a large amount of hiccup.  It would then be left to React to diff all this new DOM with existing DOM and for it to work out that, in fact, parts of the tree (the first two greet parts) remain the same, and should be ignored. Which is a whole lot of unnecessary work!
+
+When we use `[]`, we get independent React Components which will only be re-rendered if their `props` change (or ratoms change). More efficient, more minimal re-renderings.
