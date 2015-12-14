@@ -225,17 +225,17 @@ Now, imagine it used like this:
 (reagent.core/render-component [top-level-component] (.-body js/document)))
 ```
 
-The first time the page is rendered, the DOM created will greet three cherished people.  All good. 
+The first time the page is rendered, the DOM created will greet three cherished people.  All good.  At this point, the `round` and `square` versions of `greet-family` would be equally good at getting the initial DOM into our browser.
 
-But then, out of nowhere, comes information that our rich and eccentric Uncle is rewriting his will, and we need a realtime change the greetings list:   `(reset! extra "Uncle John")`.  So that 3rd family member r/atom has changed. 
+But then, out of nowhere, comes information that our rich and eccentric Uncle John is rewriting his Last Will And Testament, and we need a fast, realtime change in our page. Luckily we have a repl handy, and we type `(reset! extra "Uncle John")`.  We've changed that `extra` r/atom which holds the 3rd cherished family member - sorry "Aunt Edith", you're out. 
 
 What happens next?
 
-1. Reagent will recognize that a `top-level-component` component relies on a r/atom (`extra`) which has changed.  
-2. So it will rerender that component. In the hiccup produced (by the rerender), it will see that `greet-family-square` has a new 3rd prop. And, by that, I mean that the value for the third prop ("Uncle John") will not compare `=` to the value last rendered ("Aunt Edith"). 
-3. So it will trigger a rerender of `greet-family-square` with the new props ("Mum" "Dad" and "Uncle John")
+1. Reagent will recognize that a `top-level-component` component relies on `extra` which has changed.  
+2. So it will rerender that component. In the hiccup produced (by the rerender), it will see that `greet-family-square` has a new 3rd prop. And, by that, I mean that the value for the 3rd prop ("Uncle John") will not compare `=` to the value last rendered ("Aunt Edith"). 
+3. So Reagent will trigger a rerender of `greet-family-square` with the new props ("Mum" "Dad" and "Uncle John")
 4. In the hiccup produced by this rerender, Reagent will notice that the first two `greet` components have the same prop as that last rendered ("Mum" and "Dad") but that the 3rd `greet` component has a new prop value ("Uncle John"). 
-5. So it will NOT rerender the first two `greet`, but the renderer for the third will be rereun. 
+5. So it will NOT rerender the first two `greet`, but the renderer for the 3rd will be rereun. 
  
 As you can see, only the right parts of the tree are re-rendered.  Nothing unnecessary is done.
 
