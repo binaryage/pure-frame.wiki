@@ -136,7 +136,7 @@ The answer to "which?" is easy: you almost certainly want the `square` version. 
 
 First off, let's acknowledge that both variations will ultimately produce the same DOM, so in that respect they are the same. 
 
-Despite an identical outcome, they differ in one significant and important way: 
+Despite this identical outcome, they differ in one significant way: 
 
   1. the `square` version will create each `greet` child as a distinct React component, each with its own React lifecycle, **allowing them to re-render independently of siblings**. 
   2. The `round` version causes the `greet` hiccup for all children to be incorporated  into the hiccup returned by the parent, forming one large data structure, parent and children all in together. So, each time the parent re-renders, all the `greet` children are effectively re-rendered too. React must then work out what, in this tree, has changed.
