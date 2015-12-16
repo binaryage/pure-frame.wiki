@@ -15,6 +15,7 @@
   - [[A Larger App]]
   - [[Using Stateful JS Components]]
   - [[Macros  WIP]]
+  - [[Dynamic Subscriptions]]
 
 #### General:
   - [[External Resources]]
