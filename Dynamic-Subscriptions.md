@@ -10,7 +10,7 @@ In re-frame, to create a subscription, you `subscribe` with a vector like `[:tod
 
 # An example
 
-Let’s say we work at [todoit.computer](todoit.computer) and we’ve just got $1M seed venture funding for our todo app. Our intial MVP with re-frame only had a single list, but the investors want to see multiple todo lists by the end of the quarter or they’re pulling the pin. You’re the lead developer on the project, and the CEO is on your back about it. Let’s get started!
+Let’s say we work at [todoit.computer](http://todoit.computer) and we’ve just got $1M seed venture funding for our todo app. Our intial MVP with re-frame only had a single list, but the investors want to see multiple todo lists by the end of the quarter or they’re pulling the pin. You’re the lead developer on the project, and the CEO is on your back about it. Let’s get started!
 
 Our initial view looks like this, using a form-2 reagent component (add link)
 
