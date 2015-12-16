@@ -140,10 +140,10 @@ and then, afterwards, inspect `app-db` we'd see:
 It is as if `(dispatch-sync [:a])` never happened. Its modification to `:a` is lost.
 
 Here's why.  Because `dispatch-sync` is used, the process is:
-   1. event handler for [:a] called with db snapshot
-   2. event handler for [:b] called, with db snapshot
-   3. event handler for [:b] returns modified db which is put into `app-db`
-   4. event handler for [:a] returns modified db which is put into `app-db`
+   1. event handler for [:b] called with db snapshot
+   2. event handler for [:a] called, with db snapshot
+   3. event handler for [:a] returns modified db which is put into `app-db`
+   4. event handler for [:b] returns modified db which is put into `app-db`
 
 Step 4 overwrites step 3, which means that step 2 is lost.
 
