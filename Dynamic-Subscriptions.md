@@ -4,11 +4,11 @@
 
 ***
 
-# Introduction
+## Introduction
 
 In re-frame, to create a subscription, you `subscribe` with a vector like `[:todos]`. You can also pass additional parameter to your subscription by adding them to the vector like this: `(subscribe [:todos "home-list"])`. However these subscription values are static. If you want your subscriptions to update with dynamic parameters taken from app-db then you are forced to resort to dirty hacks that make Dan Holmsand turn in his sleep. Dynamic Subscriptions are the answer to this problem.
 
-# An example
+## An example
 
 Let’s say we work at [todoit.computer](http://todoit.computer) and we’ve just got $1M seed venture funding for our todo app. Our intial MVP with re-frame only had a single list, but the investors want to see multiple todo lists by the end of the quarter or they’re pulling the pin. You’re the lead developer, and the CEO is on your back about it. Let’s get started!
 
@@ -48,7 +48,7 @@ and pass list-id to to the `todos-list` function. This works, because whenever l
 
 The second way is with dynamic subscriptions.
 
-# Our hero enters
+## Our hero enters
 
 Dynamic subscriptions allow you to create subscriptions that depend on Ratoms or Reactions (lets call them Signals). These subscriptions will be rerun when the Ratom or Reaction changes. You subscribe as usual with a vector like `[:todos-list]`, and pass an additional vector of Signals. The Signals are dereferenced and passed to the handler-fn. Dynamic subscriptions need to pass a fn which takes `app-db`, the static vector, and the dereffed dynamic values.
 
@@ -70,3 +70,7 @@ Every time a dynamic value changes, handler-fn will be rerun. This is in contras
 
 ;; TODO: show view code here too
 ```
+
+## Success
+
+You push the code and it goes through our continuous deployment chain into a Docker container and is deployed on our micro service platform on AWS. You step away from your standing desk and look at your Apple Watch. 4:50 pm. You stroll over to the foosball table and grab a craft ale and start playing.
