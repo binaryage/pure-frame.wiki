@@ -23,7 +23,7 @@
 
 #### Reagent Tutorials
 
-  - [[Creating Reagent Components]] (discusses Form 1, Form 2, Form 3 Reagent components)
+  - [Creating Reagent Components (discusses Form 1, Form 2, and Form 3 Reagent components)][Creating Reagent Components]
   - [[Using [] instead of ()]]
   - [[When do components update?]]
   - [[Beware Returning False]]  
