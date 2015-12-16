@@ -1,3 +1,9 @@
+***
+
+### This page is still under construction! What's written here could be misleading, out of date, incorrect, or just plain wrong.
+
+***
+
 # Introduction
 
 In re-frame, to create a subscription, you `subscribe` with a vector like `[:todos]`. You can also pass additional parameter to your subscription by adding them to the vector like this: `(subscribe [:todos “home-list”])`. However these subscription values are static. If you want your subscriptions to update with dynamic parameters taken from app-db then you are forced to resort to dirty hacks that make Dan Holmsand turn in his sleep. Dynamic Subscriptions are the answer to this problem.
