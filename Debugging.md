@@ -55,7 +55,7 @@ Finally, because we want you to easily scan, parse and drill into trace data, we
 
 ## Your browser
 
-You'll needto install `clj-devtools` by following these [instructions](https://github.com/binaryage/cljs-devtools).  You'll have to switch to Chrome Canary.
+You'll needto install `clj-devtools` by following these [instructions](https://github.com/binaryage/cljs-devtools).  <s>You'll have to switch to Chrome Canary.</s>
 
 ## Your Project
 
