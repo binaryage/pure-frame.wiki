@@ -11,6 +11,7 @@ Patterns:
  - [[Debugging Event Handlers]]
  - [[Debugging]]
  - [[Testing]]
+ - [[Container Component Macro Ideas]]
  - [[Alternative dispatch, routing & handling]]
  - [[A Larger App]]
  - [[Using Stateful JS Components]]
