@@ -163,7 +163,7 @@ A `Form-3` component definition looks like this:
 
         :reagent-render        ;; Note:  is not :render
          (fn [x y z]           ;; remember to repeat parameters
-            [:div (str x " " y " " z)]))}))
+            [:div (str x " " y " " z)])})))
 
 (reagent/render-component 
     [my-component 1 2 3]         ;; pass in x y z
