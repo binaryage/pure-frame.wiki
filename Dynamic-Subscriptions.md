@@ -4,13 +4,35 @@
 
 ***
 
+**N.B. This tutorial relies on knowledge and understanding of re-frame and Reagent. It's recommended to become comfortable with the other material in the wiki before reading this tutorial.**
+
 ## Introduction
 
-In re-frame, to create a subscription, you `subscribe` with a vector like `[:todos]`. You can also pass additional parameter to your subscription by adding them to the vector like this: `(subscribe [:todos "home-list"])`. However these subscription values are static. If you want your subscriptions to update with dynamic parameters taken from app-db then you are forced to resort to dirty hacks that make Dan Holmsand turn in his sleep. Dynamic Subscriptions are the answer to this problem.
+Re-frame uses subscriptions to transfer data from the app-db to the view. You register subscriptions with `register-sub` by providing them a name and a handler function You subscribe to them in the view, by calling `subscribe` with the subscription name in a vector. You can also pass additional parameters to the handler function by passing them in the vector. Here's a short example:
+
+```cljs
+(ns todoit.core
+  (:require [re-frame.core :as r]))
+
+(register-sub
+  :todos                ;; usage:  (subscribe [:todos])
+  (fn [db [_ list-id]]
+      ;; Do something with list-id
+      (reaction (vals (:todos @db)))))
+
+(defn todo-app
+  []
+  (let [todos (subscribe [:todos "home"])] ;; Subscribe to the :todos subscription with list-id = "home"
+    (fn []
+      ;; Render @todos
+      )))
+```
+
+These subscriptions work well for many use-cases, but sometimes you want your subscriptions to take dynamic parameters. Standard subscriptions won't work in this case without ugly workarounds. Dynamic subscriptions are the answer.
 
 ## An example
 
-Let’s say we work at [todoit.computer](http://todoit.computer) and we’ve just got $1M seed venture funding for our todo app. Our intial MVP with re-frame only had a single list, but the investors want to see multiple todo lists by the end of the quarter or they’re pulling the pin. You’re the lead developer, and the CEO is on your back about it. Let’s get started!
+Let’s say we work at [todoit.computer](http://todoit.computer) and we just got $1M seed venture funding for our todo app. Our intial MVP with re-frame only had a single list, but the investors want to see multiple todo lists by the end of the quarter or they’re pulling the pin. You’re the lead developer, and the CEO is on your back about it. Let’s get started!
 
 Our initial view looks like this, using a [form-2 reagent component](https://github.com/Day8/re-frame/wiki/Creating-Reagent-Components#form-2--a-function-returning-a-function)
 
@@ -22,6 +44,9 @@ Our initial view looks like this, using a [form-2 reagent component](https://git
         ... render the list)))
 ```
 
+
+## Option, the first
+
 The first thing you might think of (we did too!) is something like this:
 
 ```clj
@@ -29,24 +54,43 @@ The first thing you might think of (we did too!) is something like this:
 (defn  todos-list
     [] 
     (let [list-id (subscribe [:list-id])
-           list    (subscribe [:todos-list @list-id])]
+          list    (subscribe [:todos-list @list-id])]
         (fn []
         ... render the list)))
 ```
 
-However this has a major flaw! `list-id` is dereferenced **once** when the view is initially rendered. When app-db changes, this code won’t be rerun, and you’ll be stuck with the first value that was dereferenced.
+However this has a major flaw! `list-id` is dereferenced **once** when the view is initially rendered, and the **value** of `list-id` at that point in time is closed over in the subscription to `:todos-list`. When app-db changes, Reagent won't rerun this code, and you’ll be stuck with the first value that was dereferenced.
+
+## Option, the second
 
 A dirty hack, is to do this:
 
 ```clj
 (defn  parent 
-    [] 
+    [list-id] 
     ^{:key @list-id}[todos-list list-id])
+
+(defn caller []
+  [parent (subscribe [:list-id])])
 ```
 
-and pass list-id to to the `todos-list` function. This works, because whenever list-id changes, then the entire component is blown away, because the key is different. This is a bit dirty, and if the CTO catches wind of it she won't be happy.
+Let's step through how this works:
 
-The second way is with dynamic subscriptions.
+1. `caller` is called by someone further up the Reagent rendering chain
+2. `caller` creates a subscription to `:list-id`, returning a Reaction
+3. A vector with the function `parent` and the subscription is returned up the rendering chain.
+4. When Reagent comes to render the `parent` function, it dereferences `list-id`, and renders the `todos-list` function (not shown here for brevity), passing down the list-id Reaction. We assign a React [key](https://facebook.github.io/react/docs/reconciliation.html#keys) to this Reagent component
+5. *Magic happens*, the app is re-rendered.
+6. Some time passes, and the source for the `:list-id` subscription changes
+7. The Reaction returned in step 2 changes to reflect the new value
+8. Reagent notices the changed value, and re-renders `caller`.
+9. Because the [key](https://facebook.github.io/react/docs/reconciliation.html#keys) was based on `list-id`, and `list-id` has changed, this component is invalidated. Reagent/React (?) destroys the old component and creates a new one based on the new key.
+
+Whew! That was a pretty complex process to go through, and it's pretty dirty. If the CTO catches wind of it she won't be happy.
+
+## Option, the third
+
+We could also rewrite our subscription so that it depended on `list-id`. This way, any change in `list-id` or our data source would cause a re-render. In the small, this might not seem like such a bad idea, but in the large, it could lead to a lot of very specific subscriptions, repeated code, and not being able to compose them more generally.
 
 ## Our hero enters
 
@@ -73,4 +117,4 @@ Every time a dynamic value changes, handler-fn will be rerun. This is in contras
 
 ## Success
 
-You push the code and it goes through our continuous deployment chain into a Docker container and is deployed on our micro service platform on AWS. You step away from your standing desk and look at your Apple Watch. 4:50 pm. You stroll over to the foosball table and grab a craft ale and start playing.
+You push the code and it goes through your continuous deployment chain into a Docker container and is deployed on our micro service platform on AWS. You step away from your standing desk and look at your Apple Watch. 4:50 pm. Just in time to grab some organic fruit and a craft beer. Good work!
