@@ -72,7 +72,8 @@ https://gist.github.com/jhchabran/e09883c3bc1b703a224d#file-2_google_map-cljs
 
 ## Want Something D3 Specific?
 
-Blog Post: http://zachcp.org/blog/2015/reagent-d3/
-Code: https://github.com/zachcp/simplecomponent
-Example: http://zachcp.github.io/simplecomponent/
+Here you go:
+  - Blog Post: http://zachcp.org/blog/2015/reagent-d3/
+  - Code: https://github.com/zachcp/simplecomponent
+  - Example: http://zachcp.github.io/simplecomponent/
 
