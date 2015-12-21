@@ -69,3 +69,10 @@ This pattern has been independently discovered my many. To my knowledge, [this d
 
 The example above was developed by @jhchabran in this gist:
 https://gist.github.com/jhchabran/e09883c3bc1b703a224d#file-2_google_map-cljs
+
+## Want Something D3 Specific?
+
+Blog Post: http://zachcp.org/blog/2015/reagent-d3/
+Code: https://github.com/zachcp/simplecomponent
+Example: http://zachcp.github.io/simplecomponent/
+
