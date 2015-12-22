@@ -31,7 +31,7 @@ Much of the time, a `render` function will be a `pure function`. If you pass the
 
 ## The Three Ways
 
-There's three ways to create a `component`. 
+There're three ways to create a `component`. 
 
 Ordered by increasing complexity, they are:
    1. **via a simple render function** - data in as parameters, and it returns HTML.
