@@ -34,7 +34,7 @@ We want the handler to:
     [db _]
    
     ;; kick off the GET, making sure to supply a callback for success and failure
-    (ajax.core/GET
+    (GET
       "http://json.my-endpoint.com/blah"
       {:handler       #(dispatch [:process-response %1])   ;; further dispatch !!
        :error-handler #(dispatch [:bad-response %1])})     ;; further dispatch !!
