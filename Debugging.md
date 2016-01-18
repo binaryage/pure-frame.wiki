@@ -179,4 +179,4 @@ Do you see the dominos?
 
 If the functions you are tracing take large data-structures as parameters, or return large values, then you will be asking clairvoyant to push/log a LOT of data into the js/console. This can take a while and might mean devtools takes a lot of RAM.  
 
-For example, if your `app-db` was big and complicated, then you might want to use `path` middleware to ensure that your event-handers did not get the entire `app-db` as a parameter (this is probably a good idea anyhow) because logging `app-db` to js/console might take a while (and not be that useful).  
+For example, if your `app-db` was big and complicated, you might use `path` middleware to "narrow" that part of `app-db` passed into your event handler because logging all of `app-db` to js/console might take a while (and not be that useful).  
