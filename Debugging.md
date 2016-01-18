@@ -178,3 +178,5 @@ Do you see the dominos?
 ## Warning
 
 If the functions you are tracing take large data-structures as parameters, or return large values, then you will be asking clairvoyant to push/log a LOT of data into the js/console. This can take a while and might mean devtools takes a lot of RAM.  
+
+To avoid problems, if your `app-db` was big and complicated, then you might want to use `path` middleware to ensure that your event-handers did not get the entire `app-db` as a parameter (this is probably a good idea anyhow). 
