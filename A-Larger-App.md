@@ -69,17 +69,17 @@ A high level reagent view has a subscription to :active-panel and will switch to
           "Here" ])
 
 (defn panel2
-   []
-   [:div "There"])
+ []
+ [:div "There"])
 
 (defn high-level-view
-   []
-   (let [active  (subscribe [:active-panel])]
-      (fn []
-         [:div
-             [:div.title   "Heading"]
-            (condp = @active                ;; or you could look up in a map
-               :panel1   [panel1]
-               :panel2   [panel2])])))
+  []
+  (let [active  (subscribe [:active-panel])]
+    (fn []
+      [:div
+       [:div.title   "Heading"]
+         (condp = @active                ;; or you could look up in a map
+           :panel1   [panel1]
+           :panel2   [panel2])])))
 ```
 
