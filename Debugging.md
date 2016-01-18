@@ -175,8 +175,6 @@ Load your app, and open the dev-tools console.  Make an event happen (click a bu
 
 Do you see the dominos?
 
-XXX Point out Debugging Event Handlers  page
+## Warning
 
-XXX talk about [:pre ]
-
-XXX beware very large props (parameters)  ... will cause Chrome to use a lot of memory in devtools. 
+If the functions you are tracing take large data-structures as parameters, or return large values, then you will be asking clairvoyant to push/log a LOT of data into the js/console. This can take a while and might mean devtools takes a lot of RAM.  
