@@ -67,7 +67,7 @@ This pattern has been independently discovered my many. To my knowledge, [this d
 
 ## Code Credit
 
-The example above was developed by @jhchabran in this gist:
+The example gmaps code above was developed by @jhchabran in this gist:
 https://gist.github.com/jhchabran/e09883c3bc1b703a224d#file-2_google_map-cljs
 
 ## Further Examples
