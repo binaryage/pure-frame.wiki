@@ -166,7 +166,7 @@ Here's a rewrite in which the hiccup is less literal and more generated:
   (into [:div] (map greet members)))
 ```
 
-When called with 3 parameters, the `1` and `1b` versions of this function return the same hiccup:
+When called with 3 parameters, both versions of this function return the same hiccup:
 ```clj
 (= (greet-family-round   "Mum" "Dad" "Aunt Edith") 
    (greet-family-round-2 "Mum" "Dad" "Aunt Edith"))
