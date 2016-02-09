@@ -1,10 +1,4 @@
-***
-
-### Attention! This page is still under construction! What's written here could be misleading, out of date, incorrect, or just plain wrong.
-
-***
-
-**N.B. This tutorial relies on knowledge and understanding of re-frame and Reagent. It's recommended to become comfortable with the other material in the wiki before reading this tutorial.**
+**N.B. This tutorial relies on knowledge and understanding of re-frame and Reagent. It's recommended to become comfortable with the other material in the wiki before reading this tutorial.** This page is a first draft.
 
 ## Introduction
 
