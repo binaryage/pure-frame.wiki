@@ -41,7 +41,7 @@ Instead you should do this:
   ```
 
 
-### 2. How do I get props in component-will-recieve-props
+### 2. How do I get props in component-will-receive-props
 
 **Question**
 
