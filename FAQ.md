@@ -243,13 +243,13 @@ or
 
 **Question**
 
-If I `dispatch` an event object (in a view), by the time it get to the event handler it is nullified. Am I doing something wrong? 
+If I `dispatch` a js event object (from a view), it is nullified by the time it gets to the event-handler. What gives? 
 
 **Answer**
 
 So there's two things to say about this:
-- if you want to use a react event object in an event handler, you must call `(.persist event)` before the `dispatch`. React recycles events (using a pool), and event handlers run async.  
-- it is probably more idiomatic to extract the necessary contents from the event and to send just that data along in the event, rather than the js event object itself. When your events are pure, simple cljs data (ie. rather than js objects) testing and debugging will become easier. 
+- if you want to `dispatch` a react js event object in an event handler, you must call `(.persist event)` before the `dispatch`. React recycles events (using a pool), and re-frame event handlers run async.  
+- it is probably more idiomatic to extract the salient data from the event and `dispatch` that, rather than the js event object itself. When you `dispatch` pure, simple cljs data (ie. rather than js objects) testing and debugging will become easier. 
 
 ### N. Can I Add An FAQ Entry?
 
