@@ -238,6 +238,19 @@ or
 [:pre (with-out-str (pprint (:part @re-frame.db/app-db)))]    ;; see a part of it!
 ```
 
+
+### 6. Dispatched Events Are Null
+
+**Question**
+
+If I `dispatch` an event object (in a view), by the time it get to the event handler it is nullified. Am I doing something wrong? 
+
+**Answer**
+
+So there's two things to say about this:
+- if you want to use a react event object in an event handler, you must call `(.persist event)` before the `dispatch`. React recycles events (using a pool), and event handlers run async.  
+- it is probably more idiomatic to extract the necessary contents from the event and to send just that data along in the event, rather than the js event object itself. When your events are pure, simple cljs data (ie. rather than js objects) testing and debugging will become easier. 
+
 ### N. Can I Add An FAQ Entry?
 
 **Question**
