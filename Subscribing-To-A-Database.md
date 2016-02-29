@@ -119,7 +119,9 @@ With some extra work, we could keep a register of all current queries and reissu
 Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`. We a future release of re-frame, we'll fix that.  
 
 
+### combining this with dynamic subscriptions
 
+XXX
 
 
 
