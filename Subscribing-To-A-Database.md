@@ -85,7 +85,9 @@ Enough fluffing about, here's a sketch:
 (re-frame/register-sub
   :items
   (fn [db [_ type]
-    (let  [token  (issue-items-query! type  :on-success #(re-frame/dispatch [:write-to  [:some :path])])]
+    (let  [token  (issue-items-query! 
+                    type  
+                    :on-success #(re-frame/dispatch [:write-to  [:some :path])])]
       (reagent/make-reaction
         (fn [] (get-in @db [:some :path] []))
         :on-dispose #(do (terminate-items-query! query-token)
