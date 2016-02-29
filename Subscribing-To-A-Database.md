@@ -1,0 +1,128 @@
+THIS PAGE IS CURRENTLY UNDER DEVELOPMENT
+
+This article describes a light and simple pattern for wiring database queries into a re-frame app.  More specifically, it 
+describes how to "subscribe" to data in a remote database.
+
+The One True Source
+===================
+
+In the reference implementation of re-frame, apps have a single source of data called `app-db`.  
+
+The re-frame README asks you to imagine `app-db` as 
+something of an in-memory database. You query it (via subscriptions) and transactionaly update it (via event handlers). 
+Sometimes the updates are simple and CRUD-like and sometimes the queries are complicated, involving the 
+equivalent of `select` with `where` clauses and `sorting` and `limits`. 
+
+Components Don't Know, Don't Care
+=================================
+
+In the re-frame approach, Components, of course, never know of `app-db's` existence, much less its structure. 
+
+Instead, they 'subscribe' somewhat declaratively to 
+data, perhaps like this `(subscribe [:something "blah"])`, and that allows Components to magically 
+obtain a stream of "something values", but from whence they know not, and care not.
+
+A 2nd Source
+============
+
+But SPAs are seldom completely self contained from a data point of view.  There'll likely be a 
+remote source of data in the mix and, often, that source 
+is completely central to the app's function.
+
+So, how do we integrate remote data into an app when re-frame seems to demand that 
+there be only one source of data: `app-db`?  A good question.
+
+Let's explore it by making the question more concrete: how could we write a Component which    
+displays a collection of `items`, when those items come from a remote database? 
+Imagine they should be obtained via a `select id, price, description from items where type="see through"` 
+across on the remote database.
+
+Well, `re-frame` Components always obtain data via a subscription. Always.  So 
+our Component is going to `(subscribe [:items "see through"])`. A subscription handler will deliver the items.
+
+```
+(re-frame/register-sub
+  :items
+  (fn [db [_ type]
+    ...))
+```
+
+Which is fine, except we haven't solved this problem at all, have we?  We've just transferred 
+the problem away from the Component and into the subscription handler? 
+
+Well, yes, we have and isn't that a fine thing!!  That's precisly what we want from our 
+subscription handlers ... to manage how the data is sourced. To hide that from the Component. Well done us!
+
+Our Subscription Handlers Job
+=============================
+
+What the subscription handler has to do is:
+   1. Upon being required to provide item data, it has to issue 
+      a query to the remote database. See the select statement above. Or perhaps it
+      will be done Restfully. Or something. But it knows how to issue that query. 
+   2. It will organise that when this async query returns values, that they are placed
+      into `app-db`, at some path. In the meantime, it will ensure that the absence of 
+      results is  handled in a way that makes the Component's job easier. 
+   3. It will return, to the Component, a reference to that path within `app-db`, so 
+      that when the query results
+      arrive, they will flow through into the component. It needs those items, so it can display them.
+   4. It will detect when the Component no longer requires the subscription, and it will 
+      clean up.  Get rid of all those now-unneeded items. 
+      
+I'll show you how to code this in minute, but first notice what's happening.  In many respects, 
+`app-db` is 
+still acting as the single source of data.  The subscription handler is organising for
+the right remote data to "flow" into `app-db` when it is required. And, equally, to be cleaned up when no longer required. 
+
+Also, by putting ALL data into `app-db`, it is available to event handlers as well, 
+should they need it,
+when servicing events.  Were this data held off in a separate place, other than `app-db`, it wouldn't be 
+available in this way.  
+
+Some Code
+=========
+
+Enough fluffing about, here's a sketch: 
+```
+(re-frame/register-sub
+  :items
+  (fn [db [_ type]
+    (let  [token  (issue-items-query! type  :on-success #(dispatch [:write-to  [:some :path])])]
+      (make-reaction
+        (fn [] (get-in @db [:some :path] []))
+        :on-dispose #(do (terminate-items-query! query-token)
+                       (rf/dispatch [:cleanup-query [:some :path]))))
+```
+
+A few things to notice:
+1. You have to write  `issue-items-query!`. Is that Restfully done? 
+2. We do not issue the query via a `dispatch` because, to me, it 
+   isn't an event. But we most certainly do 
+   handle the arrival of query results via an event handler. That to me 
+   is an external event happening to the system. This handler can curate
+   the arriving data in whatever way makes sense.
+3. we use the `make-reaction` function to create a reaction which will return 
+   that place where query results are to be placed. 
+4. We use the `on-dispose` callback on the reaction to do any cleanup work
+   when we realize that the subscription is no longer needed. 
+
+What To Like
+============
+
+There's a lot to like about the flexibility of this approach:
+1. If you are using rethinkdb which supports queries which yield "change feeds", rather than one off query result, you have to actively close such queries, when they are no longer needed. That's easy to do in our cleanup code.
+2. 
+
+
+Problems 
+========
+
+
+      
+
+
+
+
+
+
+
