@@ -1,4 +1,4 @@
-THIS PAGE IS CURRENTLY UNDER DEVELOPMENT
+> **NOTE**: THIS PAGE IS CURRENTLY UNDER DEVELOPMENT
 
 This article describes a light and simple pattern for wiring database queries into a re-frame app.  More specifically, it 
 describes how to "subscribe" to data in a remote database.
@@ -9,7 +9,7 @@ The One True Source
 In the reference implementation of re-frame, apps have a single source of data called `app-db`.  
 
 The re-frame README asks you to imagine `app-db` as 
-something of an in-memory database. You query it (via subscriptions) and transactionaly update it (via event handlers). 
+something of an in-memory database. You query it (via subscriptions) and transactionally update it (via event handlers). 
 Sometimes the updates are simple and CRUD-like and sometimes the queries are complicated, involving the 
 equivalent of `select` with `where` clauses and `sorting` and `limits`. 
 
@@ -35,11 +35,12 @@ there be only one source of data: `app-db`?  A good question.
 Let's explore it by making the question more concrete: how could we write a Component which    
 displays a collection of `items`, when those items come from a remote database? 
 Imagine they should be obtained via a `select id, price, description from items where type="see through"` 
-across on the remote database.
+across on that remote database.
 
 Well, `re-frame` Components always obtain data via a subscription. Always.  So 
 our Component is going to `(subscribe [:items "see through"])`. A subscription handler will deliver the items.
 
+Somewhere a subscription handler will be defined:
 ```
 (re-frame/register-sub
   :items
@@ -50,16 +51,17 @@ our Component is going to `(subscribe [:items "see through"])`. A subscription h
 Which is fine, except we haven't solved this problem at all, have we?  We've just transferred 
 the problem away from the Component and into the subscription handler? 
 
-Well, yes, we have and isn't that a fine thing!!  That's precisly what we want from our 
+Well, yes, we have and isn't that a fine thing!!  That's precisely what we want from our 
 subscription handlers ... to manage how the data is sourced. To hide that from the Component. Well done us!
 
 Our Subscription Handlers Job
 =============================
 
-What the subscription handler has to do is:
+Here's what the subscription handler has to do:
    1. Upon being required to provide item data, it has to issue 
       a query to the remote database. See the select statement above. Or perhaps it
       will be done Restfully. Or something. But it knows how to issue that query. 
+      It looks after it.
    2. It will organise that when this async query returns values, that they are placed
       into `app-db`, at some path. In the meantime, it will ensure that the absence of 
       results is  handled in a way that makes the Component's job easier. 
@@ -70,14 +72,13 @@ What the subscription handler has to do is:
       clean up.  Get rid of all those now-unneeded items. 
       
 I'll show you how to code this in minute, but first notice what's happening.  In many respects, 
-`app-db` is 
-still acting as the single source of data.  The subscription handler is organising for
-the right remote data to "flow" into `app-db` when it is required. And, equally, to be cleaned up when no longer required. 
+`app-db` is still acting as the single source of data.  The subscription handler is organising for
+the right remote data to "flow" into `app-db` when it is required. And, equally, to be cleaned 
+up when no longer required. 
 
 Also, by putting ALL data into `app-db`, it is available to event handlers as well, 
-should they need it,
-when servicing events.  Were this data held off in a separate place, other than `app-db`, it wouldn't be 
-available in this way.  
+should they need it when servicing events.  Were this data held off in a separate place, other 
+than `app-db`, it wouldn't be available in this way.  
 
 Some Code
 =========
@@ -87,11 +88,11 @@ Enough fluffing about, here's a sketch:
 (re-frame/register-sub
   :items
   (fn [db [_ type]
-    (let  [token  (issue-items-query! type  :on-success #(dispatch [:write-to  [:some :path])])]
-      (make-reaction
+    (let  [token  (issue-items-query! type  :on-success #(re-frame/dispatch [:write-to  [:some :path])])]
+      (reagent/make-reaction
         (fn [] (get-in @db [:some :path] []))
         :on-dispose #(do (terminate-items-query! query-token)
-                       (rf/dispatch [:cleanup-query [:some :path]))))
+                       (re-frame/dispatch [:cleanup-query [:some :path]))))
 ```
 
 A few things to notice:
@@ -109,16 +110,16 @@ A few things to notice:
 What To Like
 ============
 
-There's a lot to like about the flexibility of this approach:
-1. If you are using rethinkdb which supports queries which yield "change feeds", rather than one off query result, you have to actively close such queries, when they are no longer needed. That's easy to do in our cleanup code.
-2. 
+There's a lot to like about the flexibility of this approach. For example, if you are using rethinkdb, which supports queries which yield "change feeds", rather than one off query result, you have to actively close such queries, when they are no longer needed. That's easy to do in our cleanup code.
 
+We can control how data "flows" out of the query into `app-db`. 
+
+With some extra work, we could keep a register of all current queries and reissue them, if ever we noticed that we'd lost internet connection, and then regained it. 
 
 Problems 
 ========
 
-
-      
+Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`. We a future release of re-frame, we'll fix that.  
 
 
 
