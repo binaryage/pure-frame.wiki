@@ -3,8 +3,8 @@
 This article describes a light and simple pattern for wiring database queries into a re-frame app.  More specifically, it 
 describes how to "subscribe" to data in a remote database.
 
-The One True Source
-===================
+### The One True Source
+
 
 In the reference implementation of re-frame, apps have a single source of data called `app-db`.  
 
@@ -13,8 +13,8 @@ something of an in-memory database. You query it (via subscriptions) and transac
 Sometimes the updates are simple and CRUD-like and sometimes the queries are complicated, involving the 
 equivalent of `select` with `where` clauses and `sorting` and `limits`. 
 
-Components Don't Know, Don't Care
-=================================
+
+### Components Don't Know, Don't Care
 
 In the re-frame approach, Components, of course, never know of `app-db's` existence, much less its structure. 
 
@@ -22,8 +22,7 @@ Instead, they 'subscribe' somewhat declaratively to
 data, perhaps like this `(subscribe [:something "blah"])`, and that allows Components to magically 
 obtain a stream of "something values", but from whence they know not, and care not.
 
-A 2nd Source
-============
+### A 2nd Source
 
 But SPAs are seldom completely self contained from a data point of view.  There'll likely be a 
 remote source of data in the mix and, often, that source 
@@ -54,8 +53,7 @@ the problem away from the Component and into the subscription handler?
 Well, yes, we have and isn't that a fine thing!!  That's precisely what we want from our 
 subscription handlers ... to manage how the data is sourced. To hide that from the Component. Well done us!
 
-Our Subscription Handlers Job
-=============================
+### Our Subscription Handlers Job
 
 Here's what the subscription handler has to do:
    1. Upon being required to provide item data, it has to issue 
@@ -80,8 +78,7 @@ Also, by putting ALL data into `app-db`, it is available to event handlers as we
 should they need it when servicing events.  Were this data held off in a separate place, other 
 than `app-db`, it wouldn't be available in this way.  
 
-Some Code
-=========
+### Some Code
 
 Enough fluffing about, here's a sketch: 
 ```
@@ -107,8 +104,7 @@ A few things to notice:
 4. We use the `on-dispose` callback on the reaction to do any cleanup work
    when we realize that the subscription is no longer needed. 
 
-What To Like
-============
+### What To Like
 
 There's a lot to like about the flexibility of this approach. For example, if you are using rethinkdb, which supports queries which yield "change feeds", rather than one off query result, you have to actively close such queries, when they are no longer needed. That's easy to do in our cleanup code.
 
@@ -116,8 +112,7 @@ We can control how data "flows" out of the query into `app-db`.
 
 With some extra work, we could keep a register of all current queries and reissue them, if ever we noticed that we'd lost internet connection, and then regained it. 
 
-Problems 
-========
+### Problems 
 
 Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`. We a future release of re-frame, we'll fix that.  
 
