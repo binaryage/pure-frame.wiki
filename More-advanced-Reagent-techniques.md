@@ -74,7 +74,7 @@ but, when I inspect the rendered HTML in the browser, there is no `colspan` prop
 https://github.com/reagent-project/reagent/issues/199
 
 
-### 3. Using CommonJS modules
+### 4. Using CommonJS modules
 
 **Question**
 
