@@ -1,10 +1,9 @@
 > **NOTE**: THIS PAGE IS CURRENTLY UNDER DEVELOPMENT
 
 This article describes a simple pattern for wiring database queries into a re-frame app. It 
-describes how you can "subscribe" to data in a remote database in a clean way. 
+describes how you can "subscribe" to data in a remote database in a clean and flexible way. 
 
-### The One True Source
-
+### There Can Be Only One? 
 
 In the reference implementation of re-frame, apps have a single source of data called `app-db`.  
 
@@ -18,22 +17,24 @@ equivalent of `select` with `where` clauses and `sorting` and `limits`.
 
 Components/Views never know of `app-db's` structure, much less its existence. 
 
-Instead, they 'subscribe' somewhat declaratively to 
-data, perhaps like this `(subscribe [:something "blah"])`, which allows Components to 
-obtain a stream of updates to "something", while knowing nothing about the source of the data.  
+Instead, they 'subscribe', somewhat declaratively, to 
+data, perhaps like this `(subscribe [:something "blah"])`, and that allows Components to 
+obtain a stream of updates to "something", all the while knowing nothing about whence it came. 
 
 ### A 2nd Source
 
-SPAs are seldom completely self contained from a data point of view. And, obviously, there is a continuum between apps which are truly standalone data-wise, and those which are so remote-data-centric that it is utterly central to the app's function.  In this article, we're exploring the remote-data-centric end of things. 
+All good but ...
 
-And just to be clear, when I'm talking about remote-data, I'm thinking of remote databases like firebase, rethinkdb, Postgress, Datomic, etc.  Data sources that we want to query and mutate.
+SPAs are seldom completely self contained from a data point of view. There's a continuum between apps which are truly standalone data-wise, and those which are so remote-data-centric that it is utterly central to the app's function.  In this article, we're exploring more the remote-data-centric end of things. 
 
-So, the question is: how would we integrate this kind of remote data into an app when re-frame requires only one source of data: `app-db`?
+And just to be clear, when I'm talking about remote-data, I'm thinking of remote databases like firebase, rethinkdb, Postgress, Datomic, etc.  Data sources that the app must query and mutate.
+
+So, the question is: how would we integrate this kind of remote data into an app when re-frame requires only one source of data: `app-db`?  How do we introduce a second or even third source of data?
 
 By way of explanation, let's deal with a more concrete version of that question: how could we wire up a Component which    
 displays a collection of `items`, when those items come from a remote database? 
 
-In your minds eye, imagine that these items should be obtained via a `select id, price, description from items where type="see through"` across on that remote database.
+In your minds eye, imagine that these items should be obtained via a `select id, price, description from items where type="see through"` on that remote database.
 
 ### Always Via A Subscription
 
@@ -52,7 +53,7 @@ Which is fine ... except we haven't solved this problem at all, have we?  We've 
 the problem away from the Component and into the subscription handler? 
 
 Well, yes, we have and isn't that a fine thing!!  That's precisely what we want from our 
-subscription handlers ... to manage how the data is sourced. To hide that from the Component. Well done us!
+subscription handlers ... to manage how the data is sourced. To hide that from the Component. Well done, us!
 
 ### Our Subscription Handlers Job
 
@@ -69,10 +70,10 @@ I'll give code in a minute, but first, let's describe the how the subscription h
       In the meantime, it will ensure that the absence of 
       results is also communicated to the Component's, so perhaps it can display "Loading ...". 
 
-   3. It will return, to the Component, a reference to that path within `app-db`, so 
+   3. The subscription handler will return, to the Component, a reference to that path within `app-db`, so 
       that when the query results eventually arrive, they will flow through into the component for display.
 
-   4. It will detect when the Component no longer requires the subscription, and it will 
+   4. The subscription handler will detect when the Component no longer requires the subscription, and it will 
       clean up, getting rid of those now-unneeded items, and sorting out any stateful 
       database connection issues. 
       
@@ -81,12 +82,12 @@ Notice what's happening here.  In many respects,
 the right remote data to "flow" into `app-db` at a certain path, when it is required. And, equally, for this data to be cleaned up when its no longer required.
 
 Also, notice that by putting ALL data into `app-db`, it is available to event handlers as well, 
-should they need it when servicing events.  Were this data held off in a separate place, other 
-than `app-db`, it wouldn't be available in this useful way.  
+should they need it when servicing events (event handlers get `db` as a parameter, right?).  
+Were this data held off in a separate place, other than `app-db`, it wouldn't be available in this useful way.  
 
 ### Some Code
 
-Enough fluffing about, here's a code sketch: 
+Enough fluffing about with words, here's a code sketch for our subscription handler:
 ```clj
 (re-frame/register-sub
   :items
@@ -108,16 +109,16 @@ A few things to notice:
    isn't an event. But we most certainly do 
    handle the arrival of query results via a `dispatch` and associated event handler. That to me 
    is an external event happening to the system. This handler can curate
-   the arriving data in whatever way makes sense. Maybe it does nothing more than a `assoc` into 
+   the arriving data in whatever way makes sense. Maybe it does nothing more than to `assoc` into 
    a `app-db` path, or maybe this is a rethinkdb changefeed subscription and your event handler 
    will have to collapse the newly arriving data with what has previously been returned. Do what 
-   needs to be done in that event handler.
+   needs to be done in that event handler, but just organise for the right data to be put into the right path.
 
-3. we use Reagent's `make-reaction` function to create a reaction which will return 
+3. We use Reagent's `make-reaction` function to create a reaction which will return 
    that place within `app-db` where the query results are to be placed. 
 
 4. We use the `on-dispose` callback on this reaction to do any cleanup work
-   when the subscription is no longer needed.
+   when the subscription is no longer needed. Clean up `app-db`?  Clean up the database connection
 
 ### What To Like
 
