@@ -24,21 +24,24 @@ obtain a stream of updates to "something", while knowing nothing about the sourc
 
 ### A 2nd Source
 
-But SPAs are seldom completely self contained from a data point of view.  There's a continuum between apps which are truly standalone data-wise, and those for which a remote source of data is so critical that it is completely central to the app's function. 
+SPAs are seldom completely self contained from a data point of view. And, obviously, there is a continuum between apps which are truly standalone data-wise, and those which are so remote-data-centric that this remote data is utterly central to the app's function.  In this article, we're exploring the remote-data-centric end of things. 
 
-So, the question is: how do we integrate remote data into an app when re-frame seems to require that 
+And just to be clear, when I'm talking about remote-data, I'm thinking of remote databases like firebase, rethinkdb, Postgress, Datomic, etc.  Data sources that we want to query and mutate.
+
+So, the question is: how would we integrate these kinds of remote data into an app when re-frame seems to require that 
 there's only one source of data: `app-db`?
 
 By way of explanation, let's deal with a more concrete version of that question: how could we wire up a Component which    
 displays a collection of `items`, when those items come from a remote database? 
 
-Imagine these items should be obtained via a `select id, price, description from items where type="see through"` 
-across on that remote database.
+In you minds eye, imagine that these items should be obtained via a `select id, price, description from items where type="see through"` across on that remote database.
 
-Well, `re-frame` Components always obtain data via a subscription. Always.  So 
-our Component is going to `(subscribe [:items "see through"])`. A subscription handler will deliver the items.
+=== Always Via A Subscription
 
-Somewhere a subscription handler will be defined:
+In `re-frame`, Components always obtain data via a subscription. Always.  So 
+our items-showing Component is going to `(subscribe [:items "see through"])`. It is the subscription handler which will deliver the items.
+
+So, somewhere a subscription handler will be defined:
 ```
 (re-frame/register-sub
   :items
@@ -46,7 +49,7 @@ Somewhere a subscription handler will be defined:
     ...))
 ```
 
-Which is fine, except we haven't solved this problem at all, have we?  We've just transferred 
+Which is fine ... except we haven't solved this problem at all, have we?  We've just transferred 
 the problem away from the Component and into the subscription handler? 
 
 Well, yes, we have and isn't that a fine thing!!  That's precisely what we want from our 
@@ -54,22 +57,23 @@ subscription handlers ... to manage how the data is sourced. To hide that from t
 
 ### Our Subscription Handlers Job
 
-Here's what the subscription handler has to do:
+I'll present the code for our subscription handler in a minute, but first, let's be clear what we want it to do: 
 
    1. Upon being required to provide item data, it has to issue 
       a query to the remote database. See the select statement above. Or perhaps it
-      will be done Restfully. Or something. But it knows how to issue that query. 
-      It looks after it.
-   2. It will organise that when this async query returns values, that they are placed
-      into `app-db`, at some path. In the meantime, it will ensure that the absence of 
-      results is  handled in a way that makes the Component's job easier. 
+      will be done Restfully. Or via a firebase connection. Something. But it knows how to issue that query. 
+      It looks after it. 
+   2. This query will be async. The query results will arrive sometime "later". So this handler must 
+      organise that these query results are eventually placed into `app-db`, at some path. In the meantime, 
+       it will ensure that the absence of 
+      results is handled in a way that makes the Component's job easier. 
    3. It will return, to the Component, a reference to that path within `app-db`, so 
       that when the query results
       arrive, they will flow through into the component. It needs those items, so it can display them.
    4. It will detect when the Component no longer requires the subscription, and it will 
       clean up.  Get rid of all those now-unneeded items. 
       
-I'll show you how to code this in minute, but first notice what's happening.  In many respects, 
+Notice what's happening here.  In many respects, 
 `app-db` is still acting as the single source of data.  The subscription handler is organising for
 the right remote data to "flow" into `app-db` when it is required. And, equally, to be cleaned 
 up when no longer required. 
