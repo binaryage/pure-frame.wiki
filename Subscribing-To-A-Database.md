@@ -141,4 +141,13 @@ Because we are storing remote data in `app-db`, this approach is currently incom
 
 XXX
 
+### Notes from @nidu 
+
+1. If I understand the subscription snippet correctly - you will call `issue-items-query!` multiple times if you subscribe one resource multiple times, which is what i tried to avoid with counters. However this logic can be incorporated inside `issue-items-query!`.
+2. You say that initiating data fetching is not an event, but it probably should transition `app-db` into loading state which is an observable state change.
+
+### Thanks To
+
+@nidu for his valuable comments and insights on this material
+
 
