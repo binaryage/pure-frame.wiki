@@ -24,17 +24,16 @@ obtain a stream of updates to "something", while knowing nothing about the sourc
 
 ### A 2nd Source
 
-SPAs are seldom completely self contained from a data point of view. And, obviously, there is a continuum between apps which are truly standalone data-wise, and those which are so remote-data-centric that this remote data is utterly central to the app's function.  In this article, we're exploring the remote-data-centric end of things. 
+SPAs are seldom completely self contained from a data point of view. And, obviously, there is a continuum between apps which are truly standalone data-wise, and those which are so remote-data-centric that it is utterly central to the app's function.  In this article, we're exploring the remote-data-centric end of things. 
 
 And just to be clear, when I'm talking about remote-data, I'm thinking of remote databases like firebase, rethinkdb, Postgress, Datomic, etc.  Data sources that we want to query and mutate.
 
-So, the question is: how would we integrate these kinds of remote data into an app when re-frame seems to require that 
-there's only one source of data: `app-db`?
+So, the question is: how would we integrate this kind of remote data into an app when re-frame requires only one source of data: `app-db`?
 
 By way of explanation, let's deal with a more concrete version of that question: how could we wire up a Component which    
 displays a collection of `items`, when those items come from a remote database? 
 
-In you minds eye, imagine that these items should be obtained via a `select id, price, description from items where type="see through"` across on that remote database.
+In your minds eye, imagine that these items should be obtained via a `select id, price, description from items where type="see through"` across on that remote database.
 
 ### Always Via A Subscription
 
@@ -57,55 +56,57 @@ subscription handlers ... to manage how the data is sourced. To hide that from t
 
 ### Our Subscription Handlers Job
 
-I'll present the code for our subscription handler in a minute, but first, let's be clear what we want it to do: 
+I'll give code in a minute, but first, let's describe the how the subscription handler will work: 
 
    1. Upon being required to provide item data, it has to issue 
       a query to the remote database. See the select statement above. Or perhaps it
-      will be done Restfully. Or via a firebase connection. Something. But it knows how to issue that query. 
-      It looks after it. 
-   2. This query will be async. The query results will arrive sometime "later". So this handler must 
-      organise that these query results are eventually placed into `app-db`, at some path. In the meantime, 
-       it will ensure that the absence of 
-      results is handled in a way that makes the Component's job easier. 
+      will be done Restfully. Or via a firebase connection. Something. But it is the 
+      subscription handlers job to know how to do this.  
+      
+   2. The laws of physics demand that this query be async. The query results will arrive 
+      sometime "later". So this handler must 
+      organise that the query results are eventually placed into `app-db`, at some known path. 
+      In the meantime, it will ensure that the absence of 
+      results is also communicated to the Component's, so perhaps it can display "Loading ...". 
    3. It will return, to the Component, a reference to that path within `app-db`, so 
-      that when the query results
-      arrive, they will flow through into the component. It needs those items, so it can display them.
+      that when the query results eventually
+      arrive, they will flow through into the component for display.
    4. It will detect when the Component no longer requires the subscription, and it will 
-      clean up.  Get rid of all those now-unneeded items. 
+      clean up, getting rid of those now-unneeded items, and sorting out any stateful 
+      database connection issues. 
       
 Notice what's happening here.  In many respects, 
 `app-db` is still acting as the single source of data.  The subscription handler is organising for
-the right remote data to "flow" into `app-db` when it is required. And, equally, to be cleaned 
-up when no longer required. 
+the right remote data to "flow" into `app-db` at a certain path, when it is required. And, equally, for this data to be cleaned up when its no longer required.
 
-Also, by putting ALL data into `app-db`, it is available to event handlers as well, 
+Also, notice that by putting ALL data into `app-db`, it is available to event handlers as well, 
 should they need it when servicing events.  Were this data held off in a separate place, other 
-than `app-db`, it wouldn't be available in this way.  
+than `app-db`, it wouldn't be available in this useful way.  
 
 ### Some Code
 
-Enough fluffing about, here's a sketch: 
+Enough fluffing about, here's a code sketch: 
 ```
 (re-frame/register-sub
   :items
   (fn [db [_ type]
-    (let  [token  (issue-items-query! 
-                    type  
-                    :on-success #(re-frame/dispatch [:write-to  [:some :path])])]
+    (let  [query-token  (issue-items-query! 
+                          type  
+                          :on-success #(re-frame/dispatch [:write-to  [:some :path])])]
       (reagent/make-reaction
         (fn [] (get-in @db [:some :path] []))
         :on-dispose #(do (terminate-items-query! query-token)
-                       (re-frame/dispatch [:cleanup-query [:some :path]))))
+                       (re-frame/dispatch [:items-cleanup [:some :path]))))
 ```
 
 A few things to notice:
 
-1. You have to write  `issue-items-query!`. Is that Restfully done? 
+1. You have to write  `issue-items-query!`.  Are you making a Restful GET? Are you writing json packets down a websocket? The query has to be made. 
 2. We do not issue the query via a `dispatch` because, to me, it 
    isn't an event. But we most certainly do 
-   handle the arrival of query results via an event handler. That to me 
+   handle the arrival of query results via a `dispatch` and associated event handler. That to me 
    is an external event happening to the system. This handler can curate
-   the arriving data in whatever way makes sense.
+   the arriving data in whatever way makes sense. Maybe it does nothing more than a `assoc` into this path, or maybe this is a rethinkdb changefeed subscription and your event handler will have to carefully collapse the newly arriving data with what has previously been returned. Do what needs to be done in that event handler.
 3. we use the `make-reaction` function to create a reaction which will return 
    that place where query results are to be placed. 
 4. We use the `on-dispose` callback on the reaction to do any cleanup work
