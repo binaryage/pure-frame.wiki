@@ -32,10 +32,9 @@ And just to be clear, when I'm talking about remote-data, I'm thinking of remote
 
 So, the question is: how would we integrate this kind of remote data into an app when re-frame has only one source of data: `app-db`?  How do we introduce a second or even third source of data?  How would we `subscribe` to that data, and how would we `update` that data?
 
-By way of explanation, let's explore a concrete version of that question: how could we wire up a Component which    
-displays a collection of `items`, when those items come from a remote database? 
+By way of explanation, let's explore a concrete version of that question: how could we wire up a Component which displays a collection of `items`, when those items come from a remote database? 
 
-In your minds eye, imagine the items would be obtained via a query against that remote database: `select id, price, description from items where type="see through"`.
+In your mind's eye, imagine the items would be obtained via a query against that remote database: `select id, price, description from items where type="see through"`.
 
 ### Always Via A Subscription
 
