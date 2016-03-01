@@ -1,4 +1,6 @@
+> 
 > **NOTE**: THIS PAGE IS CURRENTLY UNDER DEVELOPMENT
+>
 
 This article describes a simple pattern for wiring database queries into a re-frame app. It 
 describes how you can "subscribe" to data in a remote database in a clean and flexible way. 
