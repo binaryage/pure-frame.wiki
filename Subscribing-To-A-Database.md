@@ -88,11 +88,6 @@ Notice what's happening here.  In many respects,
 the right remote data to "flow" into `app-db` at a known, particular path, when it is needed by a 
 Component. And, equally, for this data to be cleaned up when it is no longer required.
 
-Also, notice that putting ALL interesting data into `app-db` has nice flow on effects. In particular, it means it is 
-available to event handlers, 
-should they need it when servicing events (event handlers get `db` as a parameter, right?).  
-If this item data was held in a separate place, other than `app-db`, it wouldn't be available in this useful way.  
-
 ### Some Code
 
 Enough fluffing about with words, here's a code sketch for our subscription handler:
@@ -141,6 +136,10 @@ Because query results are `dispatched` to an event handler, you have a lot of fl
 
 The whole set of pieces can be arranged and tweaked in many ways.  For example, with a bit of work, we could keep a register of all currently used queries.  And then, if ever we noticed that the app had gone offline, and then back online, we could organise to reissue all the queries again (with results flowing back into the same known paths), avoiding stale results.
 
+Also, notice that putting ALL interesting data into `app-db` has nice flow on effects. In particular, it means it is 
+available to event handlers, 
+should they need it when servicing events (event handlers get `db` as a parameter, right?).  
+If this item data was held in a separate place, other than `app-db`, it wouldn't be available in this useful way.  
 ### Problems 
 
 Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`.  In the next version of re-frame, we'll fix that by allowing only part of `app-db` to be versioned in undo/redo operations. The part which doesn't hold remote data. 
