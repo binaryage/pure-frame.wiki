@@ -135,7 +135,13 @@ With some extra work, we could keep a register of all current queries and reissu
 
 ### Problems 
 
-Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`.  In the next version of re-frame, we'll fix that.  
+Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`.  In the next version of re-frame, we'll fix that by allowing only part of `app-db` to be versioned in undo/redo operations. 
+
+### Query De-duplication 
+
+In cases where the same query is simultaneously issued from multiple places, you'd want to de-duplicate the queries.
+
+One possibility is to do this duplication in `issue-items-query!` itself. You can count `count` the duplicate queries and only clear the data when that count goes to 0. 
 
 ### Dynamic subscriptions
 
@@ -148,6 +154,6 @@ XXX
 
 ### Thanks To
 
-@nidu for his valuable comments and insights on this material
+@nidu for his very valuable comments and insights on this material
 
 
