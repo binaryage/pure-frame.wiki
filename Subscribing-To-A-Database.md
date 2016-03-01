@@ -11,7 +11,7 @@ In the reference implementation of re-frame, apps have a single source of data c
 
 The re-frame README asks you to imagine `app-db` as 
 something of an in-memory database. You query it (via subscriptions) and transactionally update it (via event handlers). 
-Sometimes the updates are simple and CRUD-like and sometimes the queries are complicated, involving the 
+Sometimes the updates are simple and CRUD-like, and sometimes the queries are complicated, involving the 
 equivalent of `select` with `where` clauses and `sorting` and `limits`. 
 
 
@@ -21,13 +21,13 @@ Components/Views never know of `app-db's` structure, much less its existence.
 
 Instead, they 'subscribe', somewhat declaratively, to 
 data, perhaps like this `(subscribe [:something "blah"])`, and that allows Components to 
-obtain a stream of updates to "something", all the while knowing nothing about whence it came. 
+obtain a stream of updates to "something", all the while knowing nothing about whence it comes. 
 
 ### A 2nd Source
 
 All good but ...
 
-SPAs are seldom completely self contained from a data point of view. There's a continuum between apps which are truly standalone data-wise, and those which are so remote-data-centric that it is utterly central to the app's function.  In this article, we're exploring more the remote-data-centric end of things. 
+SPAs are seldom completely self contained from a data point of view. There's a continuum between apps which are truly standalone data-wise, and those which are so remote-data-centric that it is utterly central to the app's function.  In this article, we're exploring more the remote-data-centric end of the continuum. 
 
 And just to be clear, when I'm talking about remote-data, I'm thinking of remote databases like firebase, rethinkdb, Postgress, Datomic, etc.  Data sources that the app must query and mutate.
 
@@ -40,8 +40,9 @@ In your minds eye, imagine that these items should be obtained via a `select id,
 
 ### Always Via A Subscription
 
-In `re-frame`, Components always obtain data via a subscription. Always.  So 
-our items-showing Component is going to `(subscribe [:items "see through"])`. It is the subscription handler which will deliver the items.
+In `re-frame`, Components always obtain data via a subscription. Always.  
+
+Our items-showing Component is going to `(subscribe [:items "see through"])`. It is the subscription handler which will deliver the items.
 
 So, somewhere a subscription handler will be defined:
 ```clj
@@ -51,18 +52,18 @@ So, somewhere a subscription handler will be defined:
     ...))
 ```
 
-Which is fine ... except we haven't solved this problem at all, have we?  We've just transferred 
+Which is fine ... except we haven't really solved this problem at all, have we?  We've just transferred 
 the problem away from the Component and into the subscription handler? 
 
-Well, yes, we have and isn't that a fine thing!!  That's precisely what we want from our 
+Well, yes, we have, and isn't that a fine thing!!  That's precisely what we want from our 
 subscription handlers ... to manage how the data is sourced. To hide that from the Component. Well done, us!
 
 ### Our Subscription Handlers Job
 
-I'll give code in a minute, but first, let's describe the how the subscription handler will work: 
+I'll give code in a minute, but first, let's describe how the subscription handler will work: 
 
    1. Upon being required to provide item data, it has to issue 
-      a query to the remote database. See the select statement above. Or perhaps it
+      a query to the remote database. See the `select` statement above. Or perhaps it
       will be done Restfully. Or via a firebase connection. Something. But it is the 
       subscription handlers job to know how to do this.  
       
@@ -83,9 +84,9 @@ Notice what's happening here.  In many respects,
 `app-db` is still acting as the single source of data.  The subscription handler is organising for
 the right remote data to "flow" into `app-db` at a certain path, when it is required. And, equally, for this data to be cleaned up when its no longer required.
 
-Also, notice that by putting ALL data into `app-db`, it is available to event handlers as well, 
+Also, notice that by putting ALL interesting data into `app-db`. That makes it available to event handlers as well, 
 should they need it when servicing events (event handlers get `db` as a parameter, right?).  
-Were this data held off in a separate place, other than `app-db`, it wouldn't be available in this useful way.  
+Were this data held in a separate place, other than `app-db`, it wouldn't be available in this useful way.  
 
 ### Some Code
 
@@ -94,7 +95,7 @@ Enough fluffing about with words, here's a code sketch for our subscription hand
 (re-frame/register-sub
   :items
   (fn [db [_ type]
-    (let  [query-token  (issue-items-query! 
+    (let  [query-token (issue-items-query! 
                           type  
                           :on-success #(re-frame/dispatch [:write-to  [:some :path])])]
       (reagent/make-reaction
@@ -120,17 +121,17 @@ A few things to notice:
    that place within `app-db` where the query results are to be placed. 
 
 4. We use the `on-dispose` callback on this reaction to do any cleanup work
-   when the subscription is no longer needed. Clean up `app-db`?  Clean up the database connection
+   when the subscription is no longer needed. Clean up `app-db`?  Clean up the database connection?
 
-### What To Like
+### Any Good?
 
-There's a lot to like about the flexibility of this approach. For example, if you are using rethinkdb, which supports queries which yield "change feeds", rather than one off query result, you have to actively close such queries, when they are no longer needed. That's easy to do in our cleanup code.
+It turns out that this is a surprisingly flexible and clean approach.  There's a lot to like about it.
 
-We can control how data "flows" out of the query into `app-db`. 
+For example, if you are using rethinkdb, which supports queries which yield "change feeds", rather than a one-off query result, you have to actively close such queries, when they are no longer needed. That's easy to do in our cleanup code.
 
-I can source some data from Postgress and some from firebase using the same pattern. 
+We can source some data from both Postgress and firebase in the one app, using the same pattern. 
 
-With some extra work, we could keep a register of all current queries and reissue them, if ever we noticed that we'd lost internet connection, and then regained it. 
+With some extra work, we could keep a register of all current queries and reissue them, if ever we noticed that we'd lost internet connection, and then regained it, avoiding stale results.
 
 ### Problems 
 
@@ -139,6 +140,5 @@ Because we are storing remote data in `app-db`, this approach is currently incom
 ### Dynamic subscriptions
 
 XXX
-
 
 
