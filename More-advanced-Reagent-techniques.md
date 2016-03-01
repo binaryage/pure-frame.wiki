@@ -73,3 +73,14 @@ but, when I inspect the rendered HTML in the browser, there is no `colspan` prop
 
 https://github.com/reagent-project/reagent/issues/199
 
+
+### 3. Using CommonJS modules
+
+**Question**
+
+I want to use some React components which are packed as CommonJS modules.  How do I do it?
+
+**Answer**
+
+http://stackoverflow.com/a/35734001
+
