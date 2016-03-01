@@ -56,6 +56,7 @@ subscription handlers ... to manage how the data is sourced. To hide that from t
 ### Our Subscription Handlers Job
 
 Here's what the subscription handler has to do:
+
    1. Upon being required to provide item data, it has to issue 
       a query to the remote database. See the select statement above. Or perhaps it
       will be done Restfully. Or something. But it knows how to issue that query. 
@@ -95,6 +96,7 @@ Enough fluffing about, here's a sketch:
 ```
 
 A few things to notice:
+
 1. You have to write  `issue-items-query!`. Is that Restfully done? 
 2. We do not issue the query via a `dispatch` because, to me, it 
    isn't an event. But we most certainly do 
