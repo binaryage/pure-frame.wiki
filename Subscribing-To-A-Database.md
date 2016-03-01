@@ -36,7 +36,7 @@ displays a collection of `items`, when those items come from a remote database?
 
 In you minds eye, imagine that these items should be obtained via a `select id, price, description from items where type="see through"` across on that remote database.
 
-=== Always Via A Subscription
+### Always Via A Subscription
 
 In `re-frame`, Components always obtain data via a subscription. Always.  So 
 our items-showing Component is going to `(subscribe [:items "see through"])`. It is the subscription handler which will deliver the items.
