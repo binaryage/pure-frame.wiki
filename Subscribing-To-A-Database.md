@@ -56,24 +56,25 @@ the problem away from the Component and into the subscription handler?
 Well, yes, we have, and isn't that a fine thing!!  That's precisely what we want from our 
 subscription handlers ... to manage how the data is sourced. To hide that from the Component.
 
-### Our Subscription Handlers Job
+### Our Subscription Handler's Job
 
 I'll give code in a minute, but first, let's describe how the subscription handler will work: 
 
    1. Upon being required to provide items, it has to issue 
-      a query to the remote database. See the `select` statement above. Or perhaps it
-      will be done Restfully. Or via a firebase connection. Something. But it is the 
-      subscription handlers job to know how to do this.  
+      a query to the remote database. Perhaps this will be done via a 
+      a RESTful GET. Or via a firebase connection. Or by pushing a JSON 
+      representation of the query down a websocket. Something. But it is the 
+      subscription handler's job to know how it is done.  
       
    2. This query be async - the  results will arrive 
-      sometime "later". So this handler must 
+      sometime "later". This handler must 
       organise for the query results to be placed into `app-db`, at some known path, when they eventually arrive.
       In the meantime, the handler might want to ensure that the absence of 
       results is also communicated to the Component, so perhaps it can display "Loading ...". 
 
    3. The subscription handler must return something to the Component. It should give back a 
       reaction to that path within `app-db`, so 
-      that when the query results eventually arrive, they will flow through into the component for display.
+      that when the query results eventually arrive, they will flow through into the Component for display.
 
    4. The subscription handler will detect when the Component no longer requires the subscription - the Component 
       ceases to exist - and it will 
@@ -98,11 +99,11 @@ Enough fluffing about with words, here's a code sketch for our subscription hand
   (fn [db [_ type]
     (let  [query-token (issue-items-query! 
                           type  
-                          :on-success #(re-frame/dispatch [:write-to  [:some :path])])]
+                          :on-success #(re-frame/dispatch [:write-to  [:some :path]]))]
       (reagent/make-reaction
         (fn [] (get-in @db [:some :path] []))
         :on-dispose #(do (terminate-items-query! query-token)
-                       (re-frame/dispatch [:items-cleanup [:some :path]))))
+                         (re-frame/dispatch [:items-cleanup [:some :path]])))))))
 ```
 
 A few things to notice:
