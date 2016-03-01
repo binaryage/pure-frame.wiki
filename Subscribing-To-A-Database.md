@@ -41,7 +41,7 @@ In `re-frame`, Components always obtain data via a subscription. Always.  So
 our items-showing Component is going to `(subscribe [:items "see through"])`. It is the subscription handler which will deliver the items.
 
 So, somewhere a subscription handler will be defined:
-```
+```clj
 (re-frame/register-sub
   :items
   (fn [db [_ type]
@@ -68,9 +68,10 @@ I'll give code in a minute, but first, let's describe the how the subscription h
       organise that the query results are eventually placed into `app-db`, at some known path. 
       In the meantime, it will ensure that the absence of 
       results is also communicated to the Component's, so perhaps it can display "Loading ...". 
+
    3. It will return, to the Component, a reference to that path within `app-db`, so 
-      that when the query results eventually
-      arrive, they will flow through into the component for display.
+      that when the query results eventually arrive, they will flow through into the component for display.
+
    4. It will detect when the Component no longer requires the subscription, and it will 
       clean up, getting rid of those now-unneeded items, and sorting out any stateful 
       database connection issues. 
@@ -86,7 +87,7 @@ than `app-db`, it wouldn't be available in this useful way.
 ### Some Code
 
 Enough fluffing about, here's a code sketch: 
-```
+```clj
 (re-frame/register-sub
   :items
   (fn [db [_ type]
@@ -102,15 +103,21 @@ Enough fluffing about, here's a code sketch:
 A few things to notice:
 
 1. You have to write  `issue-items-query!`.  Are you making a Restful GET? Are you writing json packets down a websocket? The query has to be made. 
+
 2. We do not issue the query via a `dispatch` because, to me, it 
    isn't an event. But we most certainly do 
    handle the arrival of query results via a `dispatch` and associated event handler. That to me 
    is an external event happening to the system. This handler can curate
-   the arriving data in whatever way makes sense. Maybe it does nothing more than a `assoc` into this path, or maybe this is a rethinkdb changefeed subscription and your event handler will have to carefully collapse the newly arriving data with what has previously been returned. Do what needs to be done in that event handler.
-3. we use the `make-reaction` function to create a reaction which will return 
-   that place where query results are to be placed. 
-4. We use the `on-dispose` callback on the reaction to do any cleanup work
-   when we realize that the subscription is no longer needed. 
+   the arriving data in whatever way makes sense. Maybe it does nothing more than a `assoc` into 
+   a `app-db` path, or maybe this is a rethinkdb changefeed subscription and your event handler 
+   will have to collapse the newly arriving data with what has previously been returned. Do what 
+   needs to be done in that event handler.
+
+3. we use Reagent's `make-reaction` function to create a reaction which will return 
+   that place within `app-db` where the query results are to be placed. 
+
+4. We use the `on-dispose` callback on this reaction to do any cleanup work
+   when the subscription is no longer needed.
 
 ### What To Like
 
@@ -118,14 +125,15 @@ There's a lot to like about the flexibility of this approach. For example, if yo
 
 We can control how data "flows" out of the query into `app-db`. 
 
+I can source some data from Postgress and some from firebase using the same pattern. 
+
 With some extra work, we could keep a register of all current queries and reissue them, if ever we noticed that we'd lost internet connection, and then regained it. 
 
 ### Problems 
 
-Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`. We a future release of re-frame, we'll fix that.  
+Because we are storing remote data in `app-db`, this approach is currently incompatible with `undo` and `redo`.  In the next version of re-frame, we'll fix that.  
 
-
-### combining this with dynamic subscriptions
+### Dynamic subscriptions
 
 XXX
 
