@@ -1,7 +1,7 @@
 > **NOTE**: THIS PAGE IS CURRENTLY UNDER DEVELOPMENT
 
-This article describes a light and simple pattern for wiring database queries into a re-frame app.  More specifically, it 
-describes how to "subscribe" to data in a remote database.
+This article describes a simple pattern for wiring database queries into a re-frame app. It 
+describes how you can "subscribe" to data in a remote database in a clean way. 
 
 ### The One True Source
 
@@ -16,24 +16,23 @@ equivalent of `select` with `where` clauses and `sorting` and `limits`.
 
 ### Components Don't Know, Don't Care
 
-In the re-frame approach, Components, of course, never know of `app-db's` existence, much less its structure. 
+Components/Views never know of `app-db's` structure, much less its existence. 
 
 Instead, they 'subscribe' somewhat declaratively to 
-data, perhaps like this `(subscribe [:something "blah"])`, and that allows Components to magically 
-obtain a stream of "something values", but from whence they know not, and care not.
+data, perhaps like this `(subscribe [:something "blah"])`, which allows Components to 
+obtain a stream of updates to "something", while knowing nothing about the source of the data.  
 
 ### A 2nd Source
 
-But SPAs are seldom completely self contained from a data point of view.  There'll likely be a 
-remote source of data in the mix and, often, that source 
-is completely central to the app's function.
+But SPAs are seldom completely self contained from a data point of view.  There's a continuum between apps which are truly standalone data-wise, and those for which a remote source of data is so critical that it is completely central to the app's function. 
 
-So, how do we integrate remote data into an app when re-frame seems to demand that 
-there be only one source of data: `app-db`?  A good question.
+So, the question is: how do we integrate remote data into an app when re-frame seems to require that 
+there's only one source of data: `app-db`?
 
-Let's explore it by making the question more concrete: how could we write a Component which    
+By way of explanation, let's deal with a more concrete version of that question: how could we wire up a Component which    
 displays a collection of `items`, when those items come from a remote database? 
-Imagine they should be obtained via a `select id, price, description from items where type="see through"` 
+
+Imagine these items should be obtained via a `select id, price, description from items where type="see through"` 
 across on that remote database.
 
 Well, `re-frame` Components always obtain data via a subscription. Always.  So 
@@ -124,7 +123,6 @@ Because we are storing remote data in `app-db`, this approach is currently incom
 ### combining this with dynamic subscriptions
 
 XXX
-
 
 
 
