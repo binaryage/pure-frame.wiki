@@ -73,7 +73,7 @@ There'll be code in a minute, but first, let's describe how the subscription han
    2. This query be async - with the results arriving sometime "later". And when they eventually arrive, the handler must 
       organise for the query results to be placed into `app-db`, at some known, particular path. 
       In the meantime, the handler might want to ensure that the absence of 
-      results is also communicated to the Component, allowing it to display "Loading ...". 
+      results is also communicated to the Component, allowing it to display "Loading ...". [The Nine States of Design](https://medium.com/swlh/the-nine-states-of-design-5bfe9b3d6d85#.j52018nod) has some useful information on designing your application for different states that your data might be in.
 
    3. The subscription handler must return something to the Component. It should give back a 
       reaction to that known, particular path within `app-db`, so 
