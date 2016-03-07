@@ -94,14 +94,14 @@ Enough fluffing about with words, here's a code sketch for our subscription hand
 ```clj
 (re-frame/register-sub
   :items
-  (fn [db [_ type]
-    (let  [query-token (issue-items-query! 
-                          type  
-                          :on-success #(re-frame/dispatch [:write-to  [:some :path]]))]
-      (reagent/make-reaction
-        (fn [] (get-in @db [:some :path] []))
-        :on-dispose #(do (terminate-items-query! query-token)
-                         (re-frame/dispatch [:cleanup [:some :path]])))))))
+  (fn [db [_ type]]
+       (let  [query-token (issue-items-query!
+                            type
+                            :on-success #(re-frame/dispatch [:write-to  [:some :path]]))]
+         (reagent/make-reaction
+           (fn [] (get-in @db [:some :path] []))
+           :on-dispose #(do (terminate-items-query! query-token)
+                            (re-frame/dispatch [:cleanup [:some :path]]))))))
 ```
 
 A few things to notice:
@@ -162,4 +162,3 @@ XXX
 ### Thanks To
 
 @nidu for his valuable comments and insights
-
