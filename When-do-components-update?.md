@@ -168,7 +168,7 @@ You see, there's at least two definitions: `=` and `identical?`
 ;; => false                 ;; answer: different
 ```
 
-So we can see different answers to the question "has x changed?" for the same values, depending on the fucntion we use.
+So we can see different answers to the question "has x changed?" for the same values, depending on the function we use.
 
 For `props`,  `=` is used to determine if a new value have changed WRT an old value. 
 
