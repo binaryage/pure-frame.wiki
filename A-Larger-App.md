@@ -83,3 +83,11 @@ A high level reagent view has a subscription to :active-panel and will switch to
            :panel2   [panel2])])))
 ```
 
+## What About Event Ids?
+
+As an app gets bigger, you'll get clashes on event ids.   One panel will need to `dispatch` an event `:edit` and so will another.  
+
+The best solution is to use synthetic namespaces in your event ids. For example: `:some-high-level-description/event-level`.  
+
+**Key point**: just because you use that keyword above,  doesn't mean there actually has to be a cljs namespace called `some-high-level-description`.  
+
