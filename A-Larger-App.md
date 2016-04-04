@@ -91,6 +91,6 @@ Your goal should be to use event-ids which encode both the event itself (`:edit`
 
 Luckily, clojurescript provides a nice easy solution: use keywords with a synthetic namespace. Perhaps something like `:panel1/edit` and `:panel2/edit`. 
 
-You see Clojurescript allows the namespace in the keyword to be a fiction. I can have the keyword `:panel1/edit` even though `panel1.cljs` doesn't exist. 
+You see Clojurescript allows the namespace in a keyword to be a fiction. I can have the keyword `:panel1/edit` even though `panel1.cljs` doesn't exist. 
 
 Naturally, you'll take advantage of this by using keyword namespaces which are both unique and descriptive. 
