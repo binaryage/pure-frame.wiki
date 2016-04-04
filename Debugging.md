@@ -64,8 +64,18 @@ Add these to your project.clj `:dependencies`. First up a private fork of clairv
 Then the customised tracer for cljs-devtools that includes a colour choice
 [![Clojars Project](http://clojars.org/day8/re-frame-tracer/latest-version.svg)](http://clojars.org/day8/re-frame-tracer)
 
+Then to turn the tracer on in project.clj add the following to your "dev" build
 
-Next, we're going to assume that you have structured you app in the [recomended way](https://github.com/Day8/re-frame/tree/master/examples/todomvc/src/todomvc)
+```clj
+:cljsbuild {:builds [{:id "production"
+                      ....
+                      :closure-defines {:goog.DEBUG                true
+                                        "clairvoyant.core.devmode" true}
+                      }]}
+```
+
+
+Next, we're going to assume that you have structured you app in the [recommended way](https://github.com/Day8/re-frame/tree/master/examples/todomvc/src/todomvc)
 You'll need to make changes to `handlers.cljs`, `subs.cljs` and `views.cljs`. These namespaces contain the functions we want to trace. 
 
 1. At the top of each add these requires:
@@ -163,7 +173,6 @@ Do this in your project.clj file:
 :cljsbuild {:builds [{:id "production"
                       ....
                       :closure-defines {:goog.DEBUG false}
-                      :optimizations   :advanced ;; simple will not remove the tracing code
                       }]}
 ```
 
