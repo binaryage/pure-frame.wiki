@@ -85,9 +85,12 @@ A high level reagent view has a subscription to :active-panel and will switch to
 
 ## What About Event Ids?
 
-As an app gets bigger, you'll get clashes on event ids.   One panel will need to `dispatch` an event `:edit` and so will another.  
+As an app gets bigger, you'll tend to get clashes on event ids.   One panel will need to `dispatch` an `:edit` event and so will another, but the two panels will have different handlers. So how then to not have a clash? How then to distinguish between one edit event and another?
 
-The best solution is to use synthetic namespaces in your event ids. For example: `:some-high-level-description/event-level`.  
+Your goal should be to use event-ids which encode both the event itself (`:edit` ?) and the context (`:panel1` or `:panel2` ?). 
 
-**Key point**: just because you use that keyword above,  doesn't mean there actually has to be a cljs namespace called `some-high-level-description`.  
+Luckily, clojurescript provides a nice easy solution: use keywords with a synthetic namespace. Perhaps something like `:panel1/edit` and `:panel2/edit`. 
 
+You see Clojurescript allows the namespace in the keyword to be a fiction. I can have the keyword `:panel1/edit` even though `panel1.cljs` doesn't exist. 
+
+Naturally, you'll take advantage of this by using keyword namespaces which are both unique and descriptive. 
