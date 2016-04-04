@@ -67,7 +67,7 @@ Then the customised tracer for cljs-devtools that includes a colour choice
 Then to turn the tracer on in project.clj add the following to your "dev" build
 
 ```clj
-:cljsbuild {:builds [{:id "production"
+:cljsbuild {:builds [{:id "dev"
                       ....
                       :closure-defines {:goog.DEBUG                true
                                         "clairvoyant.core.devmode" true}
