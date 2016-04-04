@@ -47,7 +47,7 @@ I suggest a particular combination of technologies which, working together, will
 
 First, use clairvoyant to trace function calls and data flow. We've had a couple of Clairvoyant PRs accepted, and they make it work well for us.  We've also written a specific Clairvoyant tracer tuned for our re-frame needs. https://clojars.org/day8/re-frame-tracer. 
 
-Second, use cljs-devtools because it allows you to inspect traced data. That means you'll need to be using a very fresh version of Chrome. But it is worth it.
+Second, use cljs-devtools because it allows you to inspect traced data. <s>That means you'll need to be using a very fresh version of Chrome. But it is worth it.</s>
 
 Finally, because we want you to easily scan, parse and drill into trace data, we'll be using Chrome devtool's `console.group()` and `console.endGroup()`.
 
