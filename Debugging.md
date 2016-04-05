@@ -167,7 +167,7 @@ Luckily, it is all automatic.
 If you are using lein, do this in your `project.clj` file:
 
 ```clj
-:cljsbuild {:builds [{:id "dev"                      ;; for the development build, turn on the tracing switch
+:cljsbuild {:builds [{:id "dev"                ;; for the development build, turn on tracing
                       ....
                       :closure-defines {"clairvoyant.core.devmode" true}
                       }]}
