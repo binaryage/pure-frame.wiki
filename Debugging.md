@@ -64,15 +64,7 @@ Add these to your project.clj `:dependencies`. First up a private fork of clairv
 Then the customised tracer for cljs-devtools that includes a colour choice
 [![Clojars Project](http://clojars.org/day8/re-frame-tracer/latest-version.svg)](http://clojars.org/day8/re-frame-tracer)
 
-Then to turn the tracer on in project.clj add the following to your "dev" build
 
-```clj
-:cljsbuild {:builds [{:id "dev"
-                      ....
-                      :closure-defines {:goog.DEBUG                true
-                                        "clairvoyant.core.devmode" true}
-                      }]}
-```
 
 
 Next, we're going to assume that you have structured you app in the [recommended way](https://github.com/Day8/re-frame/tree/master/examples/todomvc/src/todomvc)
@@ -164,19 +156,24 @@ And name those event handlers:
       (reaction (:blah @db))))
 ```
 
-## Production
+## Dev vs Production - IMPORTANT
 
-It would be annoying if the clairvoyant code had to be removed for production.  ... it doesn't have to be ... 
+It would be annoying if the clairvoyant code had to be manually removed for production and reincluded for development builds. 
 
-Do this in your project.clj file:
+Luckily, it is all automatic. 
+
+**By default, our clairvoyant fork does not produce any trace!!**  You have to explicitly turn on trace for development. 
+
+If you are using lein, do this in your `project.clj` file:
+
 ```clj
-:cljsbuild {:builds [{:id "production"
+:cljsbuild {:builds [{:id "dev"                      ;; for the development build, turn on the tracing switch
                       ....
-                      :closure-defines {:goog.DEBUG false}
+                      :closure-defines {"clairvoyant.core.devmode" true}
                       }]}
 ```
 
-That will remove all the clairvoyant tracing code from your production code. 
+So, just to be clear, if you see no tracing, it is probably because you haven't successfully turned on this switch. Remember, by default our fork of clairvoyant does not insert tracing, you must explicitly turn it on. 
 
 ## The result
 
