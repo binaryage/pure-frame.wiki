@@ -156,13 +156,11 @@ And name those event handlers:
       (reaction (:blah @db))))
 ```
 
-## Dev vs Production - IMPORTANT
+## Dev vs Prod - IMPORTANT
 
-It would be annoying if the clairvoyant code had to be manually removed for production and reincluded for development builds. 
+**By default, our clairvoyant fork does not produce any trace!!** 
 
-Luckily, it is all automatic. 
-
-**By default, our clairvoyant fork does not produce any trace!!**  You have to explicitly turn on trace for development. 
+You must throw a compile-time switch for tracing to be included into development builds. 
 
 If you are using lein, do this in your `project.clj` file:
 
@@ -173,7 +171,8 @@ If you are using lein, do this in your `project.clj` file:
                       }]}
 ```
 
-So, just to be clear, if you see no tracing, it is probably because you haven't successfully turned on this switch. Remember, by default our fork of clairvoyant does not insert tracing, you must explicitly turn it on. 
+So, just to be clear, if you see no tracing when you are debugging, it is almost certainly because you haven't successfully turned on this switch. Your production builds need to nothing because, by default, all trace is compiled out of the code. 
+
 
 ## The result
 
