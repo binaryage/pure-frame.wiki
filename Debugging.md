@@ -165,7 +165,7 @@ You must throw a compile-time switch for tracing to be included into development
 If you are using lein, do this in your `project.clj` file:
 
 ```clj
-:cljsbuild {:builds [{:id "dev"                ;; for the development build, turn on tracing
+:cljsbuild {:builds [{:id "dev"            ;; for the development build, turn on tracing
                       ....
                       :closure-defines {"clairvoyant.core.devmode" true}
                       }]}
