@@ -16,7 +16,7 @@
   - [[Using Stateful JS Components]]
   - [[Macros  WIP]]
   - [[Dynamic Subscriptions]]
-  - [[I'm having Performance Problems]]
+  - [[Eek! Performance Problems]]
 
 #### General:
   - [[External Resources]]
