@@ -19,13 +19,15 @@ And imagine that you have a high level board renderer component which creates hi
 
 1. The x cord
 2. The y coord
-3. a large chunk of data representing the current state of the whole Go board, from which each of the 361 individual grid components are expected to extract what they need to render their grid position. 
+3. a chunk of data representing the current game state, from which each of the 361 individual grid components are expected to extract what they need to render their grid position. 
 
 This arrangement could be slow. 
 
-**First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  **Second**, for every one of those components, Reagent must check the props to see if they are `=` to the value last rendered (in order to see if they need to be rerendered), and that comparison via `=` is deep and expensive for the 3rd prop.  And, **third**, because, after each turn, that 3rd prop will be found to have changed, even after doing the deep and expensive `=`, and so all 361 sub components will have to be rendered, even though the grid position itself will still be rendered the same way as last time in 360 of the cases. 
+**First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  **Second**, for every one of those 361 sub-components, Reagent must then check the 3 props to see if they are `=` to the value last rendered (to determine if they need to be rerendered), and that comparison on the 3rd prop (game state) is deep and expensive. Worse, we do the same expensive check 361 times in a row, and every time we get a `false` (games state is not `=` to last time). And, **third**, because Reagent gets 361 `falses`, it will do 361 further renders despite 360 of them resulting in the same render as last time - only one one position in the gird has changed. 
 
-So, when a new stone is placed on the board at one point in the grid, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change at one point in the 19x19 grid. 
+So, when a new stone is placed on the board, and the game state changes, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change at one point in the 19x19 grid. 
+
+So, that's how you can get a performance problem:  lots of hiccup, mixed with time consuming `=` tests on props. 
 
 ## Solutions To Point 2
 
@@ -33,9 +35,9 @@ The solution is to not do the unnecessary work.  Duh!
 
 In the Go example, for each new stone placed, only one point in the Go board actually needs to be rerendered, and yet our code asked Reagent to chew a lot of CPU to figure that out.
 
-Our design would benefit from:
-- don't give the big complicated Go board data to each of the 361 sub components and then ask them to extract what they need.  Instead, give each just the part of that data that they need, and nothing more.  That will make the `=` process faster. It will also allow for reagent to figure out that 360 of the sub components have the same data as last time, and don't need rerendering. So only one sub component will itself be rerendered when the parent "board level" component rerenders.
-- Also, could you render the board row by row? So that less hiccup is produced by any one component?  Can those rows `subscribe` to just the data for their row, so they only rerender when the row changes; they only generate hiccup when something really has changed?
+Our design would benefit from these tweaks:
+- don't give the entire game state to each of the 361 sub components and then ask them to extract what they need.  Instead, give each just the state it needs, and nothing more. That will make the `=` process faster. It will also allow for Reagent to figure out that 360 of the sub components have the same props as last time, and don't need rerendering. And, so, only one sub-component will be rerendered when the parent "board level" component rerenders.
+- Also, could you render the board row by row? So that less hiccup is produced by any one component?  Can those rows `subscribe` to just the data for their row, so they only rerender when the row-data changes; they only generate hiccup when something really has changed?
 
 ## Your Ultimate Weapon 
 
