@@ -18,7 +18,7 @@ And imagine that you have a high level board renderer component which creates hi
 
 1. grid x cord
 2. grid y coord
-3. a chunk of data representing the current game state, from which each of the 361 individual grid components are expected to extract what they need to render their grid position. 
+3. a chunk of data representing the current game state, from which each of the 361 individual grid components is expected to extract the data they need to render their grid position. 
 
 This arrangement could be slow. 
 
