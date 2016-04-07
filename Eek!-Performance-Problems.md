@@ -24,7 +24,7 @@ This arrangement could be slow.
 
 **First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!! Sure, it might not be much code - just a couple of nested `for`, but the hiccup data structure built will be substantial.
 
-**Second**, after the board is rendered, for every one of those 361 sub-components, Reagent must then check the 3 props to see if they are `=` to the value last rendered (to determine if they need to be rerendered), and the comparison on the 3rd prop (game state) might be deep and expensive. Worse, we do the same expensive check 361 times in a row, and every time we get a `false` (games state is not `=` to last time). 
+**Second**, after the board renderer returns all this hiccup, for every one of those 361 sub-components, Reagent must then check the 3 props to see if they are `=` to the value last rendered (to determine if they, in turn, need to be rerendered), and the comparison on the 3rd prop (game state) might be deep and expensive. Worse, we do the same expensive check 361 times in a row, and every time we get a `false` (because games state is not `=` to last time). 
 
 **Third**, because Reagent gets 361 `falses`, it will further rerender all 361 sub-components even though 360 of them produce the same hiccup as last time - only one position in the gird has changed. 
 
