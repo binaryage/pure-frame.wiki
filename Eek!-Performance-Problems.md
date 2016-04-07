@@ -14,7 +14,7 @@ This problem is exacerbated when components return a lot of hiccup, because lots
 
 Imagine you were rendering a 19 by 19 "Go" board. 
 
-And imagine that you have a high level board renderer component which creates hiccup for the 361 sub components (19 x 19 grid) and that it provides to each child a complex object which is the current state of the whole Go board, from which the 361 individual grid components are expected to extract what they needed to render themselves.
+And imagine that you have a high level board renderer component which creates hiccup for the 361 sub components (19 x 19 grid) and that it provides to each child a prop which is a large bit of data which represents the current state of the whole Go board, from which the 361 individual grid components are expected to extract what they needed to render themselves.
 
 This arrangement might become slow. You have a parent component returning hiccup for 361 sub-components (a lot of hiccup!).  And for every one of those components, Reagent must check the props to see if they are `=` to last time (in order to see if they need to be rerendered), and that comparison via `=` is deep.  And, because, after each turn, the "Go" board data has actually changed in only one place, even after doing the deep `=`, all 361 sub components will have to be rendered because their prop is the entire board and it has changed (even though the grid position itself has not).
 
