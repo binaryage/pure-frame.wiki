@@ -23,15 +23,17 @@ And imagine that you have a high level board renderer component which creates hi
 
 This arrangement could be slow. 
 
-**First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  **Second**, for every one of those 361 sub-components, Reagent must then check the 3 props to see if they are `=` to the value last rendered (to determine if they need to be rerendered), and that comparison on the 3rd prop (game state) is deep and expensive. Worse, we do the same expensive check 361 times in a row, and every time we get a `false` (games state is not `=` to last time). And, **third**, because Reagent gets 361 `falses`, it will do 361 further renders despite 360 of them resulting in the same render as last time - only one one position in the gird has changed. 
+**First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  **Second**, after the board is rendered, for every one of those 361 sub-components, Reagent must then check the 3 props to see if they are `=` to the value last rendered (to determine if they need to be rerendered), and the comparison on the 3rd prop (game state) will be deep and expensive. Worse, we do the same expensive check 361 times in a row, and every time we get a `false` (games state is not `=` to last time). And, **third**, because Reagent gets 361 `falses`, it will further rerender the 361 sub-components despite 360 of them resulting in the same render as last time - only one one position in the gird has changed. 
 
-So, when a new stone is placed on the board, and the game state changes, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change at one point in the 19x19 grid. 
+So, when a new stone is placed on the board, and the game state changes, and that triggers a massive amount of unnecessary calculation, just to figure out that there's only a rendering change at one point in the 19x19 grid. 
 
 So, that's how you can get a performance problem:  lots of hiccup, mixed with time consuming `=` tests on props. 
 
 ## Solutions To Point 2
 
-The solution is to not do the unnecessary work.  Duh! 
+The solution is to not do the unnecessary work.  Duh!  
+
+Produce only the hiccup that is needed.  Don't unnecessarily pass around big complicated state in props, unless you really need to. 
 
 In the Go example, for each new stone placed, only one point in the Go board actually needs to be rerendered, and yet our code asked Reagent to chew a lot of CPU to figure that out.
 
