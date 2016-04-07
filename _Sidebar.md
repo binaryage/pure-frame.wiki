@@ -17,6 +17,7 @@ Patterns:
  - [[Using Stateful JS Components]]
  - [[Macros  WIP]]
  - [[Dynamic Subscriptions]]
+ - [[I'm having Performance Problems]]
 
 General:
  - [[External Resources]]
