@@ -20,7 +20,7 @@ This arrangement might become slow. First, you have a parent component returning
 
 So, when a new stone is placed on the board at one point in the grid, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change in one place. 
 
-## Solutions 
+## Solutions To Point 2
 
 The solution is to not do the unnecessary work.  Duh!
 
