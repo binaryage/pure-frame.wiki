@@ -6,7 +6,7 @@ My experience is that performance problems arise because either:
 
 Point 2 can be a problem because Reagent uses `=` to compare the previous value of a prop with the new value of that prop, when determining if the component needs rerendering. A [deeper discussion is here](https://github.com/Day8/re-frame/wiki/When-do-components-update%3F). 
 
-If those props are big data structures which differ only in some tiny, leaf aspect, then a lot of CPU cycles will be spent doing the `=` just to eventually work out that there is, indeed, a difference. 
+If those props are big data structures which differ only in some tiny, leaf aspect, then a lot of CPU cycles will be spent doing the `=` comparison only to eventually work out that, indeed, the answer is `false`. 
 
 This problem is exacerbated when components return a lot of hiccup, because lots of hiccup normally means lots of props which, in turn, means lots of `=` work to do on each of those props. Any rerender with those characteristics could end up chewing a lot of CPU cycles.
 
