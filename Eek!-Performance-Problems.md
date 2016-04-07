@@ -22,7 +22,11 @@ And imagine that you have a high level board renderer component which creates hi
 
 This arrangement could be slow. 
 
-**First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!!  **Second**, after the board is rendered, for every one of those 361 sub-components, Reagent must then check the 3 props to see if they are `=` to the value last rendered (to determine if they need to be rerendered), and the comparison on the 3rd prop (game state) might be deep and expensive. Worse, we do the same expensive check 361 times in a row, and every time we get a `false` (games state is not `=` to last time). And, **third**, because Reagent gets 361 `falses`, it will further rerender the 361 sub-components despite 360 of them resulting in the same render as last time - only one position in the gird has changed. 
+**First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!! Sure, it might not be much code - just a couple of nested `for`, but the hiccup data structure built will be substantial.
+
+**Second**, after the board is rendered, for every one of those 361 sub-components, Reagent must then check the 3 props to see if they are `=` to the value last rendered (to determine if they need to be rerendered), and the comparison on the 3rd prop (game state) might be deep and expensive. Worse, we do the same expensive check 361 times in a row, and every time we get a `false` (games state is not `=` to last time). 
+
+**Third**, because Reagent gets 361 `falses`, it will further rerender all 361 sub-components even though 360 of them produce the same hiccup as last time - only one position in the gird has changed. 
 
 So, when a new stone is placed on the board, and the game state changes, that triggers a large amount of unnecessary calculation, just to figure out that there's only a rendering change at one point in the 19x19 grid. 
 
