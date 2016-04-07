@@ -14,9 +14,12 @@ This problem is exacerbated when components return a lot of hiccup, because lots
 
 Imagine you were rendering a 19 by 19 "Go" board. 
 
-And imagine that you have a high level board renderer component which creates hiccup for the 361 sub components (19 x 19 grid) and that it provides to each child a prop which is a large bit of data which represents the current state of the whole Go board, from which the 361 individual grid components are expected to extract what they needed to render themselves.
+And imagine that you have a high level board renderer component which creates hiccup for the 361 sub components (19 x 19 grid), and that it provides to each child 3 props:
+1. The x cord
+2. The y coord
+3. a large chunk of data representing the current state of the whole Go board, from which each of the 361 individual grid components are expected to extract what they needed to render their grid position. 
 
-This arrangement might become slow. First, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  Second, for every one of those components, Reagent must check the props to see if they are `=` to the value last rendered (in order to see if they need to be rerendered), and that comparison via `=` is deep and expensive.  And, third, because, after each turn, the "Go" board data has actually changed in only one place, even after doing the deep and expensive `=`, the answer is always `false`, and all 361 sub components will have to be rendered, even though the grid position itself will still be rendered the same way as last time. 
+This arrangement might become slow. **First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  **Second**, for every one of those components, Reagent must check the props to see if they are `=` to the value last rendered (in order to see if they need to be rerendered), and that comparison via `=` is deep and expensive.  And, **third**, because, after each turn, the "Go" board data has actually changed in only one place, even after doing the deep and expensive `=`, the answer is always `false`, and all 361 sub components will have to be rendered, even though the grid position itself will still be rendered the same way as last time. 
 
 So, when a new stone is placed on the board at one point in the grid, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change in one place. 
 
