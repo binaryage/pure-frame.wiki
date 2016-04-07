@@ -45,7 +45,7 @@ These kinds of tweaks would improve performance:
 
 Of course, the way to really track down what is going on is to use the [OFFICIAL debugging technique](https://github.com/Day8/re-frame/wiki/Debugging). See the four dominoes play out in the console. You may be surprised by what you find is happening. 
 
-Be aware that tracing adds its own performances drag - all that stuff getting written on the js console. Especially, if the data getting traced is big (tracing all of `app-db` in the console can take a while). So you may want to selectively add tracing.  
+Be aware that tracing adds its own performances drag - there's the overhead of all that stuff getting written on the js console. Especially, if the data getting traced is big (tracing all of `app-db` in the console can take a whilev and force Chrome devtools to take masses of RAM).  So you may want to selectively add tracing when poking about. 
 
 
 
