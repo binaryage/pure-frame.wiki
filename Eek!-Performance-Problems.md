@@ -15,6 +15,8 @@ This problem is exacerbated when components return a lot of hiccup, because lots
 Imagine you were rendering a 19 by 19 "Go" board. 
 
 And imagine that you have a high level board renderer component which creates hiccup for the 361 sub components (19 x 19 grid), and that it provides to each child 3 props:
+
+
 1. The x cord
 2. The y coord
 3. a large chunk of data representing the current state of the whole Go board, from which each of the 361 individual grid components are expected to extract what they needed to render their grid position. 
