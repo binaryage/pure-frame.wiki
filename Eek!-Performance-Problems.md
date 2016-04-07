@@ -19,13 +19,13 @@ And imagine that you have a high level board renderer component which creates hi
 2. The y coord
 3. a large chunk of data representing the current state of the whole Go board, from which each of the 361 individual grid components are expected to extract what they needed to render their grid position. 
 
-This arrangement might become slow. **First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  **Second**, for every one of those components, Reagent must check the props to see if they are `=` to the value last rendered (in order to see if they need to be rerendered), and that comparison via `=` is deep and expensive.  And, **third**, because, after each turn, the "Go" board data has actually changed in only one place, even after doing the deep and expensive `=`, the answer is always `false`, and all 361 sub components will have to be rendered, even though the grid position itself will still be rendered the same way as last time. 
+This arrangement might become slow. **First**, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  **Second**, for every one of those components, Reagent must check the props to see if they are `=` to the value last rendered (in order to see if they need to be rerendered), and that comparison via `=` is deep and expensive for the 3rd prop.  And, **third**, because, after each turn, that 3rd prop will be found to have changed, even after doing the deep and expensive `=`, and so all 361 sub components will have to be rendered, even though the grid position itself will still be rendered the same way as last time in 360 of the cases. 
 
-So, when a new stone is placed on the board at one point in the grid, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change in one place. 
+So, when a new stone is placed on the board at one point in the grid, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change at one point in the 19x19 grid. 
 
 ## Solutions To Point 2
 
-The solution is to not do the unnecessary work.  Duh!
+The solution is to not do the unnecessary work.  Duh! 
 
 In the Go example, for each new stone placed, only one point in the Go board actually needs to be rerendered, and yet our code asked Reagent to chew a lot of CPU to figure that out.
 
