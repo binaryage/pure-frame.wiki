@@ -16,15 +16,15 @@ Imagine you were rendering a 19 by 19 "Go" board.
 
 And imagine that you have a high level board renderer component which creates hiccup for the 361 sub components (19 x 19 grid) and that it provides to each child a prop which is a large bit of data which represents the current state of the whole Go board, from which the 361 individual grid components are expected to extract what they needed to render themselves.
 
-This arrangement might become slow. You have a parent component returning hiccup for 361 sub-components (a lot of hiccup!).  And for every one of those components, Reagent must check the props to see if they are `=` to last time (in order to see if they need to be rerendered), and that comparison via `=` is deep.  And, because, after each turn, the "Go" board data has actually changed in only one place, even after doing the deep `=`, all 361 sub components will have to be rendered because their prop is the entire board and it has changed (even though the grid position itself has not).
+This arrangement might become slow. First, you have a parent component returning hiccup for 361 sub-components and that's a lot of hiccup!.  Second, for every one of those components, Reagent must check the props to see if they are `=` to the value last rendered (in order to see if they need to be rerendered), and that comparison via `=` is deep and expensive.  And, third, because, after each turn, the "Go" board data has actually changed in only one place, even after doing the deep and expensive `=`, the answer is always `false`, and all 361 sub components will have to be rendered, even though the grid position itself will still be rendered the same way as last time. 
 
-So, when a new stone is placed on the board at one point in the grid, a massive amount of unnecessary calculation is done just to figure out that there's only a change in one place. 
+So, when a new stone is placed on the board at one point in the grid, a massive amount of unnecessary calculation is done just to figure out that there's only a rendering change in one place. 
 
 ## Solutions 
 
 The solution is to not do the unnecessary work.  Duh!
 
-In the Go example, only one point in the Go board actually needs to be rerendered (for each new stone), and yet we asked Reagent to chew a lot of CPU to figure that out.
+In the Go example, for each new stone placed, only one point in the Go board actually needs to be rerendered, and yet our code asked Reagent to chew a lot of CPU to figure that out.
 
 Our design would benefit from:
 - don't give the big complicated Go board data to each of the 361 sub components and then ask them to extract what they need.  Instead, give each just the part of that data that they need, and nothing more.  That will make the `=` process faster. It will also allow for reagent to figure out that 360 of the sub components have the same data as last time, and don't need rerendering. So only one sub component will itself be rerendered when the parent "board level" component rerenders.
