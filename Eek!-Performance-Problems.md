@@ -1,5 +1,5 @@
 
-In my experience, performance problems can arise because of either: 
+My experience is that performance problems arise because either:
 
 1. `debug` middleware is was being used (and it was doing very deep diffs). Remember to remove it in production using [this technique](https://github.com/Day8/re-frame/blob/be6f49f21e245dea1cd0a857b70dd720bfbe18fd/examples/todomvc/src/todomvc/handlers.cljs#L33) 
 2. large and complex objects are being given as props to components
