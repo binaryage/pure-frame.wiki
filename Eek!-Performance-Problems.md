@@ -1,7 +1,7 @@
 
 My experience is that performance problems arise because either:
 
-1. `debug` middleware is was being used (and it was doing very deep diffs). Remember to remove it in production using [this technique](https://github.com/Day8/re-frame/blob/be6f49f21e245dea1cd0a857b70dd720bfbe18fd/examples/todomvc/src/todomvc/handlers.cljs#L33) 
+1. you are using `debug` middleware and it was doing very deep diffs. Remember to remove `debug` in production using [this technique](https://github.com/Day8/re-frame/blob/be6f49f21e245dea1cd0a857b70dd720bfbe18fd/examples/todomvc/src/todomvc/handlers.cljs#L33) 
 2. large and complex objects are being given as props to components
 
 Point 2 can be a problem because `=` is used to compare the previous value in a prop to the new value in a prop, when determining if the component needs rerendering. A [deeper discussion is here](https://github.com/Day8/re-frame/wiki/When-do-components-update%3F). 
