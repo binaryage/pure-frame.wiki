@@ -170,7 +170,7 @@ Middleware composes via `clojure.core/comp`
 (register-handler
    :delete-item
    trim-debug               ;;  3-arity allows middleware to be supplied 
-   delete-handler))   
+   delete-handler)   
 ```
 
 What does `debug` do?  Well, it side effects and writes interesting stuff to the console. It is a wrapping which tells us what the ham has done. 
