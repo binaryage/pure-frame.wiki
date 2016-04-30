@@ -170,9 +170,9 @@ You see, there's at least two definitions: `=` and `identical?`
 
 So we can see different answers to the question "has x changed?" for the same values, depending on the function we use.
 
-For `props`,  `=` is used to determine if a new value have changed WRT an old value. 
+For `props`,  `=` is used to determine if a new value have changed with regard to an old value. 
 
-For ratoms, `identical?` is used (on the value inside the ratom) to determine if a new value has changed WRT an old value. 
+For ratoms, `identical?` is used (on the value inside the ratom) to determine if a new value has changed with regard to an old value. 
 
 So, it is only when values are deemed to have "changed", that a re-run is triggered, but the inputs use different definitions of "changed".  This can be confusing. 
 
