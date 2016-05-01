@@ -246,6 +246,6 @@ So at "pipeline use time" (sandwich eating time) it is the leftmost middleware t
 
 Confused? Slightly hungry? Sure.  Me too. Don't even try to work it out.  Just remember it.  The leftmost middleware happens first when an event is being processed.
 
-That's about 90% of battle. 
+That's about 90% of the battle. 
 
 Next, you can look into [[writing your own middleware|Writing Handler Middleware]].
